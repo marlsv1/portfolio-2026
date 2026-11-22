@@ -1970,7 +1970,20 @@
               node.connect(g).connect(verb);
             }
           };
-          const live = () => ctx && ctx.state === "running";
+          /* Klang darf gespielt werden, wenn der Kontext läuft — oder gerade eine
+             Nutzeraktion stattfindet: Dann wird er angeworfen, und der Klang
+             (z. B. der allererste Klick) setzt ein, sobald er läuft. Ohne Aktion
+             (Hover vor dem ersten Klick) wird nichts vorgemerkt.              */
+          const live = () => {
+            if (!ctx) return false;
+            if (ctx.state === "running") return true;
+            const ua = navigator.userActivation;
+            if (ctx.state === "suspended" && (!ua || ua.isActive)) {
+              ctx.resume();
+              return true;
+            }
+            return false;
+          };
 
           function chime(f, vol = 0.1, delay = 0) {
             if (!live()) return;
@@ -2044,7 +2057,8 @@
             src.start(t, Math.random());
             src.stop(t + dur + 0.05);
           }
-          ["pointerdown", "keydown", "touchstart"].forEach((e) =>
+          // iOS gibt Ton erst bei touchend/click frei — auf allen diesen Ereignissen anwerfen
+          ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((e) =>
             addEventListener(e, init, { passive: true, capture: true }),
           );
           /* Luftzug über der Pusteblume: EINE durchgehende Klangschicht statt
