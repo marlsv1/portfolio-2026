@@ -371,6 +371,28 @@
       #sound {
         padding: 12px;
         margin: -12px;
+        position: relative;
+      }
+      /* Hinweis „Sound on“ links neben der Welle: erscheint einmal pro Besuch kurz
+         nach dem Laden und verschwindet beim Einschalten oder nach ein paar
+         Sekunden. Teil des Buttons — ein Tipp darauf schaltet den Ton ein.     */
+      .sound-hint {
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        translate: 6px -50%;
+        white-space: nowrap;
+        color: var(--ink-dim);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 1s var(--ease),
+          translate 1s var(--ease);
+      }
+      .sound-hint.show {
+        opacity: 1;
+        translate: 0 -50%;
+        pointer-events: auto;
       }
       .wave {
         display: inline-flex;
@@ -1346,6 +1368,7 @@
           aria-pressed="false"
           aria-label="Turn wind sound on"
         >
+          <span class="sound-hint mono" aria-hidden="true">Sound on</span>
           <span class="wave" aria-hidden="true"
             ><i></i><i></i><i></i><i></i><i></i
           ></span>
@@ -2082,7 +2105,7 @@
             src.loop = true;
             const bp = ctx.createBiquadFilter();
             bp.type = "bandpass";
-            bp.Q.value = 0.7;
+            bp.Q.value = 0.5; // breiter, weicher Filter: eher Hauch als Rauschen
             bp.frequency.value = 420;
             const g = ctx.createGain();
             g.gain.value = 0;
@@ -2099,7 +2122,7 @@
               g.connect(pn);
               node = pn;
             }
-            out(node, 0.6);
+            out(node, 0.35); // wenig Hall: bleibt nah und dezent
             src.start();
             lfo.start();
             return { g, bp, pn };
@@ -2109,8 +2132,8 @@
             if (!live()) return;
             bz = bz || breezeNodes();
             const t = ctx.currentTime;
-            bz.g.gain.setTargetAtTime(level * 0.32, t, 0.18);
-            bz.bp.frequency.setTargetAtTime(360 + bright * 1100, t, 0.35);
+            bz.g.gain.setTargetAtTime(level * 0.14, t, 0.35); // leise, langsam einblenden
+            bz.bp.frequency.setTargetAtTime(300 + bright * 450, t, 0.5); // bleibt dunkel
             if (bz.pn) bz.pn.pan.setTargetAtTime(pan, t, 0.4);
           }
           // langsam ausklingen (~3 s), nächste Berührung knüpft nahtlos an
@@ -2172,7 +2195,32 @@
             SFX.chime(NOTE.close, 0.06, 0.12);
           }
           animateWave();
+          hideHint();
         });
+
+        /* Hinweis neben der Welle: einmal pro Besuch, ~2 s nach dem Laden,
+           für ~8 s — nicht, wenn der Ton schon an ist oder reduzierte Bewegung
+           gewünscht ist.                                                       */
+        const hint = btn.querySelector(".sound-hint");
+        let hintTimer = 0;
+        function hideHint() {
+          clearTimeout(hintTimer);
+          hint.classList.remove("show");
+        }
+        let hintSeen = false;
+        try {
+          hintSeen = sessionStorage.getItem("soundHint") === "1";
+        } catch (e) {}
+        if (!hintSeen && !reduced) {
+          hintTimer = setTimeout(() => {
+            if (soundOn) return;
+            hint.classList.add("show");
+            try {
+              sessionStorage.setItem("soundHint", "1");
+            } catch (e) {}
+            hintTimer = setTimeout(hideHint, 8000);
+          }, 2000);
+        }
 
         /* Audiowelle: schwingt bei Ton, läuft beim Muten weich zur flachen Linie aus
      und hält dann ganz an — kein rAF-Loop, solange nichts zu tun ist.          */
@@ -2908,6 +2956,7 @@
           "Projects, internships or just a hello — write me.":
             "Projekte, Praktika oder einfach ein Hallo – schreib mir.",
           "Based in": "Standort",
+          "Sound on": "Ton an",
           "Osnabrück, Germany": "Osnabrück, Deutschland",
         };
         let lang = "en";
