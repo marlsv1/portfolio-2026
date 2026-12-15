@@ -799,6 +799,7 @@
           filter 0.9s var(--ease);
         will-change: transform;
         cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
       .ar-media {
         width: 100%;
@@ -2771,6 +2772,41 @@
           if (!seedRaf) seedRaf = requestAnimationFrame(drawSeeds);
         }
 
+        /* Archiv: beim Wechsel lösen sich ein paar Samen von der Kante des
+           ankommenden Stücks und treiben im Luftzug der Bewegung mit (dir: +1 =
+           Band läuft nach links). Bewusst wenige, damit es leise bleibt. */
+        function drift(r, dir) {
+          if (reduced || seeds.length > 160) return;
+          const now = performance.now(),
+            n = innerWidth < 700 ? 5 : 9;
+          for (let i = 0; i < n; i++) {
+            const p0 = {
+              x: dir > 0 ? r.right : r.left,
+              y: r.top + r.height * (0.1 + Math.random() * 0.8),
+            };
+            const p2 = {
+              x: p0.x - dir * (220 + Math.random() * 380),
+              y: p0.y - 60 - Math.random() * 200,
+            };
+            seeds.push({
+              mode: "open",
+              p0,
+              p2,
+              p1: {
+                x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 120,
+                y: (p0.y + p2.y) / 2 - Math.random() * 80,
+              },
+              t0: now + 120 + Math.random() * 260,
+              dur: 2000 + Math.random() * 1400,
+              s: 2.6 + Math.random() * 3.4,
+              rot: Math.random() * 6.28,
+              spin: (Math.random() - 0.5) * 5,
+              wob: Math.random() * 6.28,
+            });
+          }
+          if (!seedRaf) seedRaf = requestAnimationFrame(drawSeeds);
+        }
+
         /* Samen-Grafik (weiß, 200×200, transparent): Marlons Zeichnung.
            Ankerpunkt ist der Ansatz des Schirmchens bei (118 | 62); die Grafik
            liegt schräg, -0,55 rad stellt den Samen annähernd aufrecht.
@@ -3260,9 +3296,9 @@
               st.height = dims[i].h + "px";
               st.marginLeft = -dims[i].w / 2 + "px";
               st.marginTop = -dims[i].h / 2 + "px";
-              st.opacity = d === 0 ? 1 : d === 1 ? 0.45 : d === 2 ? 0.18 : 0;
+              st.opacity = d === 0 ? 1 : d === 1 ? 0.45 : 0; // nur direkte Nachbarn als Vorschau
               st.filter = d === 0 ? "none" : `blur(${d === 1 ? 1.5 : 3}px)`;
-              st.pointerEvents = d > 2 ? "none" : "";
+              st.pointerEvents = d > 1 ? "none" : "";
               it.setAttribute("aria-current", String(d === 0));
             });
             place();
@@ -3293,7 +3329,16 @@
             dir = d || Math.sign(offs[i]) || 1;
             active = i;
             layout();
-            SFX.tick(0.04);
+            // leiser Luftzug in Laufrichtung, dazu ein paar Samen
+            SFX.whoosh(dir > 0, 0.8, 0.07);
+            SFX.tick(0.025);
+            // Zielrechteck des Stücks (die Transition läuft noch)
+            const sr = stage.getBoundingClientRect(),
+              w = parseFloat(items[i].style.width),
+              h = parseFloat(items[i].style.height),
+              cx = sr.left + sr.width / 2,
+              cy = sr.top + sr.height / 2;
+            drift({ left: cx - w / 2, right: cx + w / 2, top: cy - h / 2, height: h }, dir);
             return true;
           }
 
