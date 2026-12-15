@@ -682,6 +682,253 @@
         }
       }
 
+      /* ============ Work: Eintrag „Archive“ ============
+         Bewusst anders als die Projekt-Zeilen: gerahmt statt nur von Linien
+         getrennt, keine Nummer, sondern ein kleiner Stapel — eine Sammlung,
+         kein einzelnes Projekt. Beim Überfahren fächert der Stapel auf.      */
+      .archive-link {
+        display: grid;
+        grid-template-columns: 3.5em 1fr auto;
+        column-gap: 16px;
+        row-gap: 4px;
+        align-items: center;
+        margin-top: clamp(28px, 4vw, 48px);
+        padding: clamp(16px, 1.8vw, 22px) clamp(14px, 1.6vw, 20px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        text-decoration: none;
+        transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
+      }
+      .archive-link:hover,
+      .archive-link:focus-visible {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+      .archive-link .stack {
+        position: relative;
+        width: 22px;
+        height: 26px;
+        grid-row: span 2;
+      }
+      .archive-link .stack i {
+        position: absolute;
+        inset: 0;
+        border: 1px solid currentColor;
+        opacity: 0.55;
+        transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+      }
+      .archive-link .stack i:nth-child(1) { transform: translate(-4px, 3px); opacity: 0.25; }
+      .archive-link .stack i:nth-child(2) { transform: translate(-2px, 1.5px); opacity: 0.4; }
+      .archive-link .stack i:nth-child(3) { opacity: 0.9; }
+      .archive-link:hover .stack i:nth-child(1) { transform: translate(-9px, 4px) rotate(-8deg); }
+      .archive-link:hover .stack i:nth-child(2) { transform: translate(-4px, 2px) rotate(-3deg); }
+      .archive-link .t {
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-size: clamp(22px, 2.2vw, 30px);
+        line-height: 1;
+        transition: transform 0.5s var(--ease);
+      }
+      .archive-link:hover .t {
+        transform: translateX(10px);
+      }
+      .archive-link .meta,
+      .archive-link .sub {
+        color: var(--ink-dim);
+      }
+      .archive-link .sub {
+        grid-column: 2 / -1;
+        font-size: clamp(14px, 1vw, 16px);
+      }
+      @media (max-width: 600px) {
+        .archive-link {
+          grid-template-columns: 2.5em 1fr;
+        }
+        .archive-link .meta {
+          grid-column: 2;
+        }
+      }
+
+      /* ============ Archiv: Karussell ============
+         Das aktive Stück groß in der Mitte, Nachbarn kleiner, dunkler und leicht
+         unscharf — wie Blätter in einem Stapel. Größen und Positionen setzt das
+         Script (Abschnitt 5c), damit Hochkant, Quadrat und Quer nebeneinander
+         passen. Die Bühne reicht über die volle Breite der Seite.             */
+      /* Archiv ohne Scrollen: alles auf einen Blick, das Karussell nimmt den
+         Platz zwischen Einleitung und Titelzeile. Scrollen und senkrechtes
+         Wischen blättern stattdessen durch die Stücke (siehe 5c). */
+      .page.archive {
+        overflow: hidden;
+        touch-action: none;
+      }
+      /* Einleitung hier nur als ruhige Unterzeile: der Platz gehört den Stücken */
+      .page.archive p.lead {
+        font-size: clamp(17px, 1.5vw, 21px);
+        line-height: 1.35;
+        color: var(--ink-dim);
+        max-width: 30em;
+      }
+      .page.archive > .inner {
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .ar {
+        position: relative;
+        flex: 1 1 0;
+        min-height: 140px;
+        max-height: 680px;
+        margin: clamp(20px, 3vw, 40px) calc(var(--pad) * -1) 0;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        overflow-x: clip; /* äußere Stücke liegen weit außerhalb: kein seitliches Scrollen */
+      }
+      .ar-track {
+        list-style: none; /* keine Aufzählungspunkte vor den Stücken */
+        margin: 0;
+        padding: 0;
+      }
+      .ar-item {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transition:
+          transform 0.9s var(--ease),
+          opacity 0.9s var(--ease),
+          filter 0.9s var(--ease);
+        will-change: transform;
+        cursor: pointer;
+      }
+      .ar-media {
+        width: 100%;
+        height: 100%;
+      }
+      .ar.dragging .ar-item {
+        transition: none; /* beim Ziehen folgt das Band direkt dem Finger */
+      }
+      .ar.dragging {
+        cursor: grabbing;
+      }
+      img.ar-media,
+      video.ar-media {
+        display: block;
+        object-fit: cover;
+        background: #111;
+        outline: 1px solid rgba(255, 255, 255, 0.1);
+        outline-offset: -1px;
+        pointer-events: none; /* Klicks und Ziehen gehören dem Stück, nicht dem Bild */
+      }
+      .ar-item[aria-current="true"] {
+        cursor: zoom-in;
+      }
+
+      /* Großansicht: dunkler, leicht unscharfer Grund, das Stück fliegt
+         aus seiner Position im Karussell auf (FLIP, siehe 5c). */
+      .ar-zoom {
+        position: fixed;
+        inset: 0;
+        z-index: 5; /* über Navigation und Samen, unter dem Cursor */
+        cursor: zoom-out;
+        background: rgba(10, 10, 12, 0);
+        -webkit-backdrop-filter: blur(0px);
+        backdrop-filter: blur(0px);
+        transition:
+          background 0.6s var(--ease),
+          backdrop-filter 0.6s var(--ease),
+          -webkit-backdrop-filter 0.6s var(--ease);
+      }
+      .ar-zoom[hidden] {
+        display: none;
+      }
+      .ar-zoom.on {
+        background: rgba(10, 10, 12, 0.88);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+      .ar-zoom .ar-media {
+        position: fixed;
+        transform-origin: 0 0;
+        transition: transform 0.75s var(--ease);
+        object-fit: contain;
+        outline: none;
+        background: transparent;
+      }
+      .ar-zoom-cap {
+        position: fixed;
+        left: var(--pad);
+        right: var(--pad);
+        bottom: calc(var(--pad) * 0.8 + env(safe-area-inset-bottom));
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.5s var(--ease),
+          transform 0.5s var(--ease);
+      }
+      .ar-zoom.on .ar-zoom-cap {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0.25s;
+      }
+      .ar-zoom-title {
+        font-family: var(--serif);
+        font-size: clamp(18px, 1.6vw, 22px);
+      }
+      .ar-zoom-close {
+        color: var(--ink-dim);
+        cursor: pointer;
+      }
+      .ar-meta {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        gap: 6px 16px;
+        margin-top: clamp(20px, 3vw, 36px);
+      }
+      .ar-title {
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-size: clamp(22px, 2.2vw, 30px);
+        line-height: 1.1;
+      }
+      .ar-kind,
+      .ar-count {
+        color: var(--ink-dim);
+      }
+      .ar-count {
+        grid-row: 1;
+        grid-column: 2;
+      }
+      .ar-line {
+        grid-column: 1 / -1;
+        position: relative;
+        height: 1px;
+        margin-top: 10px;
+        background: rgba(255, 255, 255, 0.22);
+        overflow: hidden;
+      }
+      .ar-line i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: #fff;
+        transition: transform 0.9s var(--ease);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ar-item,
+        .ar-line i,
+        .ar-zoom,
+        .ar-zoom .ar-media,
+        .ar-zoom-cap {
+          transition: none !important;
+        }
+      }
+
       /* About: Spalten */
       .cols {
         display: grid;
@@ -1417,6 +1664,12 @@
               </a>
             </li>
           </ol>
+          <a class="archive-link" href="#work/archive">
+            <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="t">Archive</span>
+            <span class="meta mono">Posters · Motion · 04</span>
+            <span class="sub">Posters, small animations &amp; experiments</span>
+          </a>
         </div>
       </section>
 
@@ -1707,6 +1960,38 @@
         </div>
       </section>
 
+      <section class="page archive" id="work-archive" aria-labelledby="work-archive-h" inert>
+        <div class="inner">
+          <a class="ctl mono close" href="#work">← Work</a>
+          <h2 id="work-archive-h" tabindex="-1">Archive</h2>
+          <p class="lead">Posters, small animations and experiments — pieces that live outside the main work.</p>
+          <!-- Neue Stücke: <li class="ar-item"> mit data-title/-kind/-year und data-ar (Seitenverhältnis).
+               Bilder als img[data-src], Filme als video[data-poster] — geladen wird erst beim Öffnen. -->
+          <div class="ar" data-archive tabindex="0" aria-roledescription="carousel" aria-label="Archive">
+            <ul class="ar-track" role="list">
+            <li class="ar-item" data-title="Abnormal Architecture" data-kind="Poster · Photoshop · Blender" data-year="2026" data-ar="16 / 9">
+              <img class="ar-media" data-src="media/archive/abnormal-architecture.webp" alt="Poster „abnormal architecture“: a dark room with a skylight, walls dissolving into fragments" width="1600" height="900" decoding="async" draggable="false" />
+            </li>
+            <li class="ar-item" data-title="Audio Visual" data-kind="TouchDesigner" data-year="2026" data-ar="16 / 9">
+              <video class="ar-media" data-poster="media/archive/audio-visual-poster.jpg" preload="none" muted loop playsinline aria-label="Audio-reactive line study made in TouchDesigner"><source src="media/archive/audio-visual.mp4" type="video/mp4" /></video>
+            </li>
+            <li class="ar-item" data-title="Volatile Euphoria" data-kind="Poster · Photoshop" data-year="2026" data-ar="1 / 1">
+              <img class="ar-media" data-src="media/archive/volatile-euphoria.webp" alt="Poster „Volatile euphoria“: two dancing skeletons under violet light" width="1000" height="1000" decoding="async" draggable="false" />
+            </li>
+            <li class="ar-item" data-title="Utopia" data-kind="Poster · Photoshop" data-year="2026" data-ar="16 / 9">
+              <img class="ar-media" data-src="media/archive/utopia.webp" alt="Poster „utopia“: chrome lettering with soap bubbles over a blurred green landscape" width="1600" height="900" decoding="async" draggable="false" />
+            </li>
+            </ul>
+          </div>
+          <div class="ar-meta" aria-live="polite">
+            <span class="ar-title"></span>
+            <span class="ar-count mono"></span>
+            <span class="ar-kind mono"></span>
+            <div class="ar-line"><i></i></div>
+          </div>
+        </div>
+      </section>
+
       <section class="page" id="about" aria-labelledby="about-h" inert>
         <div class="inner">
           <button class="ctl mono close" data-close>← Close</button>
@@ -1805,6 +2090,10 @@
         </div>
       </section>
     </main>
+    <!-- Archiv-Großansicht: Kopie des aktiven Stücks, fliegt aus dem Karussell auf -->
+    <div class="ar-zoom" role="dialog" aria-modal="true" aria-label="Archive piece" hidden>
+      <div class="ar-zoom-cap"><span class="ar-zoom-title"></span><button type="button" class="ctl mono ar-zoom-close">Close</button></div>
+    </div>
     <canvas id="seeds" aria-hidden="true"></canvas>
 
     <div class="cursor" id="cursor"></div>
@@ -2569,6 +2858,7 @@
           "work/zap",
           "work/memories",
           "work/hotdawgs",
+          "work/archive",
         ];
         const el = (id) => $("#" + id.replace("/", "-")); // 'work/zap' → #work-zap
         const top = (id) => id && id.split("/")[0]; // Projektseiten gehören zu „Work“
@@ -2590,7 +2880,7 @@
             .join("");
           page
             .querySelectorAll(
-              ".close, .pj-film.rv, .pj-phones, .lead, .about-top p:not(.lead), .projects li, .cols > div, .mail, .rule > .label, .rule > p, .pj-facts",
+              ".close, .pj-film.rv, .pj-phones, .lead, .about-top p:not(.lead), .projects li, .archive-link, .ar, .ar-meta, .cols > div, .mail, .rule > .label, .rule > p, .pj-facts",
             )
             .forEach((el, i) => {
               el.classList.add("rv");
@@ -2660,6 +2950,7 @@
             p.classList.add("open");
             p.inert = false;
             if (mode === "film") cineIn(p, from);
+            if (current === "work/archive") archive.layout(); // braucht sichtbare Maße
           }
 
           burst(mode === "unfilm" ? "swap" : mode, from);
@@ -2841,7 +3132,7 @@
         addEventListener("popstate", route);
         // Esc: von einem Projekt zurück zur Liste, sonst zur Startansicht
         addEventListener("keydown", (e) => {
-          if (e.key !== "Escape" || !current) return;
+          if (e.key !== "Escape" || !current || e.defaultPrevented) return;
           SFX.chime(NOTE.close, 0.08);
           if (current.includes("/")) location.hash = "#" + top(current);
           else closePage();
@@ -2885,6 +3176,335 @@
           if (el && el !== hovered && e.pointerType === "mouse") SFX.tick(0.03);
           hovered = el;
         });
+
+        /* ====================================================================
+     5c. Archiv-Karussell — das aktive Stück groß in der Mitte, Nachbarn
+         kleiner, dunkler, leicht unscharf. Größen aus dem Seitenverhältnis
+         (data-ar), Positionen vom aktiven Stück aus nach außen aufsummiert.
+     ==================================================================== */
+        const archive = (() => {
+          const stage = $("[data-archive]");
+          if (!stage) return { layout() {}, go() {} };
+          const items = [...stage.querySelectorAll(".ar-item")];
+          const metaTitle = $(".ar-title"),
+            metaKind = $(".ar-kind"),
+            metaCount = $(".ar-count"),
+            line = $(".ar-line i");
+          const zoomEl = $(".ar-zoom"),
+            zoomTitle = $(".ar-zoom-title");
+          const SIDE = 0.62; // Maßstab der Nachbarn
+          const n = items.length;
+          let active = 0,
+            dir = 1, // letzte Laufrichtung: dort liegt das zusätzliche Stück
+            offs = [], // Platz relativ zur Mitte (… -1, 0, 1 …), endlos umlaufend
+            xs = [], // Ruhepositionen relativ zur Mitte
+            zoomed = null; // { item, media, from }
+          const two = (n) => String(n).padStart(2, "0");
+          const here = () => current === "work/archive";
+
+          function place(dx = 0) {
+            items.forEach((it, i) => {
+              const s = i === active ? 1 : SIDE;
+              it.style.transform = `translate3d(${xs[i] + dx}px, 0, 0) scale(${s})`;
+            });
+          }
+
+          function layout() {
+            const H = stage.clientHeight;
+            if (!H) return; // Seite (noch) nicht sichtbar
+            const maxW = Math.min(innerWidth * (innerWidth < 700 ? 0.84 : 0.74), 900),
+              gap = Math.max(16, innerWidth * 0.03);
+            const dims = items.map((it) => {
+              const [a, b] = it.dataset.ar.split("/").map(Number);
+              let w = H * (a / b),
+                h = H;
+              if (w > maxW) {
+                w = maxW;
+                h = w / (a / b);
+              }
+              return { w, h };
+            });
+            const sc = (i) => (i === active ? 1 : SIDE);
+            // Endlos: jedes Stück bekommt den Platz, der ihm im Kreis am nächsten liegt
+            const lo = dir >= 0 ? -Math.floor((n - 1) / 2) : -Math.ceil((n - 1) / 2);
+            const prev = offs;
+            offs = items.map((_, i) => ((((i - active - lo) % n) + n) % n) + lo);
+            const order = items.map((_, i) => i).sort((a, b) => offs[a] - offs[b]);
+            const c = order.indexOf(active);
+            xs = items.map(() => 0);
+            for (let k = c + 1; k < n; k++) {
+              const i = order[k], j = order[k - 1];
+              xs[i] = xs[j] + (dims[j].w * sc(j) + dims[i].w * sc(i)) / 2 + gap;
+            }
+            for (let k = c - 1; k >= 0; k--) {
+              const i = order[k], j = order[k + 1];
+              xs[i] = xs[j] - (dims[j].w * sc(j) + dims[i].w * sc(i)) / 2 - gap;
+            }
+            // Stücke, die auf die andere Seite wechseln, springen unsichtbar
+            // und blenden dort ein, statt quer durchs Bild zu fliegen
+            const jump = items.filter((_, i) => prev.length && Math.abs(offs[i] - prev[i]) > 1);
+            jump.forEach((it) => {
+              const i = items.indexOf(it);
+              it.style.transition = "none";
+              it.style.opacity = "0";
+              it.style.transform = `translate3d(${xs[i]}px, 0, 0) scale(${sc(i)})`;
+            });
+            if (jump.length) {
+              void stage.offsetWidth;
+              jump.forEach((it) => (it.style.transition = ""));
+            }
+            items.forEach((it, i) => {
+              const d = Math.abs(offs[i]),
+                st = it.style;
+              st.width = dims[i].w + "px";
+              st.height = dims[i].h + "px";
+              st.marginLeft = -dims[i].w / 2 + "px";
+              st.marginTop = -dims[i].h / 2 + "px";
+              st.opacity = d === 0 ? 1 : d === 1 ? 0.45 : d === 2 ? 0.18 : 0;
+              st.filter = d === 0 ? "none" : `blur(${d === 1 ? 1.5 : 3}px)`;
+              st.pointerEvents = d > 2 ? "none" : "";
+              it.setAttribute("aria-current", String(d === 0));
+            });
+            place();
+            const it = items[active];
+            metaTitle.textContent = it.dataset.title;
+            metaKind.textContent = `${it.dataset.kind} · ${it.dataset.year}`;
+            metaCount.textContent = `${two(active + 1)} / ${two(items.length)}`;
+            line.style.width = 100 / items.length + "%";
+            line.style.transform = `translateX(${active * 100}%)`;
+            videos();
+          }
+
+          // Nur der Film in der Mitte läuft (stumm); die übrigen ruhen
+          function videos() {
+            items.forEach((it, i) => {
+              const v = it.querySelector("video");
+              if (!v) return;
+              if (i === active && here() && !zoomed && !reduced) {
+                v.preload = "auto";
+                v.play().catch(() => {});
+              } else v.pause();
+            });
+          }
+
+          function go(i, d) {
+            i = ((i % n) + n) % n;
+            if (i === active) return false;
+            dir = d || Math.sign(offs[i]) || 1;
+            active = i;
+            layout();
+            SFX.tick(0.04);
+            return true;
+          }
+
+          /* Ziehen / Wischen: das Band folgt dem Zeiger, beim Loslassen
+             entscheidet der Weg plus Schwung (Nachlauf), welches Stück landet. */
+          let drag = null,
+            justDragged = false;
+          stage.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0 || zoomed) return;
+            drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, on: false, t: e.timeStamp, x: e.clientX, v: 0 };
+          });
+          stage.addEventListener("pointermove", (e) => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const dx = e.clientX - drag.x0,
+              dy = e.clientY - drag.y0;
+            if (!drag.on) {
+              if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) {
+                if (Math.abs(dy) > 10) drag = null; // senkrecht: übernimmt das Blättern der Seite
+                return;
+              }
+              drag.on = true;
+              try { stage.setPointerCapture(e.pointerId); } catch {}
+              stage.classList.add("dragging");
+            }
+            const dt = Math.max(1, e.timeStamp - drag.t);
+            drag.v = drag.v * 0.6 + ((e.clientX - drag.x) / dt) * 0.4;
+            drag.t = e.timeStamp;
+            drag.x = e.clientX;
+            // an den Enden gibt das Band nur zäh nach
+            drag.dx = dx;
+            place(drag.dx);
+          });
+          const release = (e) => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const d = drag;
+            drag = null;
+            if (!d.on) return;
+            justDragged = true;
+            setTimeout(() => (justDragged = false), 0);
+            stage.classList.remove("dragging");
+            // Schwung: Geschwindigkeit (px/ms) wirkt wie ~220 ms Weiterrollen
+            const proj = d.dx + d.v * 220;
+            let best = active,
+              bestD = Infinity;
+            xs.forEach((x, i) => {
+              const dist = Math.abs(x + proj);
+              if (dist < bestD) (bestD = dist), (best = i);
+            });
+            // kurzer, entschlossener Wisch: wenigstens ein Stück weiter
+            if (best === active && Math.abs(proj) > 40)
+              best = offs.indexOf(-Math.sign(proj));
+            if (!go(best, Math.sign(offs[best]) || 1)) place();
+          };
+          stage.addEventListener("pointerup", release);
+          stage.addEventListener("pointercancel", release);
+
+          // Klick: Nachbar holt sich in die Mitte, das aktive Stück öffnet groß
+          items.forEach((it, i) =>
+            it.addEventListener("click", () => {
+              if (justDragged) return;
+              if (i !== active) go(i);
+              else zoomIn();
+            }),
+          );
+
+          /* Mausrad / Trackpad: ein Schritt pro Geste. Nach einem Schritt
+             wartet das Rad, bis der Nachlauf des Trackpads abgeklungen ist. */
+          let acc = 0,
+            lock = 0,
+            lastWheel = 0;
+          const page = stage.closest(".page");
+          page.addEventListener(
+            "wheel",
+            (e) => {
+              if (zoomed) return;
+              const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+              e.preventDefault();
+              const now = e.timeStamp;
+              if (lock && (now - lastWheel > 160 || now - lock > 900)) lock = 0;
+              lastWheel = now;
+              if (lock) return;
+              acc += d;
+              if (Math.abs(acc) > 40) {
+                go(active + Math.sign(acc), Math.sign(acc));
+                acc = 0;
+                lock = now;
+              }
+            },
+            { passive: false },
+          );
+
+          /* Senkrecht wischen (Touch) blättert wie das Scrollrad:
+             nach oben = nächstes Stück. Waagerecht zieht das Karussell selbst. */
+          let sw = null;
+          page.addEventListener("pointerdown", (e) => {
+            if (e.pointerType === "mouse" || zoomed) return;
+            sw = { id: e.pointerId, x: e.clientX, y: e.clientY };
+          });
+          page.addEventListener("pointerup", (e) => {
+            if (!sw || e.pointerId !== sw.id) return;
+            const dx = e.clientX - sw.x,
+              dy = e.clientY - sw.y;
+            sw = null;
+            if (zoomed || justDragged) return;
+            if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx) * 1.2)
+              go(active + (dy < 0 ? 1 : -1), dy < 0 ? 1 : -1);
+          });
+          page.addEventListener("pointercancel", () => (sw = null));
+
+          addEventListener("keydown", (e) => {
+            if (!here()) return;
+            if (zoomed) {
+              if (e.key === "Escape") {
+                // vor dem Esc der Seiten: erst die Großansicht schließen
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                zoomOut();
+              }
+              return;
+            }
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+              e.preventDefault();
+              go(active + 1, 1);
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+              e.preventDefault();
+              go(active - 1, -1);
+            }
+            else if ((e.key === "Enter" || e.key === " ") && stage.contains(document.activeElement)) {
+              e.preventDefault();
+              zoomIn();
+            }
+          }, true);
+
+          /* Großansicht (FLIP): Kopie liegt in Zielgröße bereit und startet
+             skaliert genau über dem Original, dann gleitet sie in die Mitte. */
+          function fit(it) {
+            const [a, b] = it.dataset.ar.split("/").map(Number),
+              mob = innerWidth < 700,
+              mw = innerWidth * (mob ? 0.94 : 0.86),
+              mh = innerHeight * (mob ? 0.7 : 0.78);
+            let w = mw,
+              h = w / (a / b);
+            if (h > mh) (h = mh), (w = h * (a / b));
+            return { w, h, l: (innerWidth - w) / 2, t: (innerHeight - h) / 2 - (mob ? 20 : 10) };
+          }
+          function fromTo(r, t) {
+            return `translate(${r.left - t.l}px, ${r.top - t.t}px) scale(${r.width / t.w}, ${r.height / t.h})`;
+          }
+          function zoomIn() {
+            if (zoomed) return;
+            const it = items[active],
+              src = it.querySelector(".ar-media"),
+              r = src.getBoundingClientRect(),
+              t = fit(it);
+            const m = src.cloneNode(true);
+            Object.assign(m.style, { left: t.l + "px", top: t.t + "px", width: t.w + "px", height: t.h + "px", transform: fromTo(r, t), transition: "none" });
+            if (m.tagName === "VIDEO") {
+              m.currentTime = src.currentTime;
+              m.muted = !soundOn; // mit Ton nur, wenn die Seite Ton an hat
+              m.play().catch(() => {});
+              if (soundOn) ramp(0.15);
+            }
+            zoomEl.prepend(m);
+            zoomTitle.textContent = it.dataset.title;
+            zoomEl.hidden = false;
+            zoomed = { it, m };
+            src.style.visibility = "hidden";
+            videos();
+            void m.offsetWidth;
+            m.style.transition = "";
+            m.style.transform = "none";
+            zoomEl.classList.add("on");
+            SFX.whoosh(true, 0.9, 0.12);
+            $(".ar-zoom-close").focus({ preventScroll: true });
+          }
+          function zoomOut(instant) {
+            if (!zoomed) return;
+            const { it, m } = zoomed,
+              src = it.querySelector(".ar-media");
+            zoomed = null;
+            zoomEl.classList.remove("on");
+            if (usingKeyboard) stage.focus({ preventScroll: true });
+            if (m.tagName === "VIDEO" && soundOn) ramp(1);
+            let fin = false;
+            const done = () => {
+              if (fin) return;
+              fin = true;
+              m.remove();
+              if (!zoomed || zoomed.it !== it) src.style.visibility = "";
+              if (!zoomEl.querySelector(".ar-media")) zoomEl.hidden = true;
+              videos();
+            };
+            if (instant || reduced) return done();
+            m.style.transform = fromTo(src.getBoundingClientRect(), fit(it));
+            m.addEventListener("transitionend", done, { once: true });
+            setTimeout(done, 900); // falls transitionend ausbleibt
+            SFX.whoosh(false, 0.8, 0.1);
+          }
+          zoomEl.addEventListener("click", () => zoomOut());
+
+          addEventListener(
+            "resize",
+            () => {
+              if (zoomed) zoomOut(true);
+              if (here()) layout();
+            },
+            { passive: true },
+          );
+          addEventListener("hashchange", () => zoomOut(true));
+          return { layout, go };
+        })();
 
         /* ====================================================================
      5b. Sprache — EN / DE
@@ -2957,6 +3577,9 @@
             "Projekte, Praktika oder einfach ein Hallo – schreib mir.",
           "Based in": "Standort",
           "Sound on": "Ton an",
+          "Posters, small animations & experiments": "Poster, kleine Animationen & Experimente",
+          "Posters, small animations and experiments — pieces that live outside the main work.":
+            "Poster, kleine Animationen und Experimente – Arbeiten abseits der großen Projekte.",
           "Osnabrück, Germany": "Osnabrück, Deutschland",
         };
         let lang = "en";
