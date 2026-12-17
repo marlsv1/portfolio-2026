@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Marlon Loaiza - Portfolio</title>
+    <title>Marlon Loaiza — Portfolio</title>
     <meta
       name="description"
       content="Portfolio of Marlon, Media &amp; Interaction Design student in Osnabrück."
@@ -22,8 +22,20 @@
 
     <link rel="preload" as="image" href="media/poster.jpg" />
     <!-- Schriften liegen lokal (keine Google-Server, DSGVO). Variable Fonts, latin + latin-ext. -->
-    <link rel="preload" as="font" type="font/woff2" href="media/fonts/inter-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="media/fonts/geist-latin.woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="media/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="media/fonts/geist-latin.woff2"
+      crossorigin
+    />
 
     <style>
       /* ============ Schriften (selbst gehostet, OFL) ============ */
@@ -33,7 +45,10 @@
         font-weight: 400 500;
         font-display: swap;
         src: url(media/fonts/inter-latin.woff2) format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Inter";
@@ -41,7 +56,10 @@
         font-weight: 400 500;
         font-display: swap;
         src: url(media/fonts/inter-latin-ext.woff2) format("woff2");
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
       @font-face {
         font-family: "Geist";
@@ -49,7 +67,10 @@
         font-weight: 400 500;
         font-display: swap;
         src: url(media/fonts/geist-latin.woff2) format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Geist";
@@ -57,7 +78,10 @@
         font-weight: 400 500;
         font-display: swap;
         src: url(media/fonts/geist-latin-ext.woff2) format("woff2");
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
 
       /* ============ Tunable tokens ============ */
@@ -262,18 +286,42 @@
         animation: grain 0.5s steps(1) infinite; /* 12 Positionen in 0,5 s = 24 fps */
       }
       @keyframes grain {
-        0% { transform: translate3d(0, 0, 0); }
-        8.33% { transform: translate3d(-97px, 43px, 0); }
-        16.67% { transform: translate3d(61px, -128px, 0); }
-        25% { transform: translate3d(-23px, 101px, 0); }
-        33.33% { transform: translate3d(119px, 17px, 0); }
-        41.67% { transform: translate3d(-151px, -71px, 0); }
-        50% { transform: translate3d(37px, 149px, 0); }
-        58.33% { transform: translate3d(-59px, -13px, 0); }
-        66.67% { transform: translate3d(163px, 79px, 0); }
-        75% { transform: translate3d(-131px, 131px, 0); }
-        83.33% { transform: translate3d(83px, -167px, 0); }
-        91.67% { transform: translate3d(-11px, -109px, 0); }
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        8.33% {
+          transform: translate3d(-97px, 43px, 0);
+        }
+        16.67% {
+          transform: translate3d(61px, -128px, 0);
+        }
+        25% {
+          transform: translate3d(-23px, 101px, 0);
+        }
+        33.33% {
+          transform: translate3d(119px, 17px, 0);
+        }
+        41.67% {
+          transform: translate3d(-151px, -71px, 0);
+        }
+        50% {
+          transform: translate3d(37px, 149px, 0);
+        }
+        58.33% {
+          transform: translate3d(-59px, -13px, 0);
+        }
+        66.67% {
+          transform: translate3d(163px, 79px, 0);
+        }
+        75% {
+          transform: translate3d(-131px, 131px, 0);
+        }
+        83.33% {
+          transform: translate3d(83px, -167px, 0);
+        }
+        91.67% {
+          transform: translate3d(-11px, -109px, 0);
+        }
       }
 
       /* ============ Parallaxe (nur Maus, nur ohne reduzierte Bewegung) ============ */
@@ -411,33 +459,81 @@
         margin: -12px;
         position: relative;
       }
-      /* Hinweis „Sound on“ links neben der Welle: erscheint einmal pro Besuch kurz
-         nach dem Laden und verschwindet beim Einschalten oder nach ein paar
-         Sekunden. Teil des Buttons — ein Tipp darauf schaltet den Ton ein.     */
-      .sound-hint {
+      /* Sound-Menü: Im Ruhezustand steht links der Welle leise der Zustand
+         („Sound off“). Beim Hovern/Fokus (Touch: Tipp auf die Welle) klappt an
+         derselben Stelle die Auswahl Off · Effects only · Full auf.
+         padding-right statt margin: keine Lücke, in der das Hovern abreißt. */
+      .snd {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .snd-state,
+      .snd-menu {
         position: absolute;
         right: 100%;
         top: 50%;
-        translate: 6px -50%;
+        padding-right: 14px;
         white-space: nowrap;
-        color: var(--ink);
-        padding: 7px 12px;
-        margin-right: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        border-radius: 999px;
-        background: rgba(10, 10, 12, 0.45);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
+        transition:
+          opacity 0.5s var(--ease),
+          translate 0.5s var(--ease);
+      }
+      .snd-state {
+        translate: 0 -50%;
+        color: var(--ink-dim);
+        text-shadow: var(--ink-shadow);
+        opacity: 0.75;
+        pointer-events: none;
+      }
+      .snd-menu {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        translate: 8px -50%;
         opacity: 0;
         pointer-events: none;
-        transition:
-          opacity 1s var(--ease),
-          translate 1s var(--ease);
       }
-      .sound-hint.show {
+      .snd-menu .k {
+        color: var(--ink-dim);
+        text-shadow: var(--ink-shadow);
+        opacity: 0.7;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .snd-menu .k::after {
+        content: "";
+        width: 14px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .snd-menu button.ctl.mono {
+        padding: 10px 0;
+      }
+      .snd:hover .snd-menu,
+      .snd:focus-within .snd-menu,
+      .snd.open .snd-menu {
         opacity: 1;
         translate: 0 -50%;
         pointer-events: auto;
+      }
+      .snd:hover .snd-state,
+      .snd:focus-within .snd-state,
+      .snd.open .snd-state {
+        opacity: 0;
+      }
+      /* Nach der ersten Wahl kennt man den Schalter: Das Label gleitet nach
+         rechts weg (Gegenrichtung zum Ausklappen) und bleibt verschwunden. */
+      .snd.known .snd-state {
+        opacity: 0;
+        translate: 8px -50%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .snd-menu,
+        .snd.known .snd-state {
+          translate: 0 -50%;
+        }
       }
       .wave {
         display: inline-flex;
@@ -616,7 +712,8 @@
         transform-origin: 50% 100%;
         transition:
           opacity 0.7s var(--ease) calc(var(--enter) + 0.6s),
-          transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--enter) + 0.6s);
+          transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1)
+            calc(var(--enter) + 0.6s);
       }
       .wip i {
         position: absolute;
@@ -745,9 +842,9 @@
           color 0.3s var(--ease),
           opacity 0.4s var(--ease);
       }
-      /* Schmale Screens: Ton-Hinweis braucht die ganze Zeile, Link weicht kurz aus */
+      /* Schmale Screens: Sound-Menü braucht die ganze Zeile, Link weicht kurz aus */
       @media (max-width: 640px) {
-        footer:has(.sound-hint.show) .legal-link {
+        footer:has(.snd:hover, .snd:focus-within, .snd.open) .legal-link {
           opacity: 0;
           pointer-events: none;
         }
@@ -839,7 +936,9 @@
         padding: clamp(16px, 1.8vw, 22px) clamp(14px, 1.6vw, 20px);
         border: 1px solid rgba(255, 255, 255, 0.22);
         text-decoration: none;
-        transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
+        transition:
+          background 0.5s var(--ease),
+          border-color 0.5s var(--ease);
       }
       .archive-link:hover,
       .archive-link:focus-visible {
@@ -857,13 +956,27 @@
         inset: 0;
         border: 1px solid currentColor;
         opacity: 0.55;
-        transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+        transition:
+          transform 0.6s var(--ease),
+          opacity 0.6s var(--ease);
       }
-      .archive-link .stack i:nth-child(1) { transform: translate(-4px, 3px); opacity: 0.25; }
-      .archive-link .stack i:nth-child(2) { transform: translate(-2px, 1.5px); opacity: 0.4; }
-      .archive-link .stack i:nth-child(3) { opacity: 0.9; }
-      .archive-link:hover .stack i:nth-child(1) { transform: translate(-9px, 4px) rotate(-8deg); }
-      .archive-link:hover .stack i:nth-child(2) { transform: translate(-4px, 2px) rotate(-3deg); }
+      .archive-link .stack i:nth-child(1) {
+        transform: translate(-4px, 3px);
+        opacity: 0.25;
+      }
+      .archive-link .stack i:nth-child(2) {
+        transform: translate(-2px, 1.5px);
+        opacity: 0.4;
+      }
+      .archive-link .stack i:nth-child(3) {
+        opacity: 0.9;
+      }
+      .archive-link:hover .stack i:nth-child(1) {
+        transform: translate(-9px, 4px) rotate(-8deg);
+      }
+      .archive-link:hover .stack i:nth-child(2) {
+        transform: translate(-4px, 2px) rotate(-3deg);
+      }
       .archive-link .t {
         font-family: var(--serif);
         font-optical-sizing: auto;
@@ -1052,10 +1165,12 @@
       .ar-vctl {
         position: absolute;
         left: 0;
+        right: 0;
         top: 100%;
-        margin-top: 10px;
+        margin-top: 4px;
         display: flex;
-        gap: 20px;
+        justify-content: center;
+        gap: 22px;
         transition: opacity 0.5s var(--ease);
       }
       .ar-vctl[hidden] {
@@ -1064,6 +1179,26 @@
       .ar-vctl .ctl {
         padding: 6px 0;
         cursor: pointer;
+      }
+      /* Icons statt Text: feine Linien, Farbe folgt dem Button (dim → hell) */
+      .ar-vctl svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+        overflow: visible;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.38));
+      }
+      /* Beide Icons gleich hell; „gedrückt“ (stumm) zeigt das Icon selbst */
+      .ar-vctl button.ctl[aria-pressed="true"]:not(:hover) {
+        color: var(--ink-dim);
+      }
+      /* Großansicht: Icons und Abstand wachsen mit */
+      .ar-zoom > .ar-vctl {
+        gap: 30px;
+      }
+      .ar-zoom > .ar-vctl svg {
+        width: 18px;
+        height: 18px;
       }
       .ar-item[aria-current="false"] .ar-vctl {
         opacity: 0;
@@ -1285,7 +1420,11 @@
         aspect-ratio: 16 / 9;
         border: 1px solid rgba(255, 255, 255, 0.18);
         background:
-          linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%),
+          linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(255, 255, 255, 0) 70%
+          ),
           #1c1c1f;
         color: var(--ink-dim);
       }
@@ -1582,7 +1721,11 @@
       .pj-next .t {
         font-family: var(--serif);
         font-optical-sizing: auto;
-        font-size: clamp(48px, 12vw, 176px); /* RES0N4NCE passt so auch auf 375px */
+        font-size: clamp(
+          48px,
+          12vw,
+          176px
+        ); /* RES0N4NCE passt so auch auf 375px */
         line-height: 0.95;
         display: inline-block;
         transition: transform 0.8s var(--ease);
@@ -1839,17 +1982,27 @@
 
       <footer class="fade">
         <a class="mono legal-link" href="#privacy">Privacy</a>
-        <button
-          class="ctl"
-          id="sound"
-          aria-pressed="false"
-          aria-label="Turn wind sound on"
-        >
-          <span class="sound-hint mono" aria-hidden="true">Sound on</span>
-          <span class="wave" aria-hidden="true"
-            ><i></i><i></i><i></i><i></i><i></i
-          ></span>
-        </button>
+        <div class="snd" id="snd">
+          <span class="snd-state mono" aria-hidden="true">Sound off</span>
+          <div class="snd-menu" role="group" aria-label="Sound">
+            <span class="k mono" aria-hidden="true">Sound</span>
+            <button type="button" class="ctl mono" data-snd="off">Off</button>
+            <button type="button" class="ctl mono" data-snd="sfx">
+              Effects only
+            </button>
+            <button type="button" class="ctl mono" data-snd="all">Full</button>
+          </div>
+          <button
+            class="ctl"
+            id="sound"
+            aria-pressed="false"
+            aria-label="Turn sound on"
+          >
+            <span class="wave" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><i></i
+            ></span>
+          </button>
+        </div>
       </footer>
     </div>
 
@@ -1876,8 +2029,13 @@
               <a href="#work/resonance">
                 <span class="num mono">02</span>
                 <h3>RES0N4NCE</h3>
-                <span class="meta mono">Audio Visualizer · Work in progress</span>
-                <p>An audio visualizer — a song I produced and a 3D world that reacts to it.</p>
+                <span class="meta mono"
+                  >Audio Visualizer · Work in progress</span
+                >
+                <p>
+                  An audio visualizer — a song I produced and a 3D world that
+                  reacts to it.
+                </p>
               </a>
             </li>
             <li>
@@ -1885,7 +2043,10 @@
                 <span class="num mono">03</span>
                 <h3>The Moon</h3>
                 <span class="meta mono">2D Motion Graphics · 2026</span>
-                <p>A 40-second 2D animation in After Effects, built around a single sentence.</p>
+                <p>
+                  A 40-second 2D animation in After Effects, built around a
+                  single sentence.
+                </p>
               </a>
             </li>
             <li>
@@ -2021,7 +2182,13 @@
             <span class="pj-no mono">Research</span>
             <p class="pj-big">What annoys people about dating apps?</p>
             <div class="pj-body">
-              <p>We looked at Tinder, Vinted and Bumble to figure out what actually annoys people. One thing came up a lot in interviews: pressure. Classic dating apps put you on the spot immediately. Liking someone’s face is high-stakes. Liking their jacket? Much lower barrier to entry.</p>
+              <p>
+                We looked at Tinder, Vinted and Bumble to figure out what
+                actually annoys people. One thing came up a lot in interviews:
+                pressure. Classic dating apps put you on the spot immediately.
+                Liking someone’s face is high-stakes. Liking their jacket? Much
+                lower barrier to entry.
+              </p>
             </div>
           </section>
           <figure class="pj-img io">
@@ -2051,42 +2218,74 @@
             <div class="pj-points">
               <div>
                 <h4>Less social pressure</h4>
-                <p>Matching happens through style, not faces. The algorithm learns from what you like and what you buy, so there’s no face-first pressure.</p>
+                <p>
+                  Matching happens through style, not faces. The algorithm
+                  learns from what you like and what you buy, so there’s no
+                  face-first pressure.
+                </p>
               </div>
               <div>
                 <h4>Rewarding second-hand</h4>
-                <p>Buying second-hand gives you a visibility boost in the feed. You can switch between dating and shopping at any time, both work with the same swipe.</p>
+                <p>
+                  Buying second-hand gives you a visibility boost in the feed.
+                  You can switch between dating and shopping at any time, both
+                  work with the same swipe.
+                </p>
               </div>
               <div>
                 <h4>Faces after the match</h4>
-                <p>In the actual Figma file, faces are blurred and only revealed after a match. The prototypes shown here aren’t blurred.</p>
+                <p>
+                  In the actual Figma file, faces are blurred and only revealed
+                  after a match. The prototypes shown here aren’t blurred.
+                </p>
               </div>
             </div>
           </section>
           <figure class="pj-img io">
             <div class="frame">
               <picture>
-                <source type="image/webp" data-srcset="media/work/zap-flowchart.webp" />
-                <img data-src="media/work/zap-flowchart.webp" alt="Onboarding flowchart: sign-up, login and introduction" loading="lazy" />
+                <source
+                  type="image/webp"
+                  data-srcset="media/work/zap-flowchart.webp"
+                />
+                <img
+                  data-src="media/work/zap-flowchart.webp"
+                  alt="Onboarding flowchart: sign-up, login and introduction"
+                  loading="lazy"
+                />
               </picture>
             </div>
-            <figcaption class="mono">Onboarding flow — sign-up, login and introduction, mapped in Lucidchart</figcaption>
+            <figcaption class="mono">
+              Onboarding flow — sign-up, login and introduction, mapped in
+              Lucidchart
+            </figcaption>
           </figure>
           <section class="pj-ch io">
             <span class="pj-no mono">Interface</span>
-            <p class="pj-big">Three core screens, each solving a specific problem.</p>
+            <p class="pj-big">
+              Three core screens, each solving a specific problem.
+            </p>
             <div class="pj-points">
               <div>
                 <h4>Profiles</h4>
-                <p>Style over bio. Your outfits do the talking — a feed of looks instead of a static photo and an “I like hiking” blurb.</p>
+                <p>
+                  Style over bio. Your outfits do the talking — a feed of looks
+                  instead of a static photo and an “I like hiking” blurb.
+                </p>
               </div>
               <div>
                 <h4>Chats</h4>
-                <p>Conversations start with the outfit. “Where’s that jacket from?” is a way better opener than a blank message box.</p>
+                <p>
+                  Conversations start with the outfit. “Where’s that jacket
+                  from?” is a way better opener than a blank message box.
+                </p>
               </div>
               <div>
                 <h4>Shop</h4>
-                <p>Switch modes and you’re in the shop. Same mechanic as matching, but you browse second-hand pieces and buy them.</p>
+                <p>
+                  Switch modes and you’re in the shop. Same mechanic as
+                  matching, but you browse second-hand pieces and buy them.
+                </p>
               </div>
             </div>
           </section>
@@ -2094,7 +2293,12 @@
             <span class="pj-no mono">Team</span>
             <p class="pj-big">Working as a duo.</p>
             <div class="pj-body">
-              <p>Working with my partner meant every decision got challenged — and that’s a good thing. You can’t get away with “it just looks right” when someone next to you is asking why. The result is cleaner than anything I would have built alone.</p>
+              <p>
+                Working with my partner meant every decision got challenged —
+                and that’s a good thing. You can’t get away with “it just looks
+                right” when someone next to you is asking why. The result is
+                cleaner than anything I would have built alone.
+              </p>
             </div>
           </section>
           <a class="pj-next io" href="#work/memories"
@@ -2137,7 +2341,8 @@
             </figcaption>
           </figure>
           <p class="lead">
-            A short film about nostalgia — and how easily you can get lost in it.
+            A short film about nostalgia — and how easily you can get lost in
+            it.
           </p>
           <dl class="pj-facts">
             <div>
@@ -2154,7 +2359,9 @@
             </div>
             <div>
               <dt class="mono">Tools</dt>
-              <dd>Blender, After Effects, DaVinci Resolve, Photoshop, ElevenLabs</dd>
+              <dd>
+                Blender, After Effects, DaVinci Resolve, Photoshop, ElevenLabs
+              </dd>
             </div>
           </dl>
           <section class="pj-ch io">
@@ -2163,14 +2370,27 @@
               Dwelling in memories is beautiful — until you get lost in them.
             </p>
             <div class="pj-body">
-              <p>memories is about how nice it is to dwell in memories — and how easily you can get lost in them. If you keep thinking about how good something used to be, you lose sight of the now and of what could still come. Only looking back can make you blind. Nostalgia is beautiful, but just as dangerous once it takes over.</p>
+              <p>
+                memories is about how nice it is to dwell in memories — and how
+                easily you can get lost in them. If you keep thinking about how
+                good something used to be, you lose sight of the now and of what
+                could still come. Only looking back can make you blind.
+                Nostalgia is beautiful, but just as dangerous once it takes
+                over.
+              </p>
             </div>
           </section>
           <section class="pj-ch io">
             <span class="pj-no mono">Challenge</span>
             <p class="pj-big">Warm at first — until you burn yourself.</p>
             <div class="pj-body">
-              <p>As soon as you enter a memory, it’s supposed to feel warm. But that warmth, so pleasant at first, ends up burning you, like a moth that got too close to the fire. The biggest challenge was learning to use light so the scenes look cinematic instead of cheap.</p>
+              <p>
+                As soon as you enter a memory, it’s supposed to feel warm. But
+                that warmth, so pleasant at first, ends up burning you, like a
+                moth that got too close to the fire. The biggest challenge was
+                learning to use light so the scenes look cinematic instead of
+                cheap.
+              </p>
             </div>
           </section>
           <section class="pj-ch io">
@@ -2178,19 +2398,41 @@
             <div class="pj-points">
               <div>
                 <h4>Moodboards</h4>
-                <p>I mainly worked with moodboards and soaked up a lot of inspiration. Mostly from Pinterest and YouTube, but also on walks, where I watch closely and let things inspire me.</p>
+                <p>
+                  I mainly worked with moodboards and soaked up a lot of
+                  inspiration. Mostly from Pinterest and YouTube, but also on
+                  walks, where I watch closely and let things inspire me.
+                </p>
               </div>
               <div>
                 <h4>Blender &amp; EXR</h4>
-                <p>I modeled and animated everything in Blender, lighting included. Then I exported the scenes as EXR, so I could color grade them in DaVinci Resolve as precisely as possible and get the cinematic look I wanted.</p>
+                <p>
+                  I modeled and animated everything in Blender, lighting
+                  included. Then I exported the scenes as EXR, so I could color
+                  grade them in DaVinci Resolve as precisely as possible and get
+                  the cinematic look I wanted.
+                </p>
               </div>
               <div>
                 <h4>After Effects</h4>
-                <p>In After Effects I connected the scenes and built the story’s common thread. Where it was going wasn’t clear from the start, it came together during the process. I worked with nulls, lots of effects and some overlays, and did the sound design there too. For certain scenes I also used Photoshop.</p>
+                <p>
+                  In After Effects I connected the scenes and built the story’s
+                  common thread. Where it was going wasn’t clear from the start,
+                  it came together during the process. I worked with nulls, lots
+                  of effects and some overlays, and did the sound design there
+                  too. For certain scenes I also used Photoshop.
+                </p>
               </div>
               <div>
                 <h4>The voice</h4>
-                <p>I recorded the voice myself, and the way I speak in it was very deliberate and exactly how I wanted it. Afterwards I turned it into a female voice with ElevenLabs, because in my opinion that makes it feel even more familiar. That familiarity was meant to bring out the feeling of nostalgia even more.</p>
+                <p>
+                  I recorded the voice myself, and the way I speak in it was
+                  very deliberate and exactly how I wanted it. Afterwards I
+                  turned it into a female voice with ElevenLabs, because in my
+                  opinion that makes it feel even more familiar. That
+                  familiarity was meant to bring out the feeling of nostalgia
+                  even more.
+                </p>
               </div>
             </div>
           </section>
@@ -2224,9 +2466,19 @@
             <span class="pj-no mono">What I learned</span>
             <p class="pj-big">My first big Blender project.</p>
             <div class="pj-body">
-              <p>memories was basically my first big project in Blender, so I improved a lot along the way — especially in lighting and modeling.</p>
-              <p>I learned to start renders with just a few samples. That saves a lot of time and still lets you test the look and feel.</p>
-              <p>And I got to know EXR and what it can do, especially how much room it leaves for color grading.</p>
+              <p>
+                memories was basically my first big project in Blender, so I
+                improved a lot along the way — especially in lighting and
+                modeling.
+              </p>
+              <p>
+                I learned to start renders with just a few samples. That saves a
+                lot of time and still lets you test the look and feel.
+              </p>
+              <p>
+                And I got to know EXR and what it can do, especially how much
+                room it leaves for color grading.
+              </p>
             </div>
           </section>
           <a class="pj-next io" href="#work/resonance"
@@ -2248,9 +2500,14 @@
           <h2 id="work-resonance-h" tabindex="-1" data-wip>RES0N4NCE</h2>
           <figure class="pj-film rv">
             <div class="pj-ph"><span class="mono">Work in progress</span></div>
-            <figcaption class="mono"><span>Work in progress, 2026</span></figcaption>
+            <figcaption class="mono">
+              <span>Work in progress, 2026</span>
+            </figcaption>
           </figure>
-          <p class="lead">An audio visualizer: a song I produced in FL Studio, and an environment built in Blender that reacts to it in Unreal Engine 5.</p>
+          <p class="lead">
+            An audio visualizer: a song I produced in FL Studio, and an
+            environment built in Blender that reacts to it in Unreal Engine 5.
+          </p>
           <dl class="pj-facts">
             <div>
               <dt class="mono">Year</dt>
@@ -2271,10 +2528,22 @@
           </dl>
           <section class="pj-ch io">
             <span class="pj-no mono">Idea</span>
-            <p class="pj-big">Visuals and music — my two interests in one project.</p>
+            <p class="pj-big">
+              Visuals and music — my two interests in one project.
+            </p>
             <div class="pj-body">
-              <p>RES0N4NCE was created in the module “Self Inspired Project”, where we were supposed to follow our own interests. Mine were clearly visuals and music. I’ve been into music production for a while (even though I’m still an absolute beginner) and into visuals made with tools like Blender or Unreal Engine. So I chose this project to expand my skills in both.</p>
-              <p>The project isn’t finished yet. What you see here is the current state, and I’ll keep updating it.</p>
+              <p>
+                RES0N4NCE was created in the module “Self Inspired Project”,
+                where we were supposed to follow our own interests. Mine were
+                clearly visuals and music. I’ve been into music production for a
+                while (even though I’m still an absolute beginner) and into
+                visuals made with tools like Blender or Unreal Engine. So I
+                chose this project to expand my skills in both.
+              </p>
+              <p>
+                The project isn’t finished yet. What you see here is the current
+                state, and I’ll keep updating it.
+              </p>
             </div>
           </section>
           <section class="pj-ch io">
@@ -2282,15 +2551,24 @@
             <div class="pj-points">
               <div>
                 <h4>FL Studio</h4>
-                <p>I produced a song in FL Studio that the whole environment reacts to.</p>
+                <p>
+                  I produced a song in FL Studio that the whole environment
+                  reacts to.
+                </p>
               </div>
               <div>
                 <h4>Blender</h4>
-                <p>I modeled the environment in Blender and then brought it into Unreal Engine 5.</p>
+                <p>
+                  I modeled the environment in Blender and then brought it into
+                  Unreal Engine 5.
+                </p>
               </div>
               <div>
                 <h4>Unreal Engine 5</h4>
-                <p>With Niagara systems and lots of Blueprints, I made objects and particles react to the song’s frequencies.</p>
+                <p>
+                  With Niagara systems and lots of Blueprints, I made objects
+                  and particles react to the song’s frequencies.
+                </p>
               </div>
             </div>
           </section>
@@ -2298,7 +2576,11 @@
             <span class="pj-no mono">What I learned</span>
             <p class="pj-big">A lot about Unreal Engine.</p>
             <div class="pj-body">
-              <p>Before this, I’d only worked with Unity, and in a completely different area (game dev). But I really liked the node-based way of developing in Unreal.</p>
+              <p>
+                Before this, I’d only worked with Unity, and in a completely
+                different area (game dev). But I really liked the node-based way
+                of developing in Unreal.
+              </p>
             </div>
           </section>
           <a class="pj-next io" href="#work/moon"
@@ -2321,7 +2603,9 @@
           <figure class="pj-film rv">
             <div class="pj-ph"><span class="mono">Coming soon</span></div>
           </figure>
-          <p class="lead">“The moon fell into the lake, and the fish dreamed of light.”</p>
+          <p class="lead">
+            “The moon fell into the lake, and the fish dreamed of light.”
+          </p>
           <dl class="pj-facts">
             <div>
               <dt class="mono">Year</dt>
@@ -2344,7 +2628,14 @@
             <span class="pj-no mono">Idea</span>
             <p class="pj-big">One sentence as the whole script.</p>
             <div class="pj-body">
-              <p>I wanted to learn After Effects properly, so I set myself a project: a roughly 40-second animation made from simple shapes only. Thinking in 2D shapes is honestly hard for me, 3D scenes in Blender are much easier for me to imagine. So instead of writing a whole story, I started with one sentence and built the scenes around it.</p>
+              <p>
+                I wanted to learn After Effects properly, so I set myself a
+                project: a roughly 40-second animation made from simple shapes
+                only. Thinking in 2D shapes is honestly hard for me, 3D scenes
+                in Blender are much easier for me to imagine. So instead of
+                writing a whole story, I started with one sentence and built the
+                scenes around it.
+              </p>
             </div>
           </section>
           <section class="pj-ch io">
@@ -2352,15 +2643,25 @@
             <div class="pj-points">
               <div>
                 <h4>Cinematic 2D</h4>
-                <p>Gradients, glow and grain on simple circles and ellipses, so flat shapes still look cinematic.</p>
+                <p>
+                  Gradients, glow and grain on simple circles and ellipses, so
+                  flat shapes still look cinematic.
+                </p>
               </div>
               <div>
                 <h4>Camera</h4>
-                <p>The camera moves down and introduces a new background. The transition is meant to feel seamless, so I worked with 3D layers and a camera in After Effects.</p>
+                <p>
+                  The camera moves down and introduces a new background. The
+                  transition is meant to feel seamless, so I worked with 3D
+                  layers and a camera in After Effects.
+                </p>
               </div>
               <div>
                 <h4>Light</h4>
-                <p>The moon’s glow flickers and fades. I controlled that with expressions instead of setting every keyframe by hand.</p>
+                <p>
+                  The moon’s glow flickers and fades. I controlled that with
+                  expressions instead of setting every keyframe by hand.
+                </p>
               </div>
             </div>
           </section>
@@ -2368,7 +2669,14 @@
             <span class="pj-no mono">What I learned</span>
             <p class="pj-big">Shape layers instead of clips.</p>
             <div class="pj-body">
-              <p>The project helped me improve my easing even further and work with 3D layers and expressions. Most of all, it got me working with shape layers, before that I mostly worked with clips and effects. For my next project with shapes in After Effects I want to use even more camera movement and try my hand at faux 3D. A big inspiration for that is Ordinary Folk.</p>
+              <p>
+                The project helped me improve my easing even further and work
+                with 3D layers and expressions. Most of all, it got me working
+                with shape layers, before that I mostly worked with clips and
+                effects. For my next project with shapes in After Effects I want
+                to use even more camera movement and try my hand at faux 3D. A
+                big inspiration for that is Ordinary Folk.
+              </p>
             </div>
           </section>
           <a class="pj-next io" href="#work/hotdawgs"
@@ -2425,9 +2733,18 @@
           </dl>
           <section class="pj-ch io">
             <span class="pj-no mono">Gameplay</span>
-            <p class="pj-big">Take orders, build hot dogs, serve customers before they lose patience.</p>
+            <p class="pj-big">
+              Take orders, build hot dogs, serve customers before they lose
+              patience.
+            </p>
             <div class="pj-body">
-              <p>Customers spawn at a fixed point and walk to your stand on their own. When they arrive, their order shows up as a floating UI element above their head. You take it, build the hot dog and hand it over. Get it wrong or take too long and your rating drops. Zero stars, game over.</p>
+              <p>
+                Customers spawn at a fixed point and walk to your stand on their
+                own. When they arrive, their order shows up as a floating UI
+                element above their head. You take it, build the hot dog and
+                hand it over. Get it wrong or take too long and your rating
+                drops. Zero stars, game over.
+              </p>
             </div>
           </section>
           <section class="pj-ch io">
@@ -2440,7 +2757,11 @@
               ><span>Leaving</span>
             </p>
             <div class="pj-body">
-              <p>NavMesh handles the pathfinding to the stand. Once a customer arrives, a timer starts. If you don’t respond in time, they leave and you take a hit.</p>
+              <p>
+                NavMesh handles the pathfinding to the stand. Once a customer
+                arrives, a timer starts. If you don’t respond in time, they
+                leave and you take a hit.
+              </p>
             </div>
           </section>
           <figure class="pj-img io">
@@ -2461,19 +2782,33 @@
             <div class="pj-points">
               <div>
                 <h4>Customer logic</h4>
-                <p>Spawning, walking to the stand, waiting and leaving — all written in C#.</p>
+                <p>
+                  Spawning, walking to the stand, waiting and leaving — all
+                  written in C#.
+                </p>
               </div>
               <div>
                 <h4>Order UI</h4>
-                <p>Orders are world-space UI elements that hover above the customer’s head and always turn to face the camera. Readable from any angle without cluttering the screen.</p>
+                <p>
+                  Orders are world-space UI elements that hover above the
+                  customer’s head and always turn to face the camera. Readable
+                  from any angle without cluttering the screen.
+                </p>
               </div>
               <div>
                 <h4>PS1 look</h4>
-                <p>The low-poly, PS1-inspired style was a deliberate choice to focus on gameplay and atmosphere without getting lost in details. Also, we just like that aesthetic.</p>
+                <p>
+                  The low-poly, PS1-inspired style was a deliberate choice to
+                  focus on gameplay and atmosphere without getting lost in
+                  details. Also, we just like that aesthetic.
+                </p>
               </div>
               <div>
                 <h4>Animation &amp; sound</h4>
-                <p>Customer animations (idle, walking, leaving) with Mixamo and Unity’s animation system, plus the sound effects.</p>
+                <p>
+                  Customer animations (idle, walking, leaving) with Mixamo and
+                  Unity’s animation system, plus the sound effects.
+                </p>
               </div>
             </div>
           </section>
@@ -2481,8 +2816,17 @@
             <span class="pj-no mono">Team</span>
             <p class="pj-big">Built as a duo.</p>
             <div class="pj-body">
-              <p>I handled environment design and programming, mainly the customer logic and the order system. The 3D models were made together with my partner. We used GitHub, so version control and collaborative development were part of the workflow from the start.</p>
-              <p>Next steps could be a progression system for upgrading your stand, more complex orders and rush hour moments.</p>
+              <p>
+                I handled environment design and programming, mainly the
+                customer logic and the order system. The 3D models were made
+                together with my partner. We used GitHub, so version control and
+                collaborative development were part of the workflow from the
+                start.
+              </p>
+              <p>
+                Next steps could be a progression system for upgrading your
+                stand, more complex orders and rush hour moments.
+              </p>
             </div>
           </section>
           <a
@@ -2499,31 +2843,109 @@
         </div>
       </section>
 
-      <section class="page archive" id="work-archive" aria-labelledby="work-archive-h" inert>
+      <section
+        class="page archive"
+        id="work-archive"
+        aria-labelledby="work-archive-h"
+        inert
+      >
         <div class="inner">
           <a class="ctl mono close" href="#work">← Work</a>
           <h2 id="work-archive-h" tabindex="-1">Archive</h2>
-          <p class="lead">Posters, small animations and experiments — pieces that live outside the main work.</p>
+          <p class="lead">
+            Posters, small animations and experiments — pieces that live outside
+            the main work.
+          </p>
           <!-- Neue Stücke: <li class="ar-item"> mit data-title/-kind/-year und data-ar (Seitenverhältnis).
                Bilder als img[data-src], Filme als video[data-poster] — geladen wird erst beim Öffnen. -->
-          <div class="ar" data-archive tabindex="0" aria-roledescription="carousel" aria-label="Archive">
+          <div
+            class="ar"
+            data-archive
+            tabindex="0"
+            aria-roledescription="carousel"
+            aria-label="Archive"
+          >
             <ul class="ar-track" role="list">
-            <li class="ar-item" data-title="Abnormal Architecture" data-kind="Poster · Photoshop · Blender" data-year="2026" data-ar="16 / 9">
-              <img class="ar-media" data-src="media/archive/abnormal-architecture.webp" alt="Poster „abnormal architecture“: a dark room with a skylight, walls dissolving into fragments" width="1600" height="900" decoding="async" draggable="false" />
-            </li>
-            <li class="ar-item" data-title="Audio Visual" data-kind="TouchDesigner" data-year="2026" data-ar="16 / 9">
-              <video class="ar-media" data-poster="media/archive/audio-visual-poster.jpg" preload="none" muted loop playsinline aria-label="Audio-reactive line study made in TouchDesigner"><source src="media/archive/audio-visual.mp4" type="video/mp4" /></video>
-              <div class="ar-vctl"><button type="button" class="ctl mono" data-v="play">Pause</button><button type="button" class="ctl mono" data-v="mute">Mute</button></div>
-            </li>
-            <li class="ar-item" data-title="Skatemate" data-kind="Magazine Cover · Photoshop" data-year="2026" data-ar="1200 / 1698">
-              <img class="ar-media" data-src="media/archive/skatemate.webp" alt="Magazine cover „Skatemate“: a skater mid-kickflip against a deep blue sky, red headline" width="1200" height="1698" decoding="async" draggable="false" />
-            </li>
-            <li class="ar-item" data-title="Utopia" data-kind="Poster · Photoshop" data-year="2026" data-ar="16 / 9">
-              <img class="ar-media" data-src="media/archive/utopia.webp" alt="Poster „utopia“: chrome lettering with soap bubbles over a blurred green landscape" width="1600" height="900" decoding="async" draggable="false" />
-            </li>
-            <li class="ar-item" data-title="Volatile Euphoria" data-kind="Poster · Photoshop" data-year="2026" data-ar="1 / 1">
-              <img class="ar-media" data-src="media/archive/volatile-euphoria.webp" alt="Poster „Volatile euphoria“: two dancing skeletons under violet light" width="1000" height="1000" decoding="async" draggable="false" />
-            </li>
+              <li
+                class="ar-item"
+                data-title="Abnormal Architecture"
+                data-kind="Poster · Photoshop · Blender"
+                data-year="2026"
+                data-ar="16 / 9"
+              >
+                <img
+                  class="ar-media"
+                  data-src="media/archive/abnormal-architecture.webp"
+                  alt="Poster „abnormal architecture“: a dark room with a skylight, walls dissolving into fragments"
+                  width="1600"
+                  height="900"
+                  decoding="async"
+                  draggable="false"
+                />
+              </li>
+              <li
+                class="ar-item"
+                data-title="Audio Visual"
+                data-kind="TouchDesigner"
+                data-year="2026"
+                data-ar="16 / 9"
+              >
+                <video
+                  class="ar-media"
+                  data-poster="media/archive/audio-visual-poster.jpg"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                  aria-label="Audio-reactive line study made in TouchDesigner"
+                >
+                  <source
+                    src="media/archive/audio-visual.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+                <div class="ar-vctl">
+                  <button type="button" class="ctl mono" data-v="play">
+                    Pause</button
+                  ><button type="button" class="ctl mono" data-v="mute">
+                    Mute
+                  </button>
+                </div>
+              </li>
+              <li
+                class="ar-item"
+                data-title="Utopia"
+                data-kind="Poster · Photoshop"
+                data-year="2026"
+                data-ar="16 / 9"
+              >
+                <img
+                  class="ar-media"
+                  data-src="media/archive/utopia.webp"
+                  alt="Poster „utopia“: chrome lettering with soap bubbles over a blurred green landscape"
+                  width="1600"
+                  height="900"
+                  decoding="async"
+                  draggable="false"
+                />
+              </li>
+              <li
+                class="ar-item"
+                data-title="Volatile Euphoria"
+                data-kind="Poster · Photoshop"
+                data-year="2026"
+                data-ar="1 / 1"
+              >
+                <img
+                  class="ar-media"
+                  data-src="media/archive/volatile-euphoria.webp"
+                  alt="Poster „Volatile euphoria“: two dancing skeletons under violet light"
+                  width="1000"
+                  height="1000"
+                  decoding="async"
+                  draggable="false"
+                />
+              </li>
             </ul>
           </div>
           <div class="ar-meta" aria-live="polite">
@@ -2549,10 +2971,9 @@
               <p>
                 Besides my studies I’m employed as a Community Manager at an
                 agency, where I look after social media accounts of brands such
-                as Condor, OBI and DGB. At
-                some point, I would love to be involved in productions such as
-                films, as storytelling and conveying emotions are my greatest
-                passions.
+                as Condor, OBI and DGB. At some point, I would love to be
+                involved in productions such as films, as storytelling and
+                conveying emotions are my greatest passions.
               </p>
             </div>
             <div class="rv">
@@ -2632,12 +3053,18 @@
           </div>
         </div>
       </section>
-      <section class="page legal" id="privacy" aria-labelledby="privacy-h" inert>
+      <section
+        class="page legal"
+        id="privacy"
+        aria-labelledby="privacy-h"
+        inert
+      >
         <div class="inner">
           <button class="ctl mono close" data-close>← Close</button>
           <h2 id="privacy-h" tabindex="-1">Privacy</h2>
           <p class="lead">
-            No cookies, no tracking, no analytics. Here’s what still happens with your data.
+            No cookies, no tracking, no analytics. Here’s what still happens
+            with your data.
           </p>
           <div class="rule">
             <span class="label mono">Responsible</span>
@@ -2647,38 +3074,66 @@
           <div class="rule">
             <span class="label mono">Hosting</span>
             <p>
-              This website is hosted on GitHub Pages (GitHub Inc., USA). When you visit it, GitHub automatically processes technical data such as your IP address, browser type and time of access. That’s necessary to deliver the site and protect it from attacks. GitHub participates in the EU-US Data Privacy Framework. Legal basis is my legitimate interest in running this website securely (Art. 6(1)(f) GDPR).
+              This website is hosted on GitHub Pages (GitHub Inc., USA). When
+              you visit it, GitHub automatically processes technical data such
+              as your IP address, browser type and time of access. That’s
+              necessary to deliver the site and protect it from attacks. GitHub
+              participates in the EU-US Data Privacy Framework. Legal basis is
+              my legitimate interest in running this website securely (Art.
+              6(1)(f) GDPR).
             </p>
-            <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a></p>
+            <p>
+              <a
+                href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Privacy Statement</a
+              >
+            </p>
           </div>
           <div class="rule">
             <span class="label mono">Email</span>
             <p>
-              If you write me an email, I only use your address and message to reply. Emails are forwarded by my domain provider Porkbun (USA) and stored in Gmail (Google). I delete messages once they’re no longer needed. Legal basis is Art. 6(1)(b) and (f) GDPR.
+              If you write me an email, I only use your address and message to
+              reply. Emails are forwarded by my domain provider Porkbun (USA)
+              and stored in Gmail (Google). I delete messages once they’re no
+              longer needed. Legal basis is Art. 6(1)(b) and (f) GDPR.
             </p>
           </div>
           <div class="rule">
             <span class="label mono">Stored in your browser</span>
             <p>
-              The site remembers your language and whether the sound is on or off. This is saved only in your own browser (local storage), is never sent anywhere and isn’t a cookie. You can delete it anytime in your browser settings. It’s strictly necessary for these functions (§ 25(2) no. 2 TDDDG).
+              The site remembers your language and whether the sound is on or
+              off. This is saved only in your own browser (local storage), is
+              never sent anywhere and isn’t a cookie. You can delete it anytime
+              in your browser settings. It’s strictly necessary for these
+              functions (§ 25(2) no. 2 TDDDG).
             </p>
           </div>
           <div class="rule">
             <span class="label mono">Fonts &amp; links</span>
             <p>
-              All fonts are hosted on this server, so no connection to Google or other third parties is made. Some project pages link to YouTube. Only when you click such a link do you leave this site, and the provider’s privacy policy applies.
+              All fonts are hosted on this server, so no connection to Google or
+              other third parties is made. Some project pages link to YouTube.
+              Only when you click such a link do you leave this site, and the
+              provider’s privacy policy applies.
             </p>
           </div>
           <div class="rule">
             <span class="label mono">Your rights</span>
             <p>
-              You can ask me at any time what data I have about you, and have it corrected or deleted (Art. 15–21 GDPR). Just send me an email. You can also complain to a data protection authority.
+              You can ask me at any time what data I have about you, and have it
+              corrected or deleted (Art. 15–21 GDPR). Just send me an email. You
+              can also complain to a data protection authority.
             </p>
           </div>
           <div class="rule">
             <span class="label mono">Copyright</span>
             <p>
-              All projects, images, videos and texts on this site are my own work, partly created together with the project partners named, and are protected by copyright. Copying, reusing or publishing them, in whole or in part, is not allowed without my written permission.
+              All projects, images, videos and texts on this site are my own
+              work, partly created together with the project partners named, and
+              are protected by copyright. Copying, reusing or publishing them,
+              in whole or in part, is not allowed without my written permission.
             </p>
           </div>
           <div class="rule">
@@ -2689,9 +3144,25 @@
       </section>
     </main>
     <!-- Archiv-Großansicht: Kopie des aktiven Stücks, fliegt aus dem Karussell auf -->
-    <div class="ar-zoom" role="dialog" aria-modal="true" aria-label="Archive piece" hidden>
-      <div class="ar-vctl" hidden><button type="button" class="ctl mono" data-v="play">Pause</button><button type="button" class="ctl mono" data-v="mute">Mute</button></div>
-      <div class="ar-zoom-cap"><span class="ar-zoom-title"></span><span class="ar-zoom-ctl"><button type="button" class="ctl mono ar-zoom-close">Close</button></span></div>
+    <div
+      class="ar-zoom"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Archive piece"
+      hidden
+    >
+      <div class="ar-vctl" hidden>
+        <button type="button" class="ctl mono" data-v="play">Pause</button
+        ><button type="button" class="ctl mono" data-v="mute">Mute</button>
+      </div>
+      <div class="ar-zoom-cap">
+        <span class="ar-zoom-title"></span
+        ><span class="ar-zoom-ctl"
+          ><button type="button" class="ctl mono ar-zoom-close">
+            Close
+          </button></span
+        >
+      </div>
     </div>
     <canvas id="seeds" aria-hidden="true"></canvas>
 
@@ -2843,6 +3314,13 @@
          Gläserne Glockentöne, leises Luft-Ticken, Windstöße für die Übergänge.
          Der AudioContext entsteht erst bei der ersten Berührung (Browserregel).
      ==================================================================== */
+        /* Sound-Modus: "off" (Start), "sfx" (nur Effekte) oder "all" (Wind + Effekte).
+           Die Wahl bleibt gespeichert; ältere Werte ("on") zählen als aus.    */
+        let sndMode = "off";
+        try {
+          const s = localStorage.getItem("sound");
+          if (s === "sfx" || s === "all") sndMode = s;
+        } catch (e) {}
         const SFX = (() => {
           let ctx, master, verb, noise;
           function init() {
@@ -2886,7 +3364,7 @@
              (z. B. der allererste Klick) setzt ein, sobald er läuft. Ohne Aktion
              (Hover vor dem ersten Klick) wird nichts vorgemerkt.              */
           const live = () => {
-            if (!ctx) return false;
+            if (!ctx || sndMode === "off") return false;
             if (ctx.state === "running") return true;
             const ua = navigator.userActivation;
             if (ctx.state === "suspended" && (!ua || ua.isActive)) {
@@ -2969,8 +3447,8 @@
             src.stop(t + dur + 0.05);
           }
           // iOS gibt Ton erst bei touchend/click frei — auf allen diesen Ereignissen anwerfen
-          ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((e) =>
-            addEventListener(e, init, { passive: true, capture: true }),
+          ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(
+            (e) => addEventListener(e, init, { passive: true, capture: true }),
           );
           /* Luftzug über der Pusteblume: EINE durchgehende Klangschicht statt
              einzelner Stöße. Sie läuft dauerhaft (stumm), Lautstärke, Helligkeit
@@ -3026,7 +3504,7 @@
           }
           // langsam ausklingen (~3 s), nächste Berührung knüpft nahtlos an
           function breezeOff() {
-            if (!bz || !live()) return;
+            if (!bz || !ctx) return; // auch nach dem Muten ausklingen lassen
             bz.g.gain.setTargetAtTime(0, ctx.currentTime, 0.9);
           }
 
@@ -3063,17 +3541,38 @@
               );
           }, 40);
         };
-        /* Zustand bewusst als eigene Variable, nicht aus dem Audio-Element abgeleitet:
-     scheitert das Abspielen einmal, bliebe der Button sonst dauerhaft hängen. */
-        /* Ton ist von Anfang an an (außer man hat ihn früher ausgeschaltet —
-           die Wahl bleibt gespeichert). Browser erlauben Ton aber erst nach der
-           ersten Nutzeraktion: Der Wind setzt beim ersten Klick, Tipp oder
-           Tastendruck ein, egal wo — und genau dann erscheint der Hinweis,
-           wie man ihn wieder ausschaltet.                                     */
-        let soundOn = true;
+        /* soundOn = Wind läuft (nur im Modus "all"). Eigene Variable, nicht aus
+           dem Audio-Element abgeleitet: scheitert das Abspielen einmal, bliebe
+           der Schalter sonst hängen. Die Seite startet stumm; Browser erlauben
+           Ton ohnehin erst nach der ersten Nutzeraktion.                     */
+        const snd = $("#snd"),
+          sndState = snd.querySelector(".snd-state"),
+          sndOpts = [...snd.querySelectorAll("[data-snd]")];
+        // Wer schon einmal gewählt hat, braucht das Label nicht mehr
         try {
-          soundOn = localStorage.getItem("sound") !== "off";
+          if (/^(off|sfx|all)$/.test(localStorage.getItem("sound") || ""))
+            snd.classList.add("known");
         } catch (e) {}
+        // Nach der ersten Wahl: Label kurz zeigen, sobald das Menü zu ist, dann weg
+        let chosen = false,
+          knownTimer = 0;
+        const retire = () => {
+          if (!chosen || snd.classList.contains("known")) return;
+          clearTimeout(knownTimer);
+          knownTimer = setTimeout(() => {
+            // Touch: :hover/:focus „klebt“ nach dem Tippen, zählt dort nur .open
+            const busy = noHover()
+              ? snd.classList.contains("open")
+              : snd.matches(":hover, :focus-within, .open");
+            if (!busy)
+              snd.classList.add("known");
+            else retire();
+          }, 1800);
+        };
+        snd.addEventListener("pointerleave", retire);
+        snd.addEventListener("focusout", retire);
+        let soundOn = sndMode === "all",
+          lastOn = sndMode === "off" ? "all" : sndMode; // Ziel für Klick auf die Welle
         let windStarted = false;
         const startWind = () => {
           if (windStarted || !soundOn) return;
@@ -3081,70 +3580,92 @@
           wind.volume = 0;
           wind
             .play()
-            .then(() => {
-              ramp(1);
-              showHint();
-            })
+            .then(() => ramp(1))
             .catch(() => (windStarted = false)); // nächste Aktion versucht es erneut
         };
         ["pointerdown", "touchend", "click", "keydown"].forEach((t) =>
           addEventListener(t, startWind, { capture: true, passive: true }),
         );
-        // Direkt beim Laden versuchen: klappt, wenn der Browser Ton erlaubt
-        // (z. B. Chrome bei Stammbesuchern, Safari mit „Automatische Wiedergabe: Alle“).
-        // Sonst lehnt er ab und der erste Klick/Tipp/Tastendruck startet den Wind.
-        startWind();
-        btn.addEventListener("click", () => {
-          soundOn = !soundOn;
+        startWind(); // klappt, wenn der Browser Ton schon erlaubt
+
+        function setMode(m) {
+          chosen = true;
+          retire();
+          if (m === sndMode) return;
+          sndMode = m;
+          if (m !== "off") lastOn = m;
           try {
-            localStorage.setItem("sound", soundOn ? "on" : "off");
+            localStorage.setItem("sound", m);
           } catch (e) {}
-          if (soundOn) {
-            windStarted = true;
+          if (m === "all" && !soundOn) {
+            soundOn = windStarted = true;
             wind.volume = 0;
             wind.play().catch(() => {});
             ramp(1);
-          } else ramp(0, () => wind.pause());
-          btn.setAttribute("aria-pressed", String(soundOn));
-          btn.setAttribute("aria-label", soundLabel());
-          if (soundOn) {
+          } else if (m !== "all" && soundOn) {
+            soundOn = false;
+            ramp(0, () => wind.pause());
+          }
+          if (m === "off") SFX.breezeOff();
+          else {
             SFX.chime(NOTE.close, 0.08);
             SFX.chime(NOTE.about, 0.07, 0.12);
-          } else {
-            SFX.chime(NOTE.about, 0.07);
-            SFX.chime(NOTE.close, 0.06, 0.12);
           }
+          syncSnd();
           animateWave();
-          hideHint();
+        }
+        // Zustand, Auswahl und Screenreader-Label (sprachabhängig)
+        const SND_T = {
+          en: { off: "Sound off", sfx: "Effects only", all: "Sound on" },
+          de: { off: "Sound aus", sfx: "Nur Effekte", all: "Sound an" },
+        };
+        function syncSnd() {
+          const de = document.documentElement.lang === "de";
+          sndState.textContent = SND_T[de ? "de" : "en"][sndMode];
+          sndOpts.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.snd === sndMode)),
+          );
+          const off = sndMode === "off";
+          btn.setAttribute("aria-pressed", String(!off));
+          btn.setAttribute(
+            "aria-label",
+            de
+              ? off
+                ? "Sound einschalten"
+                : "Sound ausschalten"
+              : off
+                ? "Turn sound on"
+                : "Turn sound off",
+          );
+        }
+        // Maus: Klick auf die Welle schaltet aus bzw. zurück auf die letzte Wahl.
+        // Touch (kein Hover): Tipp auf die Welle klappt die Auswahl auf.
+        const noHover = () => matchMedia("(hover: none)").matches;
+        btn.addEventListener("click", () => {
+          if (noHover()) snd.classList.toggle("open");
+          else setMode(sndMode === "off" ? lastOn : "off");
         });
+        sndOpts.forEach((b) =>
+          b.addEventListener("click", () => {
+            setMode(b.dataset.snd);
+            if (noHover())
+              setTimeout(() => snd.classList.remove("open"), 700);
+          }),
+        );
+        addEventListener(
+          "pointerdown",
+          (e) => {
+            if (!snd.contains(e.target)) snd.classList.remove("open");
+          },
+          true,
+        );
 
-        /* Hinweis neben der Welle, sobald der Ton einsetzt: einmal pro Besuch,
-           ein paar Sekunden lang — „Sound on — click to mute“.               */
-        const hint = btn.querySelector(".sound-hint");
-        let hintTimer = 0;
-        function hideHint() {
-          clearTimeout(hintTimer);
-          hint.classList.remove("show");
-        }
-        function showHint() {
-          try {
-            if (sessionStorage.getItem("soundHint") === "1") return;
-            sessionStorage.setItem("soundHint", "1");
-          } catch (e) {}
-          const de = document.documentElement.lang === "de",
-            tap = matchMedia("(pointer: coarse)").matches;
-          hint.textContent = de
-            ? `Ton an – zum Ausschalten ${tap ? "tippen" : "klicken"}`
-            : `Sound on — ${tap ? "tap" : "click"} to mute`;
-          hint.classList.add("show");
-          hintTimer = setTimeout(hideHint, 6500);
-        }
-
-        /* Audiowelle: schwingt bei Ton, läuft beim Muten weich zur flachen Linie aus
-     und hält dann ganz an — kein rAF-Loop, solange nichts zu tun ist.          */
+        /* Audiowelle: schwingt je nach Modus schwach (Effekte) oder voll (alles),
+           läuft beim Muten weich zur flachen Linie aus und hält dann ganz an. */
         const bars = [...btn.querySelectorAll(".wave i")];
         const MIN = 0.12,
-          mid = (bars.length - 1) / 2;
+          mid = (bars.length - 1) / 2,
+          AMP = { off: 0, sfx: 0.35, all: 1 };
         const wv = bars.map((_, i) => ({
           f1: 3.1 + i * 0.9,
           f2: 5.3 + ((i * 1.7) % 2.3),
@@ -3154,7 +3675,7 @@
         let amp = 0,
           waveRaf = null;
         const waveTick = (now) => {
-          amp += ((soundOn ? 1 : 0) - amp) * 0.07;
+          amp += (AMP[sndMode] - amp) * 0.07;
           const t = now / 1000;
           bars.forEach((b, i) => {
             const q = wv[i];
@@ -3164,7 +3685,7 @@
               0.2 * Math.sin(t * q.f2 + q.p * 1.7); // 0.1 … 1
             b.style.transform = `scaleY(${MIN + (1 - MIN) * amp * n * q.env})`;
           });
-          if (!soundOn && amp < 0.003) {
+          if (sndMode === "off" && amp < 0.003) {
             amp = 0;
             waveRaf = null;
             bars.forEach((b) => (b.style.transform = ""));
@@ -3177,17 +3698,17 @@
             // keine Bewegung: nur statisch zwischen Welle und Linie wechseln
             bars.forEach(
               (b, i) =>
-                (b.style.transform = soundOn
-                  ? `scaleY(${MIN + (1 - MIN) * 0.75 * wv[i].env})`
-                  : ""),
+                (b.style.transform =
+                  sndMode !== "off"
+                    ? `scaleY(${MIN + (1 - MIN) * 0.75 * AMP[sndMode] * wv[i].env})`
+                    : ""),
             );
             return;
           }
           if (!waveRaf) waveRaf = requestAnimationFrame(waveTick);
         }
-        // Startzustand: Welle schwingt schon, bevor der Wind (nach dem ersten Klick) hörbar wird
-        btn.setAttribute("aria-pressed", String(soundOn));
-        if (soundOn) animateWave();
+        syncSnd();
+        if (sndMode !== "off") animateWave();
 
         /* ====================================================================
      4. Samen — Partikel, die beim Übergang aus der Pusteblume wehen
@@ -3219,7 +3740,8 @@
         /* Touch-Geräte: Seite um den oberen Überstand der Bühne scrollen und dort
            halten — so liegt Video hinter Statusleiste und Safari-Leiste (siehe CSS). */
         const bleedTop = () =>
-          parseFloat(getComputedStyle(root).getPropertyValue("--bleed-top")) || 0;
+          parseFloat(getComputedStyle(root).getPropertyValue("--bleed-top")) ||
+          0;
         function pinScroll() {
           const y = bleedTop();
           if (y && Math.abs(scrollY - y) > 0.5) scrollTo(0, y);
@@ -3259,18 +3781,28 @@
           // Korn: eine Zelle ≈ ein Pixel des Videos (wie in After Effects),
           // aber nie gröber als 1 CSS-Pixel und nie feiner als 1 Gerätepixel
           const portrait = innerHeight > innerWidth && innerWidth <= 700;
-          const videoPx = Math.max(innerWidth / (portrait ? 608 : 1920), innerHeight / 1080);
-          const cell = Math.max(1 / (devicePixelRatio || 1), Math.min(1, videoPx));
+          const videoPx = Math.max(
+            innerWidth / (portrait ? 608 : 1920),
+            innerHeight / 1080,
+          );
+          const cell = Math.max(
+            1 / (devicePixelRatio || 1),
+            Math.min(1, videoPx),
+          );
           grainEl.style.backgroundSize = 256 * cell + "px";
         }
         layout();
         addEventListener("resize", layout, { passive: true });
         // Touch: jedes Verrutschen (Hash-Sprung, Zurück-Cache, Drehen) sofort zurückholen
         if (bleedTop()) {
-          addEventListener("scroll", () => {
-            pinScroll();
-            measureStage();
-          }, { passive: true });
+          addEventListener(
+            "scroll",
+            () => {
+              pinScroll();
+              measureStage();
+            },
+            { passive: true },
+          );
           addEventListener("pageshow", layout);
           addEventListener("orientationchange", () => setTimeout(layout, 300));
         }
@@ -3797,7 +4329,7 @@
           "click",
           (e) => {
             const el = e.target.closest("a, button");
-            if (!el || el === btn) return;
+            if (!el || el.closest("#snd")) return;
             if (el.classList.contains("film-hit")) {
               SFX.tick(0.05);
               return;
@@ -3853,7 +4385,10 @@
           function layout() {
             const H = stage.clientHeight;
             if (!H) return; // Seite (noch) nicht sichtbar
-            const maxW = Math.min(innerWidth * (innerWidth < 700 ? 0.84 : 0.74), 900),
+            const maxW = Math.min(
+                innerWidth * (innerWidth < 700 ? 0.84 : 0.74),
+                900,
+              ),
               gap = Math.max(16, innerWidth * 0.03);
             const dims = items.map((it) => {
               const [a, b] = it.dataset.ar.split("/").map(Number);
@@ -3869,23 +4404,32 @@
             });
             const sc = (i) => (i === active ? 1 : SIDE);
             // Endlos: jedes Stück bekommt den Platz, der ihm im Kreis am nächsten liegt
-            const lo = dir >= 0 ? -Math.floor((n - 1) / 2) : -Math.ceil((n - 1) / 2);
+            const lo =
+              dir >= 0 ? -Math.floor((n - 1) / 2) : -Math.ceil((n - 1) / 2);
             const prev = offs;
-            offs = items.map((_, i) => ((((i - active - lo) % n) + n) % n) + lo);
-            const order = items.map((_, i) => i).sort((a, b) => offs[a] - offs[b]);
+            offs = items.map(
+              (_, i) => ((((i - active - lo) % n) + n) % n) + lo,
+            );
+            const order = items
+              .map((_, i) => i)
+              .sort((a, b) => offs[a] - offs[b]);
             const c = order.indexOf(active);
             xs = items.map(() => 0);
             for (let k = c + 1; k < n; k++) {
-              const i = order[k], j = order[k - 1];
+              const i = order[k],
+                j = order[k - 1];
               xs[i] = xs[j] + (dims[j].w * sc(j) + dims[i].w * sc(i)) / 2 + gap;
             }
             for (let k = c - 1; k >= 0; k--) {
-              const i = order[k], j = order[k + 1];
+              const i = order[k],
+                j = order[k + 1];
               xs[i] = xs[j] - (dims[j].w * sc(j) + dims[i].w * sc(i)) / 2 - gap;
             }
             // Stücke, die auf die andere Seite wechseln, springen unsichtbar
             // und blenden dort ein, statt quer durchs Bild zu fliegen
-            const jump = items.filter((_, i) => prev.length && Math.abs(offs[i] - prev[i]) > 1);
+            const jump = items.filter(
+              (_, i) => prev.length && Math.abs(offs[i] - prev[i]) > 1,
+            );
             jump.forEach((it) => {
               const i = items.indexOf(it);
               it.style.transition = "none";
@@ -3919,18 +4463,31 @@
           }
 
           // Nur der Film in der Mitte läuft (stumm); die übrigen ruhen
-          /* Filme laufen mit Ton. Erlaubt der Browser das (noch) nicht — etwa
-             beim direkten Aufruf ohne Klick —, läuft der Film stumm weiter. */
-          let userMuted = false, // eigene Wahl über den Mute-Schalter
+          /* Filme laufen standardmäßig stumm; Ton nur über den Schalter. Erlaubt
+             der Browser Ton (noch) nicht, läuft der Film stumm weiter.      */
+          let userMuted = true, // eigene Wahl über den Mute-Schalter
             userPaused = false; // eigene Wahl über Play/Pause (gilt bis zum nächsten Stück)
           const zoomCtl = zoomEl.querySelector(".ar-vctl");
-          const ctlBtns = (k) => [...document.querySelectorAll(`.ar-vctl [data-v="${k}"]`)];
+          const ctlBtns = (k) => [
+            ...document.querySelectorAll(`.ar-vctl [data-v="${k}"]`),
+          ];
           const muteBtns = ctlBtns("mute"),
             playBtns = ctlBtns("play");
           const liveVideo = () =>
             (zoomed && zoomed.m.tagName === "VIDEO" && zoomed.m) ||
             (!zoomed && items[active].querySelector("video"));
           // Schalter nur bei Filmen; Beschriftung folgt dem echten Zustand
+          // Icons (14 px, currentColor): Play/Pause zeigt die Aktion, der Lautsprecher den Zustand
+          const ICO = {
+            play: '<path d="M4.4 3v8l6.6-4z" fill="currentColor"/>',
+            pause:
+              '<rect x="4" y="3" width="1.5" height="8" rx=".4" fill="currentColor"/><rect x="8.5" y="3" width="1.5" height="8" rx=".4" fill="currentColor"/>',
+            on: '<path d="M1.5 5.2h2.6L7.6 2.4v9.2L4.1 8.8H1.5z" fill="currentColor"/><path d="M9.6 5.1a2.6 2.6 0 0 1 0 3.8M11.2 3.3a5 5 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+            off: '<path d="M1.5 5.2h2.6L7.6 2.4v9.2L4.1 8.8H1.5z" fill="currentColor"/><path d="M9.8 5.3l3 3.4M12.8 5.3l-3 3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+          };
+          const svg = (k) =>
+            `<svg viewBox="0 0 14 14" aria-hidden="true">${ICO[k]}</svg>`;
+          // Schalter nur bei Filmen; Icon und Label folgen dem echten Zustand
           function muteUi() {
             const v = liveVideo(),
               de = document.documentElement.lang === "de";
@@ -3938,12 +4495,25 @@
             const off = v.muted,
               stopped = v.paused;
             muteBtns.forEach((b) => {
-              b.textContent = off ? (de ? "Ton an" : "Unmute") : de ? "Ton aus" : "Mute";
+              b.innerHTML = svg(off ? "off" : "on");
+              b.setAttribute(
+                "aria-label",
+                off ? (de ? "Ton an" : "Unmute") : de ? "Ton aus" : "Mute",
+              );
               b.setAttribute("aria-pressed", String(off));
             });
             playBtns.forEach((b) => {
-              b.textContent = stopped ? "Play" : "Pause";
-              b.setAttribute("aria-label", stopped ? (de ? "Film abspielen" : "Play film") : de ? "Film pausieren" : "Pause film");
+              b.innerHTML = svg(stopped ? "play" : "pause");
+              b.setAttribute(
+                "aria-label",
+                stopped
+                  ? de
+                    ? "Film abspielen"
+                    : "Play film"
+                  : de
+                    ? "Film pausieren"
+                    : "Pause film",
+              );
             });
           }
           // Klicks auf die Schalter öffnen/schließen nicht die Großansicht
@@ -3971,7 +4541,9 @@
           );
           document
             .querySelectorAll(".lang button")
-            .forEach((b) => b.addEventListener("click", () => setTimeout(muteUi)));
+            .forEach((b) =>
+              b.addEventListener("click", () => setTimeout(muteUi)),
+            );
 
           function loud(v) {
             v.muted = userMuted;
@@ -3985,20 +4557,28 @@
           const duck = () => {
             muteUi();
             if (!soundOn) return;
-            const any = [...document.querySelectorAll(".ar-item video, .ar-zoom video")].some(
-              (v) => !v.paused && !v.muted,
-            );
+            const any = [
+              ...document.querySelectorAll(".ar-item video, .ar-zoom video"),
+            ].some((v) => !v.paused && !v.muted);
             ramp(any ? 0.15 : 1);
           };
           const watch = (v) =>
-            ["play", "pause", "volumechange"].forEach((t) => v.addEventListener(t, duck));
+            ["play", "pause", "volumechange"].forEach((t) =>
+              v.addEventListener(t, duck),
+            );
           stage.querySelectorAll("video").forEach(watch);
 
           function videos() {
             items.forEach((it, i) => {
               const v = it.querySelector("video");
               if (!v) return;
-              if (i === active && here() && !zoomed && !reduced && !userPaused) {
+              if (
+                i === active &&
+                here() &&
+                !zoomed &&
+                !reduced &&
+                !userPaused
+              ) {
                 v.preload = "auto";
                 loud(v);
               } else v.pause();
@@ -4025,7 +4605,16 @@
             justDragged = false;
           stage.addEventListener("pointerdown", (e) => {
             if (e.button !== 0 || zoomed) return;
-            drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, on: false, t: e.timeStamp, x: e.clientX, v: 0 };
+            drag = {
+              id: e.pointerId,
+              x0: e.clientX,
+              y0: e.clientY,
+              dx: 0,
+              on: false,
+              t: e.timeStamp,
+              x: e.clientX,
+              v: 0,
+            };
           });
           stage.addEventListener("pointermove", (e) => {
             if (!drag || e.pointerId !== drag.id) return;
@@ -4037,7 +4626,9 @@
                 return;
               }
               drag.on = true;
-              try { stage.setPointerCapture(e.pointerId); } catch {}
+              try {
+                stage.setPointerCapture(e.pointerId);
+              } catch {}
               stage.classList.add("dragging");
             }
             const dt = Math.max(1, e.timeStamp - drag.t);
@@ -4062,7 +4653,7 @@
               bestD = Infinity;
             xs.forEach((x, i) => {
               const dist = Math.abs(x + proj);
-              if (dist < bestD) (bestD = dist), (best = i);
+              if (dist < bestD) ((bestD = dist), (best = i));
             });
             // kurzer, entschlossener Wisch: wenigstens ein Stück weiter
             if (best === active && Math.abs(proj) > 40)
@@ -4091,7 +4682,8 @@
             "wheel",
             (e) => {
               if (zoomed) return;
-              const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+              const d =
+                Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
               e.preventDefault();
               const now = e.timeStamp;
               if (lock && (now - lastWheel > 160 || now - lock > 900)) lock = 0;
@@ -4125,29 +4717,36 @@
           });
           page.addEventListener("pointercancel", () => (sw = null));
 
-          addEventListener("keydown", (e) => {
-            if (!here()) return;
-            if (zoomed) {
-              if (e.key === "Escape") {
-                // vor dem Esc der Seiten: erst die Großansicht schließen
-                e.preventDefault();
-                e.stopImmediatePropagation();
-                zoomOut();
+          addEventListener(
+            "keydown",
+            (e) => {
+              if (!here()) return;
+              if (zoomed) {
+                if (e.key === "Escape") {
+                  // vor dem Esc der Seiten: erst die Großansicht schließen
+                  e.preventDefault();
+                  e.stopImmediatePropagation();
+                  zoomOut();
+                }
+                return;
               }
-              return;
-            }
-            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-              e.preventDefault();
-              go(active + 1, 1);
-            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-              e.preventDefault();
-              go(active - 1, -1);
-            }
-            else if ((e.key === "Enter" || e.key === " ") && stage.contains(document.activeElement) && !document.activeElement.closest(".ar-vctl")) {
-              e.preventDefault();
-              zoomIn();
-            }
-          }, true);
+              if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                e.preventDefault();
+                go(active + 1, 1);
+              } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                e.preventDefault();
+                go(active - 1, -1);
+              } else if (
+                (e.key === "Enter" || e.key === " ") &&
+                stage.contains(document.activeElement) &&
+                !document.activeElement.closest(".ar-vctl")
+              ) {
+                e.preventDefault();
+                zoomIn();
+              }
+            },
+            true,
+          );
 
           /* Großansicht (FLIP): Kopie liegt in Zielgröße bereit und startet
              skaliert genau über dem Original, dann gleitet sie in die Mitte. */
@@ -4155,11 +4754,18 @@
             const [a, b] = it.dataset.ar.split("/").map(Number),
               mob = innerWidth < 700,
               mw = innerWidth * (mob ? 0.94 : 0.86),
-              mh = innerHeight * (mob ? 0.7 : 0.78) - (it.querySelector("video") ? 40 : 0);
+              mh =
+                innerHeight * (mob ? 0.7 : 0.78) -
+                (it.querySelector("video") ? 40 : 0);
             let w = mw,
               h = w / (a / b);
-            if (h > mh) (h = mh), (w = h * (a / b));
-            return { w, h, l: (innerWidth - w) / 2, t: (innerHeight - h) / 2 - (mob ? 20 : 10) };
+            if (h > mh) ((h = mh), (w = h * (a / b)));
+            return {
+              w,
+              h,
+              l: (innerWidth - w) / 2,
+              t: (innerHeight - h) / 2 - (mob ? 20 : 10),
+            };
           }
           function fromTo(r, t) {
             return `translate(${r.left - t.l}px, ${r.top - t.t}px) scale(${r.width / t.w}, ${r.height / t.h})`;
@@ -4171,13 +4777,24 @@
               r = src.getBoundingClientRect(),
               t = fit(it);
             const m = src.cloneNode(true);
-            Object.assign(m.style, { left: t.l + "px", top: t.t + "px", width: t.w + "px", height: t.h + "px", transform: fromTo(r, t), transition: "none" });
+            Object.assign(m.style, {
+              left: t.l + "px",
+              top: t.t + "px",
+              width: t.w + "px",
+              height: t.h + "px",
+              transform: fromTo(r, t),
+              transition: "none",
+            });
             if (m.tagName === "VIDEO") {
               m.currentTime = src.currentTime;
               watch(m);
               if (userPaused) m.muted = userMuted;
               else loud(m);
-              Object.assign(zoomCtl.style, { left: t.l + "px", top: t.t + t.h + 10 + "px" });
+              Object.assign(zoomCtl.style, {
+                left: t.l + "px",
+                width: t.w + "px",
+                top: t.t + t.h + 4 + "px",
+              });
               zoomCtl.hidden = false;
             }
             zoomEl.prepend(m);
@@ -4300,30 +4917,24 @@
             "Recherche – die Hemmschwelle senken. Jemandes Jacke zu liken fühlt sich weniger exponiert an als das Gesicht.",
           "Next project": "Nächstes Projekt",
           // Projekt: The Moon
-          "2D Motion Graphics · 2026":
-            "2D-Motion-Graphics · 2026",
+          "2D Motion Graphics · 2026": "2D-Motion-Graphics · 2026",
           "A 40-second 2D animation in After Effects, built around a single sentence.":
             "Eine 40-sekündige 2D-Animation in After Effects, gebaut um einen einzigen Satz.",
           "“The moon fell into the lake, and the fish dreamed of light.”":
             "„Der Mond fiel in den See, und die Fische träumten Licht.“",
-          "One sentence as the whole script.":
-            "Ein Satz als ganzes Drehbuch.",
+          "One sentence as the whole script.": "Ein Satz als ganzes Drehbuch.",
           "I wanted to learn After Effects properly, so I set myself a project: a roughly 40-second animation made from simple shapes only. Thinking in 2D shapes is honestly hard for me, 3D scenes in Blender are much easier for me to imagine. So instead of writing a whole story, I started with one sentence and built the scenes around it.":
             "Ich wollte After Effects richtig lernen und habe mir deshalb selbst ein Projekt gesetzt: eine etwa 40-sekündige Animation nur aus einfachen Formen. In 2D-Formen zu denken fällt mir ehrlich gesagt schwer, 3D-Szenen in Blender kann ich mir viel besser vorstellen. Statt eine ganze Geschichte zu schreiben, habe ich deshalb mit einem Satz angefangen und die Szenen darum herum gebaut.",
-          "Cinematic 2D":
-            "Cinematisches 2D",
+          "Cinematic 2D": "Cinematisches 2D",
           "Gradients, glow and grain on simple circles and ellipses, so flat shapes still look cinematic.":
             "Gradients, Glow und Grain auf einfachen Kreisen und Ellipsen, damit flache Formen trotzdem cinematisch wirken.",
-          "Camera":
-            "Kamera",
+          Camera: "Kamera",
           "The camera moves down and introduces a new background. The transition is meant to feel seamless, so I worked with 3D layers and a camera in After Effects.":
             "Die Kamera fährt nach unten und führt dabei einen neuen Hintergrund ein. Der Übergang soll nahtlos wirken, deshalb habe ich in After Effects mit 3D-Ebenen und einer Kamera gearbeitet.",
-          "Light":
-            "Licht",
+          Light: "Licht",
           "The moon’s glow flickers and fades. I controlled that with expressions instead of setting every keyframe by hand.":
             "Der Glow des Mondes flackert und verblasst. Das habe ich über Expressions gesteuert, statt jeden Keyframe von Hand zu setzen.",
-          "Shape layers instead of clips.":
-            "Shape Layers statt Clips.",
+          "Shape layers instead of clips.": "Shape Layers statt Clips.",
           "The project helped me improve my easing even further and work with 3D layers and expressions. Most of all, it got me working with shape layers, before that I mostly worked with clips and effects. For my next project with shapes in After Effects I want to use even more camera movement and try my hand at faux 3D. A big inspiration for that is Ordinary Folk.":
             "Das Projekt hat mir geholfen, mein Easing noch weiter zu verbessern und mit 3D-Ebenen sowie Expressions zu arbeiten. Vor allem aber habe ich dabei gelernt, mit Shape Layers zu arbeiten, vorher habe ich hauptsächlich mit Clips und Effekten gearbeitet. Für mein nächstes Projekt mit Shapes in After Effects möchte ich noch mehr mit Kamerabewegungen arbeiten und mich an Faux 3D versuchen. Inspiriert bin ich dabei vor allem von Ordinary Folk.",
           // Projekt: RES0N4NCE
@@ -4331,14 +4942,12 @@
           "Work in progress, 2026": "In Arbeit, 2026",
           "The project isn’t finished yet. What you see here is the current state, and I’ll keep updating it.":
             "Das Projekt ist noch nicht fertig. Was du hier siehst, ist der aktuelle Stand, und ich ergänze es laufend.",
-          "Audio Visualizer · Work in progress":
-            "Audio-Visualizer · In Arbeit",
+          "Audio Visualizer · Work in progress": "Audio-Visualizer · In Arbeit",
           "An audio visualizer — a song I produced and a 3D world that reacts to it.":
             "Ein Audio-Visualizer – ein selbst produzierter Song und eine 3D-Welt, die darauf reagiert.",
           "An audio visualizer: a song I produced in FL Studio, and an environment built in Blender that reacts to it in Unreal Engine 5.":
             "Ein Audio-Visualizer: ein Song, den ich in FL Studio produziert habe, und eine in Blender gebaute Umgebung, die in Unreal Engine 5 darauf reagiert.",
-          "Audio-reactive 3D":
-            "Audioreaktives 3D",
+          "Audio-reactive 3D": "Audioreaktives 3D",
           "Visuals and music — my two interests in one project.":
             "Visuals und Musik – meine zwei Interessen in einem Projekt.",
           "RES0N4NCE was created in the module “Self Inspired Project”, where we were supposed to follow our own interests. Mine were clearly visuals and music. I’ve been into music production for a while (even though I’m still an absolute beginner) and into visuals made with tools like Blender or Unreal Engine. So I chose this project to expand my skills in both.":
@@ -4349,8 +4958,7 @@
             "Die Umgebung habe ich in Blender modelliert und anschließend in Unreal Engine 5 gebracht.",
           "With Niagara systems and lots of Blueprints, I made objects and particles react to the song’s frequencies.":
             "Mit Niagara-Systemen und zahlreichen Blueprints habe ich Objekte und Partikel auf die Frequenzen des Songs reagieren lassen.",
-          "A lot about Unreal Engine.":
-            "Eine Menge über Unreal Engine.",
+          "A lot about Unreal Engine.": "Eine Menge über Unreal Engine.",
           "Before this, I’d only worked with Unity, and in a completely different area (game dev). But I really liked the node-based way of developing in Unreal.":
             "Vorher hatte ich nur Erfahrung mit Unity, und das in einem ganz anderen Bereich (Game Dev). Die node-basierte Entwicklung in Unreal hat mir aber gefallen.",
           // Projekt: memories
@@ -4358,8 +4966,7 @@
             "Ein Kurzfilm über Nostalgie – und wie leicht man sich darin verlieren kann.",
           "memories is about how nice it is to dwell in memories — and how easily you can get lost in them. If you keep thinking about how good something used to be, you lose sight of the now and of what could still come. Only looking back can make you blind. Nostalgia is beautiful, but just as dangerous once it takes over.":
             "In memories geht es darum, dass es schön ist, in Erinnerungen zu schwelgen – man sich darin aber auch verlieren kann. Wenn man ständig daran denkt, wie schön etwas mal gewesen ist, verliert man den Blick für das Jetzt und für das, was noch kommen könnte. Nur nach hinten zu sehen kann blind machen. Nostalgie ist schön, aber genauso gefährlich, wenn sie überhandnimmt.",
-          "The voice":
-            "Die Stimme",
+          "The voice": "Die Stimme",
           "I mainly worked with moodboards and soaked up a lot of inspiration. Mostly from Pinterest and YouTube, but also on walks, where I watch closely and let things inspire me.":
             "Ich habe hauptsächlich mit Moodboards gearbeitet und mir viel Inspiration reingezogen. Meistens über Pinterest und YouTube, aber auch auf Spaziergängen – da beobachte ich genau und lasse mich davon inspirieren.",
           "I modeled and animated everything in Blender, lighting included. Then I exported the scenes as EXR, so I could color grade them in DaVinci Resolve as precisely as possible and get the cinematic look I wanted.":
@@ -4368,10 +4975,8 @@
             "In After Effects habe ich die Szenen miteinander verknüpft und den roten Faden der Story gebaut. Wohin es sich entwickelt, war nicht von vornherein klar, sondern hat sich im Prozess ergeben. Ich habe mit Nulls, vielen Effekten und teilweise Overlays gearbeitet und dort auch das Sounddesign gemacht. Für manche Szenen kam außerdem Photoshop zum Einsatz.",
           "I recorded the voice myself, and the way I speak in it was very deliberate and exactly how I wanted it. Afterwards I turned it into a female voice with ElevenLabs, because in my opinion that makes it feel even more familiar. That familiarity was meant to bring out the feeling of nostalgia even more.":
             "Die Stimme habe ich selbst eingesprochen, und wie ich dabei rede, war sehr bedacht und genau so gewollt. Anschließend habe ich sie mit ElevenLabs zu einer Frauenstimme gemacht, weil das Gefühl der Vertrautheit so meiner Meinung nach noch stärker wird. Diese Vertrautheit sollte das Gefühl der Nostalgie noch weiter hervorheben.",
-          "Concept & story":
-            "Konzept & Story",
-          "Moodboards & inspiration":
-            "Moodboards & Inspiration",
+          "Concept & story": "Konzept & Story",
+          "Moodboards & inspiration": "Moodboards & Inspiration",
           "3D modeling, animation & lighting in Blender":
             "3D-Modelling, Animation & Licht in Blender",
           "Color grading in DaVinci Resolve":
@@ -4380,8 +4985,7 @@
             "Compositing & Effekte in After Effects",
           "Voiceover & voice design with ElevenLabs":
             "Voiceover & Stimme mit ElevenLabs",
-          "Sound design in After Effects":
-            "Sounddesign in After Effects",
+          "Sound design in After Effects": "Sounddesign in After Effects",
           "Editing selected scenes in Photoshop":
             "Bearbeitung einzelner Szenen in Photoshop",
           "My first big Blender project.":
@@ -4428,59 +5032,50 @@
           "Internships, questions or just a hello — write me.":
             "Praktika, Fragen oder einfach ein Hallo – schreib mir.",
           "Based in": "Standort",
-          "Sound on": "Ton an",
-          "Posters, small animations & experiments": "Poster, kleine Animationen & Experimente",
+          Off: "Aus",
+          "Effects only": "Nur Effekte",
+          Full: "Alles",
+          "Posters, small animations & experiments":
+            "Poster, kleine Animationen & Experimente",
           "Coming soon": "Bald hier",
-          "Approach": "Ansatz",
-          "Idea": "Idee",
-          "Challenge":
-            "Herausforderung",
+          Approach: "Ansatz",
+          Idea: "Idee",
+          Challenge: "Herausforderung",
           "Warm at first — until you burn yourself.":
             "Erst warm – bis man sich daran verbrennt.",
           "As soon as you enter a memory, it’s supposed to feel warm. But that warmth, so pleasant at first, ends up burning you, like a moth that got too close to the fire. The biggest challenge was learning to use light so the scenes look cinematic instead of cheap.":
             "Sobald man eine Erinnerung betritt, soll sie warm wirken. Doch an dieser zuvor noch angenehmen Wärme verbrennt man sich, wie eine Motte, die dem Feuer zu nahe kommt. Die größte Challenge war, zu lernen, Szenen mit Licht cinematisch statt billig aussehen zu lassen.",
-          "Process":
-            "Prozess",
-          "What I did":
-            "Was ich gemacht habe",
-          "What I learned":
-            "Was ich gelernt habe",
-          "Research":
-            "Recherche",
-          "What annoys people about dating apps?":
-            "Was nervt an Dating-Apps?",
+          Process: "Prozess",
+          "What I did": "Was ich gemacht habe",
+          "What I learned": "Was ich gelernt habe",
+          Research: "Recherche",
+          "What annoys people about dating apps?": "Was nervt an Dating-Apps?",
           "We looked at Tinder, Vinted and Bumble to figure out what actually annoys people. One thing came up a lot in interviews: pressure. Classic dating apps put you on the spot immediately. Liking someone’s face is high-stakes. Liking their jacket? Much lower barrier to entry.":
             "Wir haben uns Tinder, Vinted und Bumble angeschaut, um herauszufinden, was Leute wirklich nervt. In den Interviews kam vor allem eins: Druck. Klassische Dating-Apps stellen dich sofort auf den Prüfstand. Jemandes Gesicht zu liken fühlt sich nach viel an. Die Jacke zu liken? Deutlich niedrigere Hemmschwelle.",
-          "Strategy":
-            "Strategie",
+          Strategy: "Strategie",
           "An app that feels playful, not performative.":
             "Eine App, die sich verspielt anfühlt – nicht nach Selbstdarstellung.",
-          "Less social pressure":
-            "Weniger sozialer Druck",
+          "Less social pressure": "Weniger sozialer Druck",
           "Matching happens through style, not faces. The algorithm learns from what you like and what you buy, so there’s no face-first pressure.":
             "Gematcht wird über den Stil, nicht über Gesichter. Der Algorithmus lernt aus dem, was du likest und kaufst – du musst nicht zuerst mit deinem Gesicht überzeugen.",
-          "Rewarding second-hand":
-            "Second-hand lohnt sich",
+          "Rewarding second-hand": "Second-hand lohnt sich",
           "Buying second-hand gives you a visibility boost in the feed. You can switch between dating and shopping at any time, both work with the same swipe.":
             "Wer second-hand kauft, bekommt mehr Sichtbarkeit im Feed. Zwischen Dating und Shopping kannst du jederzeit wechseln, beides funktioniert mit demselben Swipe.",
-          "Faces after the match":
-            "Gesichter erst nach dem Match",
+          "Faces after the match": "Gesichter erst nach dem Match",
           "In the actual Figma file, faces are blurred and only revealed after a match. The prototypes shown here aren’t blurred.":
             "In der eigentlichen Figma-Datei sind Gesichter verschwommen und werden erst nach einem Match sichtbar. Die Prototypen hier sind nicht verschwommen.",
           "Onboarding flow — sign-up, login and introduction, mapped in Lucidchart":
             "Onboarding-Ablauf – Registrierung, Login und Einführung, in Lucidchart",
           "Three core screens, each solving a specific problem.":
             "Drei zentrale Screens, jeder löst ein bestimmtes Problem.",
-          "Profiles":
-            "Profile",
+          Profiles: "Profile",
           "Style over bio. Your outfits do the talking — a feed of looks instead of a static photo and an “I like hiking” blurb.":
             "Stil statt Bio. Deine Outfits sprechen für dich – ein Feed aus Looks statt eines Fotos und „Ich wandere gern“.",
           "Conversations start with the outfit. “Where’s that jacket from?” is a way better opener than a blank message box.":
             "Gespräche starten beim Outfit. „Woher ist die Jacke?“ ist ein viel besserer Einstieg als ein leeres Textfeld.",
           "Switch modes and you’re in the shop. Same mechanic as matching, but you browse second-hand pieces and buy them.":
             "Modus wechseln und du bist im Shop. Gleiche Mechanik wie beim Matchen, nur dass du Second-hand-Teile durchstöberst und kaufst.",
-          "Working as a duo.":
-            "Arbeiten im Duo.",
+          "Working as a duo.": "Arbeiten im Duo.",
           "Working with my partner meant every decision got challenged — and that’s a good thing. You can’t get away with “it just looks right” when someone next to you is asking why. The result is cleaner than anything I would have built alone.":
             "Im Duo wurde jede Entscheidung hinterfragt – und das ist gut so. Mit „sieht halt gut aus“ kommst du nicht durch, wenn jemand neben dir sitzt und nach dem Warum fragt. Das Ergebnis ist sauberer als alles, was ich allein gebaut hätte.",
           "Take orders, build hot dogs, serve customers before they lose patience.":
@@ -4489,28 +5084,21 @@
             "Kunden erscheinen an einem festen Punkt und laufen selbstständig zu deinem Stand. Dort taucht ihre Bestellung als schwebendes UI-Element über ihrem Kopf auf. Du nimmst sie an, baust den Hotdog und gibst ihn raus. Falsche Bestellung oder zu langsam? Dann sinkt deine Bewertung. Null Sterne, Game over.",
           "NavMesh handles the pathfinding to the stand. Once a customer arrives, a timer starts. If you don’t respond in time, they leave and you take a hit.":
             "Ein NavMesh übernimmt die Wegfindung zum Stand. Sobald ein Kunde ankommt, startet ein Timer. Reagierst du nicht rechtzeitig, geht er wieder und du bekommst Abzug.",
-          "What I built":
-            "Mein Part",
-          "Environment and code.":
-            "Umgebung und Code.",
-          "Customer logic":
-            "Kundenlogik",
+          "What I built": "Mein Part",
+          "Environment and code.": "Umgebung und Code.",
+          "Customer logic": "Kundenlogik",
           "Spawning, walking to the stand, waiting and leaving — all written in C#.":
             "Erscheinen, zum Stand laufen, warten und gehen – alles in C# geschrieben.",
-          "Order UI":
-            "Bestell-UI",
+          "Order UI": "Bestell-UI",
           "Orders are world-space UI elements that hover above the customer’s head and always turn to face the camera. Readable from any angle without cluttering the screen.":
             "Bestellungen sind UI-Elemente im 3D-Raum, die über dem Kopf der Kunden schweben und sich immer zur Kamera drehen. Aus jedem Winkel lesbar, ohne den Bildschirm vollzupacken.",
-          "PS1 look":
-            "PS1-Look",
+          "PS1 look": "PS1-Look",
           "The low-poly, PS1-inspired style was a deliberate choice to focus on gameplay and atmosphere without getting lost in details. Also, we just like that aesthetic.":
             "Der Low-Poly-Stil im PS1-Look war eine bewusste Entscheidung, um uns auf Gameplay und Atmosphäre zu konzentrieren, statt uns in Details zu verlieren. Außerdem mögen wir die Ästhetik einfach.",
-          "Animation & sound":
-            "Animation & Sound",
+          "Animation & sound": "Animation & Sound",
           "Customer animations (idle, walking, leaving) with Mixamo and Unity’s animation system, plus the sound effects.":
             "Kundenanimationen (Stehen, Laufen, Gehen) mit Mixamo und Unitys Animationssystem, dazu die Soundeffekte.",
-          "Built as a duo.":
-            "Im Duo entwickelt.",
+          "Built as a duo.": "Im Duo entwickelt.",
           "I handled environment design and programming, mainly the customer logic and the order system. The 3D models were made together with my partner. We used GitHub, so version control and collaborative development were part of the workflow from the start.":
             "Ich war für Environment-Design und Programmierung zuständig, vor allem für die Kundenlogik und das Bestellsystem. Die 3D-Modelle sind zusammen mit meinem Partner entstanden. Wir haben mit GitHub gearbeitet, Versionsverwaltung und gemeinsame Entwicklung waren also von Anfang an Teil des Workflows.",
           "Next steps could be a progression system for upgrading your stand, more complex orders and rush hour moments.":
@@ -4521,14 +5109,6 @@
           "Osnabrück, Germany": "Osnabrück, Deutschland",
         };
         let lang = "en";
-        const soundLabel = () =>
-          lang === "de"
-            ? soundOn
-              ? "Windgeräusch ausschalten"
-              : "Windgeräusch einschalten"
-            : soundOn
-              ? "Turn wind sound off"
-              : "Turn wind sound on";
 
         // Alle übersetzbaren Textknoten einmal einsammeln (Original bleibt am Knoten gemerkt)
         // Schlüssel normalisieren: Zeilenumbrüche/Einrückung im HTML (Formatter) spielen keine Rolle
@@ -4568,7 +5148,7 @@
             "aria-label",
             lang === "de" ? "Sprache" : "Language",
           );
-          btn.setAttribute("aria-label", soundLabel());
+          syncSnd();
           try {
             localStorage.setItem("lang", lang);
           } catch (e) {}
