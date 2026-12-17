@@ -12,16 +12,54 @@
       content="Portfolio of Marlon, Media &amp; Interaction Design student in Osnabrück."
     />
     <meta name="color-scheme" content="light" />
+    <!-- Sicherheit: nur eigene Dateien laden, keine Formulare,
+         keine Plugins. GitHub Pages erlaubt keine eigenen HTTP-Header, daher als Meta. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <link rel="preload" as="image" href="media/poster.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Inter:opsz,wght@14..32,400;14..32,500&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Schriften liegen lokal (keine Google-Server, DSGVO). Variable Fonts, latin + latin-ext. -->
+    <link rel="preload" as="font" type="font/woff2" href="media/fonts/inter-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="media/fonts/geist-latin.woff2" crossorigin />
 
     <style>
+      /* ============ Schriften (selbst gehostet, OFL) ============ */
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 500;
+        font-display: swap;
+        src: url(media/fonts/inter-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 500;
+        font-display: swap;
+        src: url(media/fonts/inter-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Geist";
+        font-style: normal;
+        font-weight: 400 500;
+        font-display: swap;
+        src: url(media/fonts/geist-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Geist";
+        font-style: normal;
+        font-weight: 400 500;
+        font-display: swap;
+        src: url(media/fonts/geist-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
       /* ============ Tunable tokens ============ */
       :root {
         --ink: #ffffff; /* Nav + Footer */
@@ -382,7 +420,14 @@
         top: 50%;
         translate: 6px -50%;
         white-space: nowrap;
-        color: var(--ink-dim);
+        color: var(--ink);
+        padding: 7px 12px;
+        margin-right: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        background: rgba(10, 10, 12, 0.45);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
         opacity: 0;
         pointer-events: none;
         transition:
@@ -631,6 +676,46 @@
       }
       .rule {
         border-top: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      /* Datenschutz: Link unten links im Footer, Abschnitte als Haarlinien-Blöcke */
+      footer {
+        justify-content: space-between !important;
+        align-items: center !important;
+      }
+      .legal-link {
+        color: var(--ink-dim);
+        text-decoration: none;
+        padding: 12px 12px 12px 0;
+        margin: -12px 0;
+        transition:
+          color 0.3s var(--ease),
+          opacity 0.4s var(--ease);
+      }
+      /* Schmale Screens: Ton-Hinweis braucht die ganze Zeile, Link weicht kurz aus */
+      @media (max-width: 640px) {
+        footer:has(.sound-hint.show) .legal-link {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+      .legal-link:hover,
+      .legal-link[aria-current="page"] {
+        color: var(--ink);
+      }
+      .legal-link:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 4px;
+      }
+      .legal .rule {
+        margin-top: clamp(32px, 4vw, 48px);
+        padding-top: 20px;
+      }
+      .legal .rule p + p {
+        margin-top: 0.8em;
+      }
+      .legal .rule a {
+        text-underline-offset: 3px;
       }
 
       /* Work: Index-Liste */
@@ -904,6 +989,24 @@
         grid-row: 1;
         grid-column: 2;
       }
+      .ar-mute {
+        grid-row: 2;
+        grid-column: 2;
+        justify-self: end;
+        color: var(--ink-dim);
+        cursor: pointer;
+      }
+      .ar-mute[hidden] {
+        display: none;
+      }
+      .ar-mute:hover,
+      .ar-mute:focus-visible {
+        color: var(--ink);
+      }
+      .ar-zoom-ctl {
+        display: flex;
+        gap: 24px;
+      }
       .ar-line {
         grid-column: 1 / -1;
         position: relative;
@@ -1098,6 +1201,17 @@
       .pj-film {
         margin: clamp(48px, 8vw, 120px) 0;
       }
+      /* Platzhalter für Projekte ohne Medien */
+      .pj-ph {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 9;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background:
+          linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%),
+          #1c1c1f;
+        color: var(--ink-dim);
+      }
       /* Kino-Auftritt: der Film übernimmt selbst (per JS), die .rv-Staffelung pausiert */
       .pj-film.rv.cine {
         opacity: 1;
@@ -1265,6 +1379,43 @@
         .pj-body {
           width: 50%;
         }
+      }
+
+      /* Kurze Punkte unter einem Kapitel: Haarlinie, Titel in Inter, Text gedimmt */
+      .pj-points {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: clamp(28px, 4vw, 48px) clamp(24px, 3vw, 40px);
+        margin-top: clamp(36px, 5vw, 64px);
+      }
+      .pj-points > div {
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        padding-top: 18px;
+      }
+      .pj-points h4 {
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-size: clamp(20px, 1.8vw, 26px);
+        font-weight: 400;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+      .pj-points p {
+        color: var(--ink-dim);
+        line-height: 1.6;
+      }
+      /* Aufzählung (z. B. „What I did“): zwei Spalten mit Haarlinien */
+      .pj-list {
+        list-style: none;
+        margin: clamp(28px, 4vw, 48px) 0 0;
+        padding: 0;
+        columns: 2 280px;
+        column-gap: clamp(24px, 4vw, 64px);
+      }
+      .pj-list li {
+        break-inside: avoid;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 12px 0 14px;
       }
 
       /* Bilder: großzügig, mit weichem Aufzoomen beim Hereinscrollen */
@@ -1610,6 +1761,7 @@
       <div></div>
 
       <footer class="fade">
+        <a class="mono legal-link" href="#privacy">Privacy</a>
         <button
           class="ctl"
           id="sound"
@@ -1633,18 +1785,8 @@
           <h2 id="work-h" tabindex="-1">Work</h2>
           <ol class="projects">
             <li>
-              <a href="#work/zap">
-                <span class="num mono">01</span>
-                <h3>Zap</h3>
-                <span class="meta mono">UX / UI · 2026</span>
-                <p>
-                  Shop and meet in one app — what you buy shapes who you meet.
-                </p>
-              </a>
-            </li>
-            <li>
               <a href="#work/memories">
-                <span class="num mono">02</span>
+                <span class="num mono">01</span>
                 <h3>memories</h3>
                 <span class="meta mono">3D Animation · 2026</span>
                 <p>
@@ -1654,13 +1796,38 @@
               </a>
             </li>
             <li>
-              <a href="#work/hotdawgs">
+              <a href="#work/resonance">
+                <span class="num mono">02</span>
+                <h3>RES0N4NCE</h3>
+                <span class="meta mono">Coming soon</span>
+                <p>Project description follows.</p>
+              </a>
+            </li>
+            <li>
+              <a href="#work/moon">
                 <span class="num mono">03</span>
+                <h3>The Moon</h3>
+                <span class="meta mono">Coming soon</span>
+                <p>Project description follows.</p>
+              </a>
+            </li>
+            <li>
+              <a href="#work/hotdawgs">
+                <span class="num mono">04</span>
                 <h3>HotDawgs</h3>
                 <span class="meta mono">3D Game / Unity · 2026</span>
                 <p>
-                  A 3D hot dog stand simulator. Simple premise, surprisingly
-                  stressful.
+                  A 3D hot dog stand simulator — quick to learn, hectic to play.
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="#work/zap">
+                <span class="num mono">05</span>
+                <h3>Zap</h3>
+                <span class="meta mono">UX / UI · 2026</span>
+                <p>
+                  Shop and meet in one app — what you buy shapes who you meet.
                 </p>
               </a>
             </li>
@@ -1668,7 +1835,7 @@
           <a class="archive-link" href="#work/archive">
             <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="t">Archive</span>
-            <span class="meta mono">Posters · Motion · 04</span>
+            <span class="meta mono">Posters · Motion · 05</span>
             <span class="sub">Posters, small animations &amp; experiments</span>
           </a>
         </div>
@@ -1773,6 +1940,13 @@
             </div>
             <figcaption class="mono">Prototype walkthrough</figcaption>
           </figure>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Research</span>
+            <p class="pj-big">What annoys people about dating apps?</p>
+            <div class="pj-body">
+              <p>We looked at Tinder, Vinted and Bumble to figure out what actually annoys people. One thing came up a lot in interviews: pressure. Classic dating apps put you on the spot immediately. Liking someone’s face is high-stakes. Liking their jacket? Much lower barrier to entry.</p>
+            </div>
+          </section>
           <figure class="pj-img io">
             <div class="frame">
               <div class="paper">
@@ -1794,6 +1968,58 @@
               exposed than liking their face.
             </figcaption>
           </figure>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Strategy</span>
+            <p class="pj-big">An app that feels playful, not performative.</p>
+            <div class="pj-points">
+              <div>
+                <h4>Less social pressure</h4>
+                <p>Matching happens through style, not faces. The algorithm learns from what you like and what you buy, so there’s no face-first pressure.</p>
+              </div>
+              <div>
+                <h4>Rewarding second-hand</h4>
+                <p>Buying second-hand gives you a visibility boost in the feed. You can switch between dating and shopping at any time, both work with the same swipe.</p>
+              </div>
+              <div>
+                <h4>Faces after the match</h4>
+                <p>In the actual Figma file, faces are blurred and only revealed after a match. The prototypes shown here aren’t blurred.</p>
+              </div>
+            </div>
+          </section>
+          <figure class="pj-img io">
+            <div class="frame">
+              <picture>
+                <source type="image/webp" data-srcset="media/work/zap-flowchart.webp" />
+                <img data-src="media/work/zap-flowchart.webp" alt="Onboarding flowchart: sign-up, login and introduction" loading="lazy" />
+              </picture>
+            </div>
+            <figcaption class="mono">Onboarding flow — sign-up, login and introduction, mapped in Lucidchart</figcaption>
+          </figure>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Interface</span>
+            <p class="pj-big">Three core screens, each solving a specific problem.</p>
+            <div class="pj-points">
+              <div>
+                <h4>Profiles</h4>
+                <p>Style over bio. Your outfits do the talking — a feed of looks instead of a static photo and an “I like hiking” blurb.</p>
+              </div>
+              <div>
+                <h4>Chats</h4>
+                <p>Conversations start with the outfit. “Where’s that jacket from?” is a way better opener than a blank message box.</p>
+              </div>
+              <div>
+                <h4>Shop</h4>
+                <p>Switch modes and you’re in the shop. Same mechanic as matching, but you browse second-hand pieces and buy them.</p>
+              </div>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Team</span>
+            <p class="pj-big">Working as a duo.</p>
+            <div class="pj-body">
+              <p>Working with my partner meant every decision got challenged — and that’s a good thing. You can’t get away with “it just looks right” when someone next to you is asking why. The result is cleaner than anything I would have built alone.</p>
+            </div>
+          </section>
           <a class="pj-next io" href="#work/memories"
             ><span class="mono">Next project</span
             ><span class="t">memories</span></a
@@ -1860,7 +2086,35 @@
             <p class="pj-big">
               Dwelling in memories is beautiful — until you get lost in them.
             </p>
+            <div class="pj-body">
+              <p>memories is a short 3D film about nostalgia — not the cozy, harmless kind, but the type that makes you idealize the past a little too much. I wanted to explore why looking back can feel so good even when it kind of messes with your head. Everything from concept to color grade was done by me, solo.</p>
+            </div>
           </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Challenge</span>
+            <p class="pj-big">Making “dangerous nostalgia” actually look like something.</p>
+            <div class="pj-body">
+              <p>The tricky part was showing a feeling without just putting text on screen. I went with environments that look warm and familiar at first — but the longer you look, the more something feels slightly off. Scale, light and depth are subtly shifted on purpose, so it gets uncomfortable under the surface.</p>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Process</span>
+            <div class="pj-points">
+              <div>
+                <h4>Render passes</h4>
+                <p>I exported separate render passes (diffuse, shadow, depth, emission) as EXR files, so I could composite non-destructively in After Effects. That way I could tweak atmosphere, glow and depth of field without touching the 3D scenes again.</p>
+              </div>
+              <div>
+                <h4>The voice</h4>
+                <p>I recorded the narration myself, then used AI to turn it into a female voice. That wasn’t a shortcut — it was a decision. Nostalgia is always someone else’s reconstruction of a memory, so having a different voice tell the story felt right.</p>
+              </div>
+              <div>
+                <h4>Grade &amp; sound</h4>
+                <p>The color grade happened in DaVinci Resolve, sound design and audio mix came last. That final step decides a lot about how warm or how uneasy a scene feels.</p>
+              </div>
+            </div>
+          </section>
+
           <figure class="pj-img io">
             <div class="frame">
               <img
@@ -1873,6 +2127,69 @@
               Compositing — 80+ layers in After Effects
             </figcaption>
           </figure>
+          <section class="pj-ch io">
+            <span class="pj-no mono">What I did</span>
+            <ul class="pj-list">
+              <li>Concept &amp; narrative structure</li>
+              <li>Storyboard &amp; animatic</li>
+              <li>3D modeling, shading &amp; lighting in Blender</li>
+              <li>Character &amp; environment animation</li>
+              <li>Voiceover recording &amp; AI voice processing</li>
+              <li>Multi-pass compositing in After Effects</li>
+              <li>Color grading in DaVinci Resolve</li>
+              <li>Sound design &amp; audio mix</li>
+            </ul>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">What I learned</span>
+            <p class="pj-big">Less is more — genuinely.</p>
+            <div class="pj-body">
+              <p>Early cuts of this film explained everything. Once I stopped over-explaining and trusted the visuals to carry the meaning, it actually became what I wanted it to be.</p>
+              <p>Also: a solid render pipeline matters more than you think when you’re working solo and don’t want to re-render 8-hour scenes.</p>
+            </div>
+          </section>
+          <a class="pj-next io" href="#work/resonance"
+            ><span class="mono">Next project</span
+            ><span class="t">RES0N4NCE</span></a
+          >
+        </div>
+      </section>
+
+      <!-- Platzhalter: Inhalte folgen (Film/Bilder unter dem Titel, wenig Text) -->
+      <section
+        class="page project"
+        id="work-resonance"
+        aria-labelledby="work-resonance-h"
+        inert
+      >
+        <div class="inner">
+          <a class="ctl mono close" href="#work">← Work</a>
+          <h2 id="work-resonance-h" tabindex="-1">RES0N4NCE</h2>
+          <figure class="pj-film rv">
+            <div class="pj-ph"><span class="mono">Coming soon</span></div>
+          </figure>
+          <p class="lead">Project description follows.</p>
+          <a class="pj-next io" href="#work/moon"
+            ><span class="mono">Next project</span
+            ><span class="t">The Moon</span></a
+          >
+        </div>
+      </section>
+
+      <!-- Platzhalter: Inhalte folgen (Film/Bilder unter dem Titel, wenig Text) -->
+      <section
+        class="page project"
+        id="work-moon"
+        aria-labelledby="work-moon-h"
+        inert
+      >
+        <div class="inner">
+          <a class="ctl mono close" href="#work">← Work</a>
+          <h2 id="work-moon-h" tabindex="-1">The Moon</h2>
+          <figure class="pj-film rv">
+            <div class="pj-ph"><span class="mono">Coming soon</span></div>
+          </figure>
+          <p class="lead">Project description follows.</p>
           <a class="pj-next io" href="#work/hotdawgs"
             ><span class="mono">Next project</span
             ><span class="t">HotDawgs</span></a
@@ -1905,7 +2222,7 @@
             <figcaption class="mono">In-game footage</figcaption>
           </figure>
           <p class="lead">
-            A hot dog stand simulator. Simple premise, surprisingly stressful.
+            A hot dog stand simulator — quick to learn, hectic to play.
           </p>
           <dl class="pj-facts">
             <div>
@@ -1926,14 +2243,24 @@
             </div>
           </dl>
           <section class="pj-ch io">
+            <span class="pj-no mono">Gameplay</span>
+            <p class="pj-big">Take orders, build hot dogs, serve customers before they lose patience.</p>
+            <div class="pj-body">
+              <p>Customers spawn at a fixed point and walk to your stand on their own. When they arrive, their order shows up as a floating UI element above their head. You take it, build the hot dog and hand it over. Get it wrong or take too long and your rating drops. Zero stars, game over.</p>
+            </div>
+          </section>
+          <section class="pj-ch io">
             <span class="pj-no mono">Under the hood</span>
             <p class="pj-big">
-              Every customer is an agent with a life of its own.
+              Each customer is an agent that runs through four states.
             </p>
             <p class="chain mono">
               <span>Spawning</span><span>Routing</span><span>Waiting</span
               ><span>Leaving</span>
             </p>
+            <div class="pj-body">
+              <p>NavMesh handles the pathfinding to the stand. Once a customer arrives, a timer starts. If you don’t respond in time, they leave and you take a hit.</p>
+            </div>
           </section>
           <figure class="pj-img io">
             <div class="frame">
@@ -1947,6 +2274,36 @@
               Customer pathfinding — NavMesh in Unity
             </figcaption>
           </figure>
+          <section class="pj-ch io">
+            <span class="pj-no mono">What I built</span>
+            <p class="pj-big">Environment and code.</p>
+            <div class="pj-points">
+              <div>
+                <h4>Customer logic</h4>
+                <p>Spawning, walking to the stand, waiting and leaving — all written in C#.</p>
+              </div>
+              <div>
+                <h4>Order UI</h4>
+                <p>Orders are world-space UI elements that hover above the customer’s head and always turn to face the camera. Readable from any angle without cluttering the screen.</p>
+              </div>
+              <div>
+                <h4>PS1 look</h4>
+                <p>The low-poly, PS1-inspired style was a deliberate choice to focus on gameplay and atmosphere without getting lost in details. Also, we just like that aesthetic.</p>
+              </div>
+              <div>
+                <h4>Animation &amp; sound</h4>
+                <p>Customer animations (idle, walking, leaving) with Mixamo and Unity’s animation system, plus the sound effects.</p>
+              </div>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Team</span>
+            <p class="pj-big">Built as a duo.</p>
+            <div class="pj-body">
+              <p>I handled environment design and programming, mainly the customer logic and the order system. The 3D models were made together with my partner. We used GitHub, so version control and collaborative development were part of the workflow from the start.</p>
+              <p>Next steps could be a progression system for upgrading your stand, more complex orders and rush hour moments.</p>
+            </div>
+          </section>
           <a
             class="pj-file io"
             href="media/work/hotdawgs-documentation.pdf"
@@ -1976,11 +2333,14 @@
             <li class="ar-item" data-title="Audio Visual" data-kind="TouchDesigner" data-year="2026" data-ar="16 / 9">
               <video class="ar-media" data-poster="media/archive/audio-visual-poster.jpg" preload="none" muted loop playsinline aria-label="Audio-reactive line study made in TouchDesigner"><source src="media/archive/audio-visual.mp4" type="video/mp4" /></video>
             </li>
-            <li class="ar-item" data-title="Volatile Euphoria" data-kind="Poster · Photoshop" data-year="2026" data-ar="1 / 1">
-              <img class="ar-media" data-src="media/archive/volatile-euphoria.webp" alt="Poster „Volatile euphoria“: two dancing skeletons under violet light" width="1000" height="1000" decoding="async" draggable="false" />
+            <li class="ar-item" data-title="Skatemate" data-kind="Magazine Cover · Photoshop" data-year="2026" data-ar="1200 / 1698">
+              <img class="ar-media" data-src="media/archive/skatemate.webp" alt="Magazine cover „Skatemate“: a skater mid-kickflip against a deep blue sky, red headline" width="1200" height="1698" decoding="async" draggable="false" />
             </li>
             <li class="ar-item" data-title="Utopia" data-kind="Poster · Photoshop" data-year="2026" data-ar="16 / 9">
               <img class="ar-media" data-src="media/archive/utopia.webp" alt="Poster „utopia“: chrome lettering with soap bubbles over a blurred green landscape" width="1600" height="900" decoding="async" draggable="false" />
+            </li>
+            <li class="ar-item" data-title="Volatile Euphoria" data-kind="Poster · Photoshop" data-year="2026" data-ar="1 / 1">
+              <img class="ar-media" data-src="media/archive/volatile-euphoria.webp" alt="Poster „Volatile euphoria“: two dancing skeletons under violet light" width="1000" height="1000" decoding="async" draggable="false" />
             </li>
             </ul>
           </div>
@@ -1988,6 +2348,7 @@
             <span class="ar-title"></span>
             <span class="ar-count mono"></span>
             <span class="ar-kind mono"></span>
+            <button type="button" class="ctl mono ar-mute" hidden>Mute</button>
             <div class="ar-line"><i></i></div>
           </div>
         </div>
@@ -2005,8 +2366,9 @@
                 ideas to life and presenting them in creative ways.
               </p>
               <p>
-                Besides my studies I’m working as a Community Manager overseeing
-                social media accounts of brands such as Condor, OBI and DGB. At
+                Besides my studies I’m employed as a Community Manager at an
+                agency, where I look after social media accounts of brands such
+                as Condor, OBI and DGB. At
                 some point, I would love to be involved in productions such as
                 films, as storytelling and conveying emotions are my greatest
                 passions.
@@ -2076,11 +2438,10 @@
           <button class="ctl mono close" data-close>← Close</button>
           <h2 id="contact-h" tabindex="-1">Contact</h2>
           <p class="lead" style="margin-bottom: clamp(28px, 4vw, 48px)">
-            Projects, internships or just a hello — write me.
+            Internships, questions or just a hello — write me.
           </p>
-          <a class="mail" href="mailto:hey@marlonloaiza.com"
-            >hey@marlonloaiza.com</a
-          >
+          <!-- Adresse steht nicht im Quelltext (Schutz vor Spam-Bots), wird in Abschnitt 8 zusammengesetzt -->
+          <a class="mail" data-u="olleh" data-d="moc.aziaolnolram">Email</a>
           <div
             class="rule"
             style="margin-top: clamp(48px, 7vw, 96px); padding-top: 24px"
@@ -2090,10 +2451,59 @@
           </div>
         </div>
       </section>
+      <section class="page legal" id="privacy" aria-labelledby="privacy-h" inert>
+        <div class="inner">
+          <button class="ctl mono close" data-close>← Close</button>
+          <h2 id="privacy-h" tabindex="-1">Privacy</h2>
+          <p class="lead">
+            No cookies, no tracking, no analytics. Here’s what still happens with your data.
+          </p>
+          <div class="rule">
+            <span class="label mono">Responsible</span>
+            <p>Marlon Lutete Loaiza, Harsewinkel, Germany</p>
+            <p><a data-u="olleh" data-d="moc.aziaolnolram">Email</a></p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Hosting</span>
+            <p>
+              This website is hosted on GitHub Pages (GitHub Inc., USA). When you visit it, GitHub automatically processes technical data such as your IP address, browser type and time of access. That’s necessary to deliver the site and protect it from attacks. GitHub participates in the EU-US Data Privacy Framework. Legal basis is my legitimate interest in running this website securely (Art. 6(1)(f) GDPR).
+            </p>
+            <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a></p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Email</span>
+            <p>
+              If you write me an email, I only use your address and message to reply. Emails are forwarded by my domain provider Porkbun (USA) and stored in Gmail (Google). I delete messages once they’re no longer needed. Legal basis is Art. 6(1)(b) and (f) GDPR.
+            </p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Stored in your browser</span>
+            <p>
+              The site remembers your language and whether the sound is on or off. This is saved only in your own browser (local storage), is never sent anywhere and isn’t a cookie. You can delete it anytime in your browser settings. It’s strictly necessary for these functions (§ 25(2) no. 2 TDDDG).
+            </p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Fonts &amp; links</span>
+            <p>
+              All fonts are hosted on this server, so no connection to Google or other third parties is made. Some project pages link to YouTube. Only when you click such a link do you leave this site, and the provider’s privacy policy applies.
+            </p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Your rights</span>
+            <p>
+              You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability (Art. 15–21 GDPR). Just send me an email. You can also file a complaint with a data protection authority, for example the Landesbeauftragte für den Datenschutz Niedersachsen.
+            </p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Last updated</span>
+            <p>December 2026</p>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- Archiv-Großansicht: Kopie des aktiven Stücks, fliegt aus dem Karussell auf -->
     <div class="ar-zoom" role="dialog" aria-modal="true" aria-label="Archive piece" hidden>
-      <div class="ar-zoom-cap"><span class="ar-zoom-title"></span><button type="button" class="ctl mono ar-zoom-close">Close</button></div>
+      <div class="ar-zoom-cap"><span class="ar-zoom-title"></span><span class="ar-zoom-ctl"><button type="button" class="ctl mono ar-mute" hidden>Mute</button><button type="button" class="ctl mono ar-zoom-close">Close</button></span></div>
     </div>
     <canvas id="seeds" aria-hidden="true"></canvas>
 
@@ -2467,10 +2877,38 @@
         };
         /* Zustand bewusst als eigene Variable, nicht aus dem Audio-Element abgeleitet:
      scheitert das Abspielen einmal, bliebe der Button sonst dauerhaft hängen. */
-        let soundOn = false;
+        /* Ton ist von Anfang an an (außer man hat ihn früher ausgeschaltet —
+           die Wahl bleibt gespeichert). Browser erlauben Ton aber erst nach der
+           ersten Nutzeraktion: Der Wind setzt beim ersten Klick, Tipp oder
+           Tastendruck ein, egal wo — und genau dann erscheint der Hinweis,
+           wie man ihn wieder ausschaltet.                                     */
+        let soundOn = true;
+        try {
+          soundOn = localStorage.getItem("sound") !== "off";
+        } catch (e) {}
+        let windStarted = false;
+        const startWind = () => {
+          if (windStarted || !soundOn) return;
+          windStarted = true;
+          wind.volume = 0;
+          wind
+            .play()
+            .then(() => {
+              ramp(1);
+              showHint();
+            })
+            .catch(() => (windStarted = false)); // nächste Aktion versucht es erneut
+        };
+        ["pointerdown", "touchend", "click", "keydown"].forEach((t) =>
+          addEventListener(t, startWind, { capture: true, passive: true }),
+        );
         btn.addEventListener("click", () => {
           soundOn = !soundOn;
+          try {
+            localStorage.setItem("sound", soundOn ? "on" : "off");
+          } catch (e) {}
           if (soundOn) {
+            windStarted = true;
             wind.volume = 0;
             wind.play().catch(() => {});
             ramp(1);
@@ -2488,28 +2926,26 @@
           hideHint();
         });
 
-        /* Hinweis neben der Welle: einmal pro Besuch, ~2 s nach dem Laden,
-           für ~8 s — nicht, wenn der Ton schon an ist oder reduzierte Bewegung
-           gewünscht ist.                                                       */
+        /* Hinweis neben der Welle, sobald der Ton einsetzt: einmal pro Besuch,
+           ein paar Sekunden lang — „Sound on — click to mute“.               */
         const hint = btn.querySelector(".sound-hint");
         let hintTimer = 0;
         function hideHint() {
           clearTimeout(hintTimer);
           hint.classList.remove("show");
         }
-        let hintSeen = false;
-        try {
-          hintSeen = sessionStorage.getItem("soundHint") === "1";
-        } catch (e) {}
-        if (!hintSeen && !reduced) {
-          hintTimer = setTimeout(() => {
-            if (soundOn) return;
-            hint.classList.add("show");
-            try {
-              sessionStorage.setItem("soundHint", "1");
-            } catch (e) {}
-            hintTimer = setTimeout(hideHint, 8000);
-          }, 2000);
+        function showHint() {
+          try {
+            if (sessionStorage.getItem("soundHint") === "1") return;
+            sessionStorage.setItem("soundHint", "1");
+          } catch (e) {}
+          const de = document.documentElement.lang === "de",
+            tap = matchMedia("(pointer: coarse)").matches;
+          hint.textContent = de
+            ? `Ton an – zum Ausschalten ${tap ? "tippen" : "klicken"}`
+            : `Sound on — ${tap ? "tap" : "click"} to mute`;
+          hint.classList.add("show");
+          hintTimer = setTimeout(hideHint, 6500);
         }
 
         /* Audiowelle: schwingt bei Ton, läuft beim Muten weich zur flachen Linie aus
@@ -2557,6 +2993,9 @@
           }
           if (!waveRaf) waveRaf = requestAnimationFrame(waveTick);
         }
+        // Startzustand: Welle schwingt schon, bevor der Wind (nach dem ersten Klick) hörbar wird
+        btn.setAttribute("aria-pressed", String(soundOn));
+        if (soundOn) animateWave();
 
         /* ====================================================================
      4. Samen — Partikel, die beim Übergang aus der Pusteblume wehen
@@ -2772,41 +3211,6 @@
           if (!seedRaf) seedRaf = requestAnimationFrame(drawSeeds);
         }
 
-        /* Archiv: beim Wechsel lösen sich ein paar Samen von der Kante des
-           ankommenden Stücks und treiben im Luftzug der Bewegung mit (dir: +1 =
-           Band läuft nach links). Bewusst wenige, damit es leise bleibt. */
-        function drift(r, dir) {
-          if (reduced || seeds.length > 160) return;
-          const now = performance.now(),
-            n = innerWidth < 700 ? 5 : 9;
-          for (let i = 0; i < n; i++) {
-            const p0 = {
-              x: dir > 0 ? r.right : r.left,
-              y: r.top + r.height * (0.1 + Math.random() * 0.8),
-            };
-            const p2 = {
-              x: p0.x - dir * (220 + Math.random() * 380),
-              y: p0.y - 60 - Math.random() * 200,
-            };
-            seeds.push({
-              mode: "open",
-              p0,
-              p2,
-              p1: {
-                x: (p0.x + p2.x) / 2 + (Math.random() - 0.5) * 120,
-                y: (p0.y + p2.y) / 2 - Math.random() * 80,
-              },
-              t0: now + 120 + Math.random() * 260,
-              dur: 2000 + Math.random() * 1400,
-              s: 2.6 + Math.random() * 3.4,
-              rot: Math.random() * 6.28,
-              spin: (Math.random() - 0.5) * 5,
-              wob: Math.random() * 6.28,
-            });
-          }
-          if (!seedRaf) seedRaf = requestAnimationFrame(drawSeeds);
-        }
-
         /* Samen-Grafik (weiß, 200×200, transparent): Marlons Zeichnung.
            Ankerpunkt ist der Ansatz des Schirmchens bei (118 | 62); die Grafik
            liegt schräg, -0,55 rad stellt den Samen annähernd aufrecht.
@@ -2891,8 +3295,11 @@
           "work",
           "about",
           "contact",
+          "privacy",
           "work/zap",
           "work/memories",
+          "work/resonance",
+          "work/moon",
           "work/hotdawgs",
           "work/archive",
         ];
@@ -3312,15 +3719,71 @@
           }
 
           // Nur der Film in der Mitte läuft (stumm); die übrigen ruhen
+          /* Filme laufen mit Ton. Erlaubt der Browser das (noch) nicht — etwa
+             beim direkten Aufruf ohne Klick —, läuft der Film stumm weiter. */
+          let userMuted = false; // eigene Wahl über den Mute-Schalter
+          const muteBtns = [...document.querySelectorAll(".ar-mute")];
+          const liveVideo = () =>
+            (zoomed && zoomed.m.tagName === "VIDEO" && zoomed.m) ||
+            (!zoomed && items[active].querySelector("video"));
+          // Schalter nur bei Filmen; Beschriftung folgt dem echten Zustand
+          function muteUi() {
+            const v = liveVideo(),
+              de = document.documentElement.lang === "de";
+            muteBtns.forEach((b) => {
+              b.hidden = !v;
+              if (!v) return;
+              const off = v.muted;
+              b.textContent = off ? (de ? "Ton an" : "Unmute") : de ? "Ton aus" : "Mute";
+              b.setAttribute("aria-pressed", String(off));
+            });
+          }
+          muteBtns.forEach((b) =>
+            b.addEventListener("click", (e) => {
+              e.stopPropagation(); // schließt nicht die Großansicht
+              const v = liveVideo();
+              if (!v) return;
+              userMuted = !v.muted;
+              v.muted = userMuted;
+              if (!userMuted) v.play().catch(() => {});
+              SFX.tick(0.03);
+            }),
+          );
+          document
+            .querySelectorAll(".lang button")
+            .forEach((b) => b.addEventListener("click", () => setTimeout(muteUi)));
+
+          function loud(v) {
+            v.muted = userMuted;
+            if (userMuted) return v.play().catch(() => {});
+            v.play().catch(() => {
+              v.muted = true;
+              v.play().catch(() => {});
+            });
+          }
+          // Solange ein Film hörbar läuft, tritt der Wind zurück
+          const duck = () => {
+            muteUi();
+            if (!soundOn) return;
+            const any = [...document.querySelectorAll(".ar-item video, .ar-zoom video")].some(
+              (v) => !v.paused && !v.muted,
+            );
+            ramp(any ? 0.15 : 1);
+          };
+          const watch = (v) =>
+            ["play", "pause", "volumechange"].forEach((t) => v.addEventListener(t, duck));
+          stage.querySelectorAll("video").forEach(watch);
+
           function videos() {
             items.forEach((it, i) => {
               const v = it.querySelector("video");
               if (!v) return;
               if (i === active && here() && !zoomed && !reduced) {
                 v.preload = "auto";
-                v.play().catch(() => {});
+                loud(v);
               } else v.pause();
             });
+            muteUi();
           }
 
           function go(i, d) {
@@ -3329,16 +3792,9 @@
             dir = d || Math.sign(offs[i]) || 1;
             active = i;
             layout();
-            // leiser Luftzug in Laufrichtung, dazu ein paar Samen
+            // leiser Luftzug in Laufrichtung
             SFX.whoosh(dir > 0, 0.8, 0.07);
             SFX.tick(0.025);
-            // Zielrechteck des Stücks (die Transition läuft noch)
-            const sr = stage.getBoundingClientRect(),
-              w = parseFloat(items[i].style.width),
-              h = parseFloat(items[i].style.height),
-              cx = sr.left + sr.width / 2,
-              cy = sr.top + sr.height / 2;
-            drift({ left: cx - w / 2, right: cx + w / 2, top: cy - h / 2, height: h }, dir);
             return true;
           }
 
@@ -3497,9 +3953,8 @@
             Object.assign(m.style, { left: t.l + "px", top: t.t + "px", width: t.w + "px", height: t.h + "px", transform: fromTo(r, t), transition: "none" });
             if (m.tagName === "VIDEO") {
               m.currentTime = src.currentTime;
-              m.muted = !soundOn; // mit Ton nur, wenn die Seite Ton an hat
-              m.play().catch(() => {});
-              if (soundOn) ramp(0.15);
+              watch(m);
+              loud(m);
             }
             zoomEl.prepend(m);
             zoomTitle.textContent = it.dataset.title;
@@ -3521,11 +3976,11 @@
             zoomed = null;
             zoomEl.classList.remove("on");
             if (usingKeyboard) stage.focus({ preventScroll: true });
-            if (m.tagName === "VIDEO" && soundOn) ramp(1);
             let fin = false;
             const done = () => {
               if (fin) return;
               fin = true;
+              if (m.pause) m.pause(); // hält den Ton an, bevor die Kopie verschwindet
               m.remove();
               if (!zoomed || zoomed.it !== it) src.style.visibility = "";
               if (!zoomEl.querySelector(".ar-media")) zoomEl.hidden = true;
@@ -3548,6 +4003,16 @@
             { passive: true },
           );
           addEventListener("hashchange", () => zoomOut(true));
+          // Bühnenhöhe ändert sich auch ohne Fenster-Resize (Schrift lädt,
+          // Einleitung bricht anders um): dann neu einpassen
+          if (window.ResizeObserver) {
+            let lastH = 0;
+            new ResizeObserver(() => {
+              const h = stage.clientHeight;
+              if (h && h !== lastH && here()) layout();
+              lastH = h;
+            }).observe(stage);
+          }
           return { layout, go };
         })();
 
@@ -3559,6 +4024,30 @@
      Start: gespeicherte Wahl, sonst Browsersprache.
      ==================================================================== */
         const DE = {
+          // Datenschutz
+          Privacy: "Datenschutz",
+          "No cookies, no tracking, no analytics. Here’s what still happens with your data.":
+            "Keine Cookies, kein Tracking, keine Analyse-Tools. Hier steht, was trotzdem mit deinen Daten passiert.",
+          Responsible: "Verantwortlich",
+          Email: "E-Mail",
+          "Marlon Lutete Loaiza, Harsewinkel, Germany":
+            "Marlon Lutete Loaiza, Harsewinkel, Deutschland",
+          "This website is hosted on GitHub Pages (GitHub Inc., USA). When you visit it, GitHub automatically processes technical data such as your IP address, browser type and time of access. That’s necessary to deliver the site and protect it from attacks. GitHub participates in the EU-US Data Privacy Framework. Legal basis is my legitimate interest in running this website securely (Art. 6(1)(f) GDPR).":
+            "Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Besuch verarbeitet GitHub automatisch technische Daten wie deine IP-Adresse, den Browsertyp und den Zeitpunkt des Zugriffs. Das ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen. GitHub nimmt am EU-US Data Privacy Framework teil. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).",
+          "GitHub Privacy Statement": "Datenschutzerklärung von GitHub",
+          "If you write me an email, I only use your address and message to reply. Emails are forwarded by my domain provider Porkbun (USA) and stored in Gmail (Google). I delete messages once they’re no longer needed. Legal basis is Art. 6(1)(b) and (f) GDPR.":
+            "Wenn du mir eine E-Mail schreibst, nutze ich deine Adresse und Nachricht nur, um dir zu antworten. Mails werden über meinen Domain-Anbieter Porkbun (USA) weitergeleitet und in Gmail (Google) gespeichert. Ich lösche Nachrichten, sobald sie nicht mehr gebraucht werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO.",
+          "Stored in your browser": "Speicher im Browser",
+          "The site remembers your language and whether the sound is on or off. This is saved only in your own browser (local storage), is never sent anywhere and isn’t a cookie. You can delete it anytime in your browser settings. It’s strictly necessary for these functions (§ 25(2) no. 2 TDDDG).":
+            "Die Seite merkt sich deine Sprache und ob der Ton an oder aus ist. Das wird nur in deinem eigenen Browser gespeichert (Local Storage), nirgendwohin übertragen und ist kein Cookie. Du kannst es jederzeit in den Browser-Einstellungen löschen. Für diese Funktionen ist das unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).",
+          "Fonts & links": "Schriften & Links",
+          "All fonts are hosted on this server, so no connection to Google or other third parties is made. Some project pages link to YouTube. Only when you click such a link do you leave this site, and the provider’s privacy policy applies.":
+            "Alle Schriften liegen auf diesem Server, es wird also keine Verbindung zu Google oder anderen Dritten aufgebaut. Einige Projektseiten verlinken auf YouTube. Erst wenn du so einen Link anklickst, verlässt du diese Seite, und es gilt die Datenschutzerklärung des Anbieters.",
+          "Your rights": "Deine Rechte",
+          "You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability (Art. 15–21 GDPR). Just send me an email. You can also file a complaint with a data protection authority, for example the Landesbeauftragte für den Datenschutz Niedersachsen.":
+            "Du hast das Recht auf Auskunft, Berichtigung und Löschung deiner Daten, auf Einschränkung der Verarbeitung, auf Widerspruch und auf Datenübertragbarkeit (Art. 15–21 DSGVO). Schreib mir dafür einfach eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.",
+          "Last updated": "Stand",
+          "December 2026": "Dezember 2026",
           "← Close": "← Schließen",
           "3D Animation · 2026": "3D-Animation · 2026",
           "3D Game / Unity · 2026": "3D-Spiel / Unity · 2026",
@@ -3566,8 +4055,8 @@
             "Shoppen und Leute kennenlernen in einer App – was du kaufst, bestimmt, wen du triffst.",
           "A short 3D film about nostalgia — the kind that makes you idealize the past a little too much.":
             "Ein 3D-Kurzfilm über Nostalgie – die Art, die einen die Vergangenheit ein bisschen zu sehr verklären lässt.",
-          "A 3D hot dog stand simulator. Simple premise, surprisingly stressful.":
-            "Ein 3D-Hotdog-Stand-Simulator. Simple Idee, überraschend stressig.",
+          "A 3D hot dog stand simulator — quick to learn, hectic to play.":
+            "Ein 3D-Hotdog-Stand-Simulator – schnell verstanden, hektisch gespielt.",
           // Projekt: Zap
           "Shopping and connecting, in one app. What you buy shapes who you meet.":
             "Shopping und Kennenlernen in einer App. Was du kaufst, bestimmt, wen du triffst.",
@@ -3595,13 +4084,13 @@
             "Compositing – über 80 Ebenen in After Effects",
           // Projekt: HotDawgs
           "In-game footage": "Spielszenen",
-          "A hot dog stand simulator. Simple premise, surprisingly stressful.":
-            "Ein Hotdog-Stand-Simulator. Simple Idee, überraschend stressig.",
+          "A hot dog stand simulator — quick to learn, hectic to play.":
+            "Ein Hotdog-Stand-Simulator – schnell verstanden, hektisch gespielt.",
           "3D Game": "3D-Spiel",
           "Duo — environment & code": "Duo – Umgebung & Code",
           "Under the hood": "Unter der Haube",
-          "Every customer is an agent with a life of its own.":
-            "Jeder Kunde ist ein Agent mit eigenem Leben.",
+          "Each customer is an agent that runs through four states.":
+            "Jeder Kunde ist ein Agent, der vier Zustände durchläuft.",
           "Customer pathfinding — NavMesh in Unity":
             "Wegfindung der Kunden – NavMesh in Unity",
           "Project documentation": "Projektdokumentation",
@@ -3609,8 +4098,8 @@
           // About
           "I’m a Media and Interaction Design student based in Osnabrück, currently enrolled in my fifth semester. I love bringing my ideas to life and presenting them in creative ways.":
             "Ich studiere Media and Interaction Design in Osnabrück, aktuell im fünften Semester. Ich liebe es, meine Ideen zum Leben zu erwecken und sie auf kreative Weise zu zeigen.",
-          "Besides my studies I’m working as a Community Manager overseeing social media accounts of brands such as Condor, OBI and DGB. At some point, I would love to be involved in productions such as films, as storytelling and conveying emotions are my greatest passions.":
-            "Neben dem Studium arbeite ich als Community Manager und betreue die Social-Media-Kanäle von Marken wie Condor, OBI und DGB. Irgendwann möchte ich an Produktionen wie beispielsweise Filmen beteiligt sein, da Storytelling und das Rüberbringen von Emotionen meine größten Leidenschaften sind.",
+          "Besides my studies I’m employed as a Community Manager at an agency, where I look after social media accounts of brands such as Condor, OBI and DGB. At some point, I would love to be involved in productions such as films, as storytelling and conveying emotions are my greatest passions.":
+            "Neben dem Studium bin ich als Community Manager in einer Agentur angestellt und betreue dort Social-Media-Kanäle von Marken wie Condor, OBI und DGB. Irgendwann möchte ich an Produktionen wie beispielsweise Filmen beteiligt sein, da Storytelling und das Rüberbringen von Emotionen meine größten Leidenschaften sind.",
           Education: "Ausbildung",
           Experience: "Erfahrung",
           "10/2024 — Present": "10/2024 — heute",
@@ -3618,11 +4107,133 @@
           "Social Media Manager — Intern": "Social Media Manager — Praktikum",
           Waiter: "Kellner",
           // Contact
-          "Projects, internships or just a hello — write me.":
-            "Projekte, Praktika oder einfach ein Hallo – schreib mir.",
+          "Internships, questions or just a hello — write me.":
+            "Praktika, Fragen oder einfach ein Hallo – schreib mir.",
           "Based in": "Standort",
           "Sound on": "Ton an",
           "Posters, small animations & experiments": "Poster, kleine Animationen & Experimente",
+          "Coming soon": "Bald hier",
+          "Approach": "Ansatz",
+          "Idea": "Idee",
+          "memories is a short 3D film about nostalgia — not the cozy, harmless kind, but the type that makes you idealize the past a little too much. I wanted to explore why looking back can feel so good even when it kind of messes with your head. Everything from concept to color grade was done by me, solo.":
+            "memories ist ein kurzer 3D-Film über Nostalgie – nicht die gemütliche, harmlose Sorte, sondern die, die einen die Vergangenheit ein bisschen zu sehr verklären lässt. Ich wollte herausfinden, warum sich Zurückblicken so gut anfühlen kann, obwohl es einem irgendwie den Kopf verdreht. Von der Idee bis zum Color Grading habe ich alles allein gemacht.",
+          "Challenge":
+            "Herausforderung",
+          "Making “dangerous nostalgia” actually look like something.":
+            "„Gefährliche Nostalgie“ wirklich sichtbar machen.",
+          "The tricky part was showing a feeling without just putting text on screen. I went with environments that look warm and familiar at first — but the longer you look, the more something feels slightly off. Scale, light and depth are subtly shifted on purpose, so it gets uncomfortable under the surface.":
+            "Das Schwierige war, ein Gefühl zu zeigen, ohne einfach Text einzublenden. Deshalb wirken die Räume erst warm und vertraut – aber je länger man hinschaut, desto mehr fühlt sich etwas leicht daneben an. Maßstab, Licht und Tiefe sind absichtlich minimal verschoben, damit es unter der Oberfläche unangenehm wird.",
+          "Process":
+            "Prozess",
+          "Render passes":
+            "Render-Pässe",
+          "I exported separate render passes (diffuse, shadow, depth, emission) as EXR files, so I could composite non-destructively in After Effects. That way I could tweak atmosphere, glow and depth of field without touching the 3D scenes again.":
+            "Ich habe einzelne Render-Pässe (Diffuse, Schatten, Tiefe, Emission) als EXR-Dateien exportiert, um in After Effects non-destruktiv zu compositen. So konnte ich Atmosphäre, Glow und Tiefenschärfe anpassen, ohne die 3D-Szenen nochmal anzufassen.",
+          "The voice":
+            "Die Stimme",
+          "I recorded the narration myself, then used AI to turn it into a female voice. That wasn’t a shortcut — it was a decision. Nostalgia is always someone else’s reconstruction of a memory, so having a different voice tell the story felt right.":
+            "Die Erzählung habe ich selbst eingesprochen und dann per KI in eine weibliche Stimme umgewandelt. Das war keine Abkürzung, sondern eine Entscheidung: Nostalgie ist immer die Rekonstruktion einer Erinnerung durch jemand anderen. Eine andere Stimme erzählen zu lassen, hat sich deshalb richtig angefühlt.",
+          "Grade & sound":
+            "Grading & Sound",
+          "The color grade happened in DaVinci Resolve, sound design and audio mix came last. That final step decides a lot about how warm or how uneasy a scene feels.":
+            "Das Color Grading habe ich in DaVinci Resolve gemacht, Sounddesign und Audio-Mix kamen zum Schluss. Dieser letzte Schritt entscheidet viel darüber, wie warm oder wie unangenehm sich eine Szene anfühlt.",
+          "What I did":
+            "Was ich gemacht habe",
+          "Concept & narrative structure":
+            "Konzept & Erzählstruktur",
+          "Storyboard & animatic":
+            "Storyboard & Animatic",
+          "3D modeling, shading & lighting in Blender":
+            "3D-Modeling, Shading & Licht in Blender",
+          "Character & environment animation":
+            "Figuren- & Umgebungsanimation",
+          "Voiceover recording & AI voice processing":
+            "Sprachaufnahme & KI-Stimmbearbeitung",
+          "Multi-pass compositing in After Effects":
+            "Multi-Pass-Compositing in After Effects",
+          "Color grading in DaVinci Resolve":
+            "Color Grading in DaVinci Resolve",
+          "Sound design & audio mix":
+            "Sounddesign & Audio-Mix",
+          "What I learned":
+            "Was ich gelernt habe",
+          "Less is more — genuinely.":
+            "Weniger ist mehr – wirklich.",
+          "Early cuts of this film explained everything. Once I stopped over-explaining and trusted the visuals to carry the meaning, it actually became what I wanted it to be.":
+            "Frühe Schnittfassungen haben alles erklärt. Erst als ich damit aufgehört und den Bildern vertraut habe, wurde der Film zu dem, was ich wollte.",
+          "Also: a solid render pipeline matters more than you think when you’re working solo and don’t want to re-render 8-hour scenes.":
+            "Und: Eine saubere Render-Pipeline ist wichtiger, als man denkt, wenn man allein arbeitet und keine 8-Stunden-Szenen neu rendern will.",
+          "Research":
+            "Recherche",
+          "What annoys people about dating apps?":
+            "Was nervt an Dating-Apps?",
+          "We looked at Tinder, Vinted and Bumble to figure out what actually annoys people. One thing came up a lot in interviews: pressure. Classic dating apps put you on the spot immediately. Liking someone’s face is high-stakes. Liking their jacket? Much lower barrier to entry.":
+            "Wir haben uns Tinder, Vinted und Bumble angeschaut, um herauszufinden, was Leute wirklich nervt. In den Interviews kam vor allem eins: Druck. Klassische Dating-Apps stellen dich sofort auf den Prüfstand. Jemandes Gesicht zu liken fühlt sich nach viel an. Die Jacke zu liken? Deutlich niedrigere Hemmschwelle.",
+          "Strategy":
+            "Strategie",
+          "An app that feels playful, not performative.":
+            "Eine App, die sich verspielt anfühlt – nicht nach Selbstdarstellung.",
+          "Less social pressure":
+            "Weniger sozialer Druck",
+          "Matching happens through style, not faces. The algorithm learns from what you like and what you buy, so there’s no face-first pressure.":
+            "Gematcht wird über den Stil, nicht über Gesichter. Der Algorithmus lernt aus dem, was du likest und kaufst – du musst nicht zuerst mit deinem Gesicht überzeugen.",
+          "Rewarding second-hand":
+            "Second-hand lohnt sich",
+          "Buying second-hand gives you a visibility boost in the feed. You can switch between dating and shopping at any time, both work with the same swipe.":
+            "Wer second-hand kauft, bekommt mehr Sichtbarkeit im Feed. Zwischen Dating und Shopping kannst du jederzeit wechseln, beides funktioniert mit demselben Swipe.",
+          "Faces after the match":
+            "Gesichter erst nach dem Match",
+          "In the actual Figma file, faces are blurred and only revealed after a match. The prototypes shown here aren’t blurred.":
+            "In der eigentlichen Figma-Datei sind Gesichter verschwommen und werden erst nach einem Match sichtbar. Die Prototypen hier sind nicht verschwommen.",
+          "Onboarding flow — sign-up, login and introduction, mapped in Lucidchart":
+            "Onboarding-Ablauf – Registrierung, Login und Einführung, in Lucidchart",
+          "Three core screens, each solving a specific problem.":
+            "Drei zentrale Screens, jeder löst ein bestimmtes Problem.",
+          "Profiles":
+            "Profile",
+          "Style over bio. Your outfits do the talking — a feed of looks instead of a static photo and an “I like hiking” blurb.":
+            "Stil statt Bio. Deine Outfits sprechen für dich – ein Feed aus Looks statt eines Fotos und „Ich wandere gern“.",
+          "Conversations start with the outfit. “Where’s that jacket from?” is a way better opener than a blank message box.":
+            "Gespräche starten beim Outfit. „Woher ist die Jacke?“ ist ein viel besserer Einstieg als ein leeres Textfeld.",
+          "Switch modes and you’re in the shop. Same mechanic as matching, but you browse second-hand pieces and buy them.":
+            "Modus wechseln und du bist im Shop. Gleiche Mechanik wie beim Matchen, nur dass du Second-hand-Teile durchstöberst und kaufst.",
+          "Working as a duo.":
+            "Arbeiten im Duo.",
+          "Working with my partner meant every decision got challenged — and that’s a good thing. You can’t get away with “it just looks right” when someone next to you is asking why. The result is cleaner than anything I would have built alone.":
+            "Im Duo wurde jede Entscheidung hinterfragt – und das ist gut so. Mit „sieht halt gut aus“ kommst du nicht durch, wenn jemand neben dir sitzt und nach dem Warum fragt. Das Ergebnis ist sauberer als alles, was ich allein gebaut hätte.",
+          "Take orders, build hot dogs, serve customers before they lose patience.":
+            "Bestellungen annehmen, Hotdogs bauen, Kunden bedienen, bevor ihnen die Geduld ausgeht.",
+          "Customers spawn at a fixed point and walk to your stand on their own. When they arrive, their order shows up as a floating UI element above their head. You take it, build the hot dog and hand it over. Get it wrong or take too long and your rating drops. Zero stars, game over.":
+            "Kunden erscheinen an einem festen Punkt und laufen selbstständig zu deinem Stand. Dort taucht ihre Bestellung als schwebendes UI-Element über ihrem Kopf auf. Du nimmst sie an, baust den Hotdog und gibst ihn raus. Falsche Bestellung oder zu langsam? Dann sinkt deine Bewertung. Null Sterne, Game over.",
+          "NavMesh handles the pathfinding to the stand. Once a customer arrives, a timer starts. If you don’t respond in time, they leave and you take a hit.":
+            "Ein NavMesh übernimmt die Wegfindung zum Stand. Sobald ein Kunde ankommt, startet ein Timer. Reagierst du nicht rechtzeitig, geht er wieder und du bekommst Abzug.",
+          "What I built":
+            "Mein Part",
+          "Environment and code.":
+            "Umgebung und Code.",
+          "Customer logic":
+            "Kundenlogik",
+          "Spawning, walking to the stand, waiting and leaving — all written in C#.":
+            "Erscheinen, zum Stand laufen, warten und gehen – alles in C# geschrieben.",
+          "Order UI":
+            "Bestell-UI",
+          "Orders are world-space UI elements that hover above the customer’s head and always turn to face the camera. Readable from any angle without cluttering the screen.":
+            "Bestellungen sind UI-Elemente im 3D-Raum, die über dem Kopf der Kunden schweben und sich immer zur Kamera drehen. Aus jedem Winkel lesbar, ohne den Bildschirm vollzupacken.",
+          "PS1 look":
+            "PS1-Look",
+          "The low-poly, PS1-inspired style was a deliberate choice to focus on gameplay and atmosphere without getting lost in details. Also, we just like that aesthetic.":
+            "Der Low-Poly-Stil im PS1-Look war eine bewusste Entscheidung, um uns auf Gameplay und Atmosphäre zu konzentrieren, statt uns in Details zu verlieren. Außerdem mögen wir die Ästhetik einfach.",
+          "Animation & sound":
+            "Animation & Sound",
+          "Customer animations (idle, walking, leaving) with Mixamo and Unity’s animation system, plus the sound effects.":
+            "Kundenanimationen (Stehen, Laufen, Gehen) mit Mixamo und Unitys Animationssystem, dazu die Soundeffekte.",
+          "Built as a duo.":
+            "Im Duo entwickelt.",
+          "I handled environment design and programming, mainly the customer logic and the order system. The 3D models were made together with my partner. We used GitHub, so version control and collaborative development were part of the workflow from the start.":
+            "Ich war für Environment-Design und Programmierung zuständig, vor allem für die Kundenlogik und das Bestellsystem. Die 3D-Modelle sind zusammen mit meinem Partner entstanden. Wir haben mit GitHub gearbeitet, Versionsverwaltung und gemeinsame Entwicklung waren also von Anfang an Teil des Workflows.",
+          "Next steps could be a progression system for upgrading your stand, more complex orders and rush hour moments.":
+            "Mögliche nächste Schritte: ein Fortschrittssystem, um den Stand aufzuwerten, komplexere Bestellungen und Rush-Hour-Momente.",
+          "Project description follows.": "Projektbeschreibung folgt.",
           "Posters, small animations and experiments — pieces that live outside the main work.":
             "Poster, kleine Animationen und Experimente – Arbeiten abseits der großen Projekte.",
           "Osnabrück, Germany": "Osnabrück, Deutschland",
@@ -3925,6 +4536,19 @@
           document.addEventListener("dragstart", (e) => {
             if (e.target.closest && e.target.closest("img, video"))
               e.preventDefault();
+          });
+        }
+
+        /* ====================================================================
+     8. Mail-Adresse — liegt rückwärts in data-Attributen und wird erst hier
+        zusammengesetzt. Bots, die nur den HTML-Quelltext lesen, finden nichts.
+     ==================================================================== */
+        {
+          const rev = (t) => t.split("").reverse().join("");
+          document.querySelectorAll("a[data-u]").forEach((a) => {
+            const addr = rev(a.dataset.u) + "\u0040" + rev(a.dataset.d);
+            a.textContent = addr;
+            a.href = "mailto:" + addr;
           });
         }
       })();
