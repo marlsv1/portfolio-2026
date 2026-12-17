@@ -699,6 +699,11 @@
           pointer-events: none;
         }
       }
+      /* In einer Unterseite tritt der Link zurück (lag sonst über dem Text) */
+      body.in-page .legal-link {
+        opacity: 0;
+        pointer-events: none;
+      }
       .legal-link:hover,
       .legal-link[aria-current="page"] {
         color: var(--ink);
@@ -989,19 +994,38 @@
         grid-row: 1;
         grid-column: 2;
       }
-      .ar-mute {
-        grid-row: 2;
-        grid-column: 2;
-        justify-self: end;
-        color: var(--ink-dim);
-        cursor: pointer;
+      /* Film-Steuerung direkt unter dem Video; in der Großansicht wandert sie
+         unter die vergrößerte Kopie (Position setzt zoomIn) */
+      .ar-vctl {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        margin-top: 10px;
+        display: flex;
+        gap: 20px;
+        transition: opacity 0.5s var(--ease);
       }
-      .ar-mute[hidden] {
+      .ar-vctl[hidden] {
         display: none;
       }
-      .ar-mute:hover,
-      .ar-mute:focus-visible {
-        color: var(--ink);
+      .ar-vctl .ctl {
+        padding: 6px 0;
+        cursor: pointer;
+      }
+      .ar-item[aria-current="false"] .ar-vctl {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .ar-zoom > .ar-vctl {
+        position: fixed;
+        top: auto;
+        margin: 0;
+        opacity: 0;
+        transition: opacity 0.5s var(--ease);
+      }
+      .ar-zoom.on > .ar-vctl {
+        opacity: 1;
+        transition-delay: 0.3s;
       }
       .ar-zoom-ctl {
         display: flex;
@@ -2332,6 +2356,7 @@
             </li>
             <li class="ar-item" data-title="Audio Visual" data-kind="TouchDesigner" data-year="2026" data-ar="16 / 9">
               <video class="ar-media" data-poster="media/archive/audio-visual-poster.jpg" preload="none" muted loop playsinline aria-label="Audio-reactive line study made in TouchDesigner"><source src="media/archive/audio-visual.mp4" type="video/mp4" /></video>
+              <div class="ar-vctl"><button type="button" class="ctl mono" data-v="play">Pause</button><button type="button" class="ctl mono" data-v="mute">Mute</button></div>
             </li>
             <li class="ar-item" data-title="Skatemate" data-kind="Magazine Cover · Photoshop" data-year="2026" data-ar="1200 / 1698">
               <img class="ar-media" data-src="media/archive/skatemate.webp" alt="Magazine cover „Skatemate“: a skater mid-kickflip against a deep blue sky, red headline" width="1200" height="1698" decoding="async" draggable="false" />
@@ -2348,7 +2373,6 @@
             <span class="ar-title"></span>
             <span class="ar-count mono"></span>
             <span class="ar-kind mono"></span>
-            <button type="button" class="ctl mono ar-mute" hidden>Mute</button>
             <div class="ar-line"><i></i></div>
           </div>
         </div>
@@ -2491,7 +2515,13 @@
           <div class="rule">
             <span class="label mono">Your rights</span>
             <p>
-              You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability (Art. 15–21 GDPR). Just send me an email. You can also file a complaint with a data protection authority, for example the Landesbeauftragte für den Datenschutz Niedersachsen.
+              You can ask me at any time what data I have about you, and have it corrected or deleted (Art. 15–21 GDPR). Just send me an email. You can also complain to a data protection authority.
+            </p>
+          </div>
+          <div class="rule">
+            <span class="label mono">Copyright</span>
+            <p>
+              All projects, images, videos and texts on this site are my own work, partly created together with the project partners named, and are protected by copyright. Copying, reusing or publishing them, in whole or in part, is not allowed without my written permission.
             </p>
           </div>
           <div class="rule">
@@ -2503,7 +2533,8 @@
     </main>
     <!-- Archiv-Großansicht: Kopie des aktiven Stücks, fliegt aus dem Karussell auf -->
     <div class="ar-zoom" role="dialog" aria-modal="true" aria-label="Archive piece" hidden>
-      <div class="ar-zoom-cap"><span class="ar-zoom-title"></span><span class="ar-zoom-ctl"><button type="button" class="ctl mono ar-mute" hidden>Mute</button><button type="button" class="ctl mono ar-zoom-close">Close</button></span></div>
+      <div class="ar-vctl" hidden><button type="button" class="ctl mono" data-v="play">Pause</button><button type="button" class="ctl mono" data-v="mute">Mute</button></div>
+      <div class="ar-zoom-cap"><span class="ar-zoom-title"></span><span class="ar-zoom-ctl"><button type="button" class="ctl mono ar-zoom-close">Close</button></span></div>
     </div>
     <canvas id="seeds" aria-hidden="true"></canvas>
 
@@ -2902,6 +2933,10 @@
         ["pointerdown", "touchend", "click", "keydown"].forEach((t) =>
           addEventListener(t, startWind, { capture: true, passive: true }),
         );
+        // Direkt beim Laden versuchen: klappt, wenn der Browser Ton erlaubt
+        // (z. B. Chrome bei Stammbesuchern, Safari mit „Automatische Wiedergabe: Alle“).
+        // Sonst lehnt er ab und der erste Klick/Tipp/Tastendruck startet den Wind.
+        startWind();
         btn.addEventListener("click", () => {
           soundOn = !soundOn;
           try {
@@ -3659,8 +3694,10 @@
               gap = Math.max(16, innerWidth * 0.03);
             const dims = items.map((it) => {
               const [a, b] = it.dataset.ar.split("/").map(Number);
-              let w = H * (a / b),
-                h = H;
+              // Filme: unten Platz für Play/Mute (mittig gesetzt, daher doppelt)
+              const hm = it.querySelector("video") ? Math.max(80, H - 80) : H;
+              let w = hm * (a / b),
+                h = hm;
               if (w > maxW) {
                 w = maxW;
                 h = w / (a / b);
@@ -3721,8 +3758,12 @@
           // Nur der Film in der Mitte läuft (stumm); die übrigen ruhen
           /* Filme laufen mit Ton. Erlaubt der Browser das (noch) nicht — etwa
              beim direkten Aufruf ohne Klick —, läuft der Film stumm weiter. */
-          let userMuted = false; // eigene Wahl über den Mute-Schalter
-          const muteBtns = [...document.querySelectorAll(".ar-mute")];
+          let userMuted = false, // eigene Wahl über den Mute-Schalter
+            userPaused = false; // eigene Wahl über Play/Pause (gilt bis zum nächsten Stück)
+          const zoomCtl = zoomEl.querySelector(".ar-vctl");
+          const ctlBtns = (k) => [...document.querySelectorAll(`.ar-vctl [data-v="${k}"]`)];
+          const muteBtns = ctlBtns("mute"),
+            playBtns = ctlBtns("play");
           const liveVideo = () =>
             (zoomed && zoomed.m.tagName === "VIDEO" && zoomed.m) ||
             (!zoomed && items[active].querySelector("video"));
@@ -3730,22 +3771,38 @@
           function muteUi() {
             const v = liveVideo(),
               de = document.documentElement.lang === "de";
+            if (!v) return;
+            const off = v.muted,
+              stopped = v.paused;
             muteBtns.forEach((b) => {
-              b.hidden = !v;
-              if (!v) return;
-              const off = v.muted;
               b.textContent = off ? (de ? "Ton an" : "Unmute") : de ? "Ton aus" : "Mute";
               b.setAttribute("aria-pressed", String(off));
             });
+            playBtns.forEach((b) => {
+              b.textContent = stopped ? "Play" : "Pause";
+              b.setAttribute("aria-label", stopped ? (de ? "Film abspielen" : "Play film") : de ? "Film pausieren" : "Pause film");
+            });
           }
+          // Klicks auf die Schalter öffnen/schließen nicht die Großansicht
           muteBtns.forEach((b) =>
             b.addEventListener("click", (e) => {
-              e.stopPropagation(); // schließt nicht die Großansicht
+              e.stopPropagation();
               const v = liveVideo();
               if (!v) return;
               userMuted = !v.muted;
               v.muted = userMuted;
-              if (!userMuted) v.play().catch(() => {});
+              if (!userMuted && !userPaused) v.play().catch(() => {});
+              SFX.tick(0.03);
+            }),
+          );
+          playBtns.forEach((b) =>
+            b.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const v = liveVideo();
+              if (!v) return;
+              userPaused = !v.paused;
+              if (userPaused) v.pause();
+              else loud(v);
               SFX.tick(0.03);
             }),
           );
@@ -3778,7 +3835,7 @@
             items.forEach((it, i) => {
               const v = it.querySelector("video");
               if (!v) return;
-              if (i === active && here() && !zoomed && !reduced) {
+              if (i === active && here() && !zoomed && !reduced && !userPaused) {
                 v.preload = "auto";
                 loud(v);
               } else v.pause();
@@ -3791,6 +3848,7 @@
             if (i === active) return false;
             dir = d || Math.sign(offs[i]) || 1;
             active = i;
+            userPaused = false; // neues Stück: Film läuft wieder von selbst
             layout();
             // leiser Luftzug in Laufrichtung
             SFX.whoosh(dir > 0, 0.8, 0.07);
@@ -3922,7 +3980,7 @@
               e.preventDefault();
               go(active - 1, -1);
             }
-            else if ((e.key === "Enter" || e.key === " ") && stage.contains(document.activeElement)) {
+            else if ((e.key === "Enter" || e.key === " ") && stage.contains(document.activeElement) && !document.activeElement.closest(".ar-vctl")) {
               e.preventDefault();
               zoomIn();
             }
@@ -3934,7 +3992,7 @@
             const [a, b] = it.dataset.ar.split("/").map(Number),
               mob = innerWidth < 700,
               mw = innerWidth * (mob ? 0.94 : 0.86),
-              mh = innerHeight * (mob ? 0.7 : 0.78);
+              mh = innerHeight * (mob ? 0.7 : 0.78) - (it.querySelector("video") ? 40 : 0);
             let w = mw,
               h = w / (a / b);
             if (h > mh) (h = mh), (w = h * (a / b));
@@ -3954,7 +4012,10 @@
             if (m.tagName === "VIDEO") {
               m.currentTime = src.currentTime;
               watch(m);
-              loud(m);
+              if (userPaused) m.muted = userMuted;
+              else loud(m);
+              Object.assign(zoomCtl.style, { left: t.l + "px", top: t.t + t.h + 10 + "px" });
+              zoomCtl.hidden = false;
             }
             zoomEl.prepend(m);
             zoomTitle.textContent = it.dataset.title;
@@ -3982,6 +4043,7 @@
               fin = true;
               if (m.pause) m.pause(); // hält den Ton an, bevor die Kopie verschwindet
               m.remove();
+              if (!zoomed) zoomCtl.hidden = true;
               if (!zoomed || zoomed.it !== it) src.style.visibility = "";
               if (!zoomEl.querySelector(".ar-media")) zoomEl.hidden = true;
               videos();
@@ -4044,8 +4106,11 @@
           "All fonts are hosted on this server, so no connection to Google or other third parties is made. Some project pages link to YouTube. Only when you click such a link do you leave this site, and the provider’s privacy policy applies.":
             "Alle Schriften liegen auf diesem Server, es wird also keine Verbindung zu Google oder anderen Dritten aufgebaut. Einige Projektseiten verlinken auf YouTube. Erst wenn du so einen Link anklickst, verlässt du diese Seite, und es gilt die Datenschutzerklärung des Anbieters.",
           "Your rights": "Deine Rechte",
-          "You have the right to access, correct and delete your data, to restrict or object to its processing and to data portability (Art. 15–21 GDPR). Just send me an email. You can also file a complaint with a data protection authority, for example the Landesbeauftragte für den Datenschutz Niedersachsen.":
-            "Du hast das Recht auf Auskunft, Berichtigung und Löschung deiner Daten, auf Einschränkung der Verarbeitung, auf Widerspruch und auf Datenübertragbarkeit (Art. 15–21 DSGVO). Schreib mir dafür einfach eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.",
+          "You can ask me at any time what data I have about you, and have it corrected or deleted (Art. 15–21 GDPR). Just send me an email. You can also complain to a data protection authority.":
+            "Du kannst jederzeit erfragen, welche Daten ich über dich habe, und sie berichtigen oder löschen lassen (Art. 15–21 DSGVO). Schreib mir dafür einfach eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.",
+          Copyright: "Urheberrecht",
+          "All projects, images, videos and texts on this site are my own work, partly created together with the project partners named, and are protected by copyright. Copying, reusing or publishing them, in whole or in part, is not allowed without my written permission.":
+            "Alle Projekte, Bilder, Videos und Texte auf dieser Seite sind meine eigene Arbeit, teils zusammen mit den genannten Projektpartnern entstanden, und urheberrechtlich geschützt. Kopieren, Weiterverwenden oder Veröffentlichen, auch in Teilen, ist ohne meine schriftliche Erlaubnis nicht gestattet.",
           "Last updated": "Stand",
           "December 2026": "Dezember 2026",
           "← Close": "← Schließen",
