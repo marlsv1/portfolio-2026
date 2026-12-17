@@ -601,6 +601,59 @@
         filter: blur(0);
         transform: none;
       }
+      /* „WIP“-Aufsteller neben Projekttiteln (data-wip am h2). Gleiche Familie wie
+         das Archiv-Icon: 1px-Linien, eckig, hintere Ebene gedimmt. Zwei Tafeln
+         lehnen aneinander, oben die Griffaussparung; steht auf der Grundlinie. */
+      .wip {
+        display: inline-block;
+        position: relative;
+        width: 0.27em;
+        height: 0.4em;
+        margin-left: 0.3em;
+        vertical-align: baseline;
+        opacity: 0;
+        transform: translateY(-0.2em) rotate(-8deg);
+        transform-origin: 50% 100%;
+        transition:
+          opacity 0.7s var(--ease) calc(var(--enter) + 0.6s),
+          transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--enter) + 0.6s);
+      }
+      .wip i {
+        position: absolute;
+        inset: 0;
+        border: 1px solid currentColor;
+      }
+      .wip i:nth-child(1) {
+        opacity: 0.4;
+        transform: translateX(22%) skewX(12deg);
+      }
+      .wip i:nth-child(2) {
+        opacity: 0.9;
+        transform: skewX(-9deg);
+      }
+      .wip i:nth-child(2)::before {
+        content: "";
+        position: absolute;
+        top: 12%;
+        left: 28%;
+        right: 28%;
+        height: 9%;
+        border: 1px solid currentColor;
+      }
+      .page.open .wip {
+        opacity: 1;
+        transform: none;
+      }
+      .page.leave .wip {
+        opacity: 0;
+        transition-delay: 0s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wip {
+          transform: none;
+          transition: opacity 0.4s;
+        }
+      }
       .page.leave .ch {
         opacity: 0;
         filter: blur(10px);
@@ -1529,7 +1582,7 @@
       .pj-next .t {
         font-family: var(--serif);
         font-optical-sizing: auto;
-        font-size: clamp(64px, 12vw, 176px);
+        font-size: clamp(48px, 12vw, 176px); /* RES0N4NCE passt so auch auf 375px */
         line-height: 0.95;
         display: inline-block;
         transition: transform 0.8s var(--ease);
@@ -1823,16 +1876,16 @@
               <a href="#work/resonance">
                 <span class="num mono">02</span>
                 <h3>RES0N4NCE</h3>
-                <span class="meta mono">Coming soon</span>
-                <p>Project description follows.</p>
+                <span class="meta mono">Audio Visualizer · Work in progress</span>
+                <p>An audio visualizer — a song I produced and a 3D world that reacts to it.</p>
               </a>
             </li>
             <li>
               <a href="#work/moon">
                 <span class="num mono">03</span>
                 <h3>The Moon</h3>
-                <span class="meta mono">Coming soon</span>
-                <p>Project description follows.</p>
+                <span class="meta mono">2D Motion Graphics · 2026</span>
+                <p>A 40-second 2D animation in After Effects, built around a single sentence.</p>
               </a>
             </li>
             <li>
@@ -2084,8 +2137,7 @@
             </figcaption>
           </figure>
           <p class="lead">
-            A short film about nostalgia — the kind that makes you idealize the
-            past a little too much.
+            A short film about nostalgia — and how easily you can get lost in it.
           </p>
           <dl class="pj-facts">
             <div>
@@ -2102,7 +2154,7 @@
             </div>
             <div>
               <dt class="mono">Tools</dt>
-              <dd>Blender, After Effects, DaVinci Resolve</dd>
+              <dd>Blender, After Effects, DaVinci Resolve, Photoshop, ElevenLabs</dd>
             </div>
           </dl>
           <section class="pj-ch io">
@@ -2111,30 +2163,34 @@
               Dwelling in memories is beautiful — until you get lost in them.
             </p>
             <div class="pj-body">
-              <p>memories is a short 3D film about nostalgia — not the cozy, harmless kind, but the type that makes you idealize the past a little too much. I wanted to explore why looking back can feel so good even when it kind of messes with your head. Everything from concept to color grade was done by me, solo.</p>
+              <p>memories is about how nice it is to dwell in memories — and how easily you can get lost in them. If you keep thinking about how good something used to be, you lose sight of the now and of what could still come. Only looking back can make you blind. Nostalgia is beautiful, but just as dangerous once it takes over.</p>
             </div>
           </section>
           <section class="pj-ch io">
             <span class="pj-no mono">Challenge</span>
-            <p class="pj-big">Making “dangerous nostalgia” actually look like something.</p>
+            <p class="pj-big">Warm at first — until you burn yourself.</p>
             <div class="pj-body">
-              <p>The tricky part was showing a feeling without just putting text on screen. I went with environments that look warm and familiar at first — but the longer you look, the more something feels slightly off. Scale, light and depth are subtly shifted on purpose, so it gets uncomfortable under the surface.</p>
+              <p>As soon as you enter a memory, it’s supposed to feel warm. But that warmth, so pleasant at first, ends up burning you, like a moth that got too close to the fire. The biggest challenge was learning to use light so the scenes look cinematic instead of cheap.</p>
             </div>
           </section>
           <section class="pj-ch io">
             <span class="pj-no mono">Process</span>
             <div class="pj-points">
               <div>
-                <h4>Render passes</h4>
-                <p>I exported separate render passes (diffuse, shadow, depth, emission) as EXR files, so I could composite non-destructively in After Effects. That way I could tweak atmosphere, glow and depth of field without touching the 3D scenes again.</p>
+                <h4>Moodboards</h4>
+                <p>I mainly worked with moodboards and soaked up a lot of inspiration. Mostly from Pinterest and YouTube, but also on walks, where I watch closely and let things inspire me.</p>
+              </div>
+              <div>
+                <h4>Blender &amp; EXR</h4>
+                <p>I modeled and animated everything in Blender, lighting included. Then I exported the scenes as EXR, so I could color grade them in DaVinci Resolve as precisely as possible and get the cinematic look I wanted.</p>
+              </div>
+              <div>
+                <h4>After Effects</h4>
+                <p>In After Effects I connected the scenes and built the story’s common thread. Where it was going wasn’t clear from the start, it came together during the process. I worked with nulls, lots of effects and some overlays, and did the sound design there too. For certain scenes I also used Photoshop.</p>
               </div>
               <div>
                 <h4>The voice</h4>
-                <p>I recorded the narration myself, then used AI to turn it into a female voice. That wasn’t a shortcut — it was a decision. Nostalgia is always someone else’s reconstruction of a memory, so having a different voice tell the story felt right.</p>
-              </div>
-              <div>
-                <h4>Grade &amp; sound</h4>
-                <p>The color grade happened in DaVinci Resolve, sound design and audio mix came last. That final step decides a lot about how warm or how uneasy a scene feels.</p>
+                <p>I recorded the voice myself, and the way I speak in it was very deliberate and exactly how I wanted it. Afterwards I turned it into a female voice with ElevenLabs, because in my opinion that makes it feel even more familiar. That familiarity was meant to bring out the feeling of nostalgia even more.</p>
               </div>
             </div>
           </section>
@@ -2148,28 +2204,29 @@
               />
             </div>
             <figcaption class="mono">
-              Compositing — 80+ layers in After Effects
+              A glimpse into the After Effects timeline
             </figcaption>
           </figure>
           <section class="pj-ch io">
             <span class="pj-no mono">What I did</span>
             <ul class="pj-list">
-              <li>Concept &amp; narrative structure</li>
-              <li>Storyboard &amp; animatic</li>
-              <li>3D modeling, shading &amp; lighting in Blender</li>
-              <li>Character &amp; environment animation</li>
-              <li>Voiceover recording &amp; AI voice processing</li>
-              <li>Multi-pass compositing in After Effects</li>
+              <li>Concept &amp; story</li>
+              <li>Moodboards &amp; inspiration</li>
+              <li>3D modeling, animation &amp; lighting in Blender</li>
               <li>Color grading in DaVinci Resolve</li>
-              <li>Sound design &amp; audio mix</li>
+              <li>Compositing &amp; effects in After Effects</li>
+              <li>Voiceover &amp; voice design with ElevenLabs</li>
+              <li>Sound design in After Effects</li>
+              <li>Editing selected scenes in Photoshop</li>
             </ul>
           </section>
           <section class="pj-ch io">
             <span class="pj-no mono">What I learned</span>
-            <p class="pj-big">Less is more — genuinely.</p>
+            <p class="pj-big">My first big Blender project.</p>
             <div class="pj-body">
-              <p>Early cuts of this film explained everything. Once I stopped over-explaining and trusted the visuals to carry the meaning, it actually became what I wanted it to be.</p>
-              <p>Also: a solid render pipeline matters more than you think when you’re working solo and don’t want to re-render 8-hour scenes.</p>
+              <p>memories was basically my first big project in Blender, so I improved a lot along the way — especially in lighting and modeling.</p>
+              <p>I learned to start renders with just a few samples. That saves a lot of time and still lets you test the look and feel.</p>
+              <p>And I got to know EXR and what it can do, especially how much room it leaves for color grading.</p>
             </div>
           </section>
           <a class="pj-next io" href="#work/resonance"
@@ -2188,11 +2245,62 @@
       >
         <div class="inner">
           <a class="ctl mono close" href="#work">← Work</a>
-          <h2 id="work-resonance-h" tabindex="-1">RES0N4NCE</h2>
+          <h2 id="work-resonance-h" tabindex="-1" data-wip>RES0N4NCE</h2>
           <figure class="pj-film rv">
-            <div class="pj-ph"><span class="mono">Coming soon</span></div>
+            <div class="pj-ph"><span class="mono">Work in progress</span></div>
+            <figcaption class="mono"><span>Work in progress, 2026</span></figcaption>
           </figure>
-          <p class="lead">Project description follows.</p>
+          <p class="lead">An audio visualizer: a song I produced in FL Studio, and an environment built in Blender that reacts to it in Unreal Engine 5.</p>
+          <dl class="pj-facts">
+            <div>
+              <dt class="mono">Year</dt>
+              <dd>2026</dd>
+            </div>
+            <div>
+              <dt class="mono">Discipline</dt>
+              <dd>Audio-reactive 3D</dd>
+            </div>
+            <div>
+              <dt class="mono">Team</dt>
+              <dd>Solo</dd>
+            </div>
+            <div>
+              <dt class="mono">Tools</dt>
+              <dd>Blender, Unreal Engine 5, FL Studio</dd>
+            </div>
+          </dl>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Idea</span>
+            <p class="pj-big">Visuals and music — my two interests in one project.</p>
+            <div class="pj-body">
+              <p>RES0N4NCE was created in the module “Self Inspired Project”, where we were supposed to follow our own interests. Mine were clearly visuals and music. I’ve been into music production for a while (even though I’m still an absolute beginner) and into visuals made with tools like Blender or Unreal Engine. So I chose this project to expand my skills in both.</p>
+              <p>The project isn’t finished yet. What you see here is the current state, and I’ll keep updating it.</p>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Process</span>
+            <div class="pj-points">
+              <div>
+                <h4>FL Studio</h4>
+                <p>I produced a song in FL Studio that the whole environment reacts to.</p>
+              </div>
+              <div>
+                <h4>Blender</h4>
+                <p>I modeled the environment in Blender and then brought it into Unreal Engine 5.</p>
+              </div>
+              <div>
+                <h4>Unreal Engine 5</h4>
+                <p>With Niagara systems and lots of Blueprints, I made objects and particles react to the song’s frequencies.</p>
+              </div>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">What I learned</span>
+            <p class="pj-big">A lot about Unreal Engine.</p>
+            <div class="pj-body">
+              <p>Before this, I’d only worked with Unity, and in a completely different area (game dev). But I really liked the node-based way of developing in Unreal.</p>
+            </div>
+          </section>
           <a class="pj-next io" href="#work/moon"
             ><span class="mono">Next project</span
             ><span class="t">The Moon</span></a
@@ -2213,7 +2321,56 @@
           <figure class="pj-film rv">
             <div class="pj-ph"><span class="mono">Coming soon</span></div>
           </figure>
-          <p class="lead">Project description follows.</p>
+          <p class="lead">“The moon fell into the lake, and the fish dreamed of light.”</p>
+          <dl class="pj-facts">
+            <div>
+              <dt class="mono">Year</dt>
+              <dd>2026</dd>
+            </div>
+            <div>
+              <dt class="mono">Discipline</dt>
+              <dd>2D Motion Graphics</dd>
+            </div>
+            <div>
+              <dt class="mono">Team</dt>
+              <dd>Solo</dd>
+            </div>
+            <div>
+              <dt class="mono">Tools</dt>
+              <dd>After Effects</dd>
+            </div>
+          </dl>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Idea</span>
+            <p class="pj-big">One sentence as the whole script.</p>
+            <div class="pj-body">
+              <p>I wanted to learn After Effects properly, so I set myself a project: a roughly 40-second animation made from simple shapes only. Thinking in 2D shapes is honestly hard for me, 3D scenes in Blender are much easier for me to imagine. So instead of writing a whole story, I started with one sentence and built the scenes around it.</p>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">Process</span>
+            <div class="pj-points">
+              <div>
+                <h4>Cinematic 2D</h4>
+                <p>Gradients, glow and grain on simple circles and ellipses, so flat shapes still look cinematic.</p>
+              </div>
+              <div>
+                <h4>Camera</h4>
+                <p>The camera moves down and introduces a new background. The transition is meant to feel seamless, so I worked with 3D layers and a camera in After Effects.</p>
+              </div>
+              <div>
+                <h4>Light</h4>
+                <p>The moon’s glow flickers and fades. I controlled that with expressions instead of setting every keyframe by hand.</p>
+              </div>
+            </div>
+          </section>
+          <section class="pj-ch io">
+            <span class="pj-no mono">What I learned</span>
+            <p class="pj-big">Shape layers instead of clips.</p>
+            <div class="pj-body">
+              <p>I already knew most of the easing. What the project really helped me with was working with shape layers, before that I mostly worked with clips and effects. For my next After Effects project I want to use even more camera movement and try my hand at faux 3D.</p>
+            </div>
+          </section>
           <a class="pj-next io" href="#work/hotdawgs"
             ><span class="mono">Next project</span
             ><span class="t">HotDawgs</span></a
@@ -3356,6 +3513,12 @@
                 `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`,
             )
             .join("");
+          // Unfertige Projekte: kleiner Aufsteller neben dem Titel, steht auf der Grundlinie
+          if (h.hasAttribute("data-wip"))
+            h.insertAdjacentHTML(
+              "beforeend",
+              '<span class="wip" aria-hidden="true"><i></i><i></i></span>',
+            );
           page
             .querySelectorAll(
               ".close, .pj-film.rv, .pj-phones, .lead, .about-top p:not(.lead), .projects li, .archive-link, .ar, .ar-meta, .cols > div, .mail, .rule > .label, .rule > p, .pj-facts",
@@ -4136,17 +4299,107 @@
           "Research — lower the stakes. Liking someone’s jacket feels less exposed than liking their face.":
             "Recherche – die Hemmschwelle senken. Jemandes Jacke zu liken fühlt sich weniger exponiert an als das Gesicht.",
           "Next project": "Nächstes Projekt",
+          // Projekt: The Moon
+          "2D Motion Graphics · 2026":
+            "2D-Motion-Graphics · 2026",
+          "A 40-second 2D animation in After Effects, built around a single sentence.":
+            "Eine 40-sekündige 2D-Animation in After Effects, gebaut um einen einzigen Satz.",
+          "“The moon fell into the lake, and the fish dreamed of light.”":
+            "„Der Mond fiel in den See, und die Fische träumten Licht.“",
+          "One sentence as the whole script.":
+            "Ein Satz als ganzes Drehbuch.",
+          "I wanted to learn After Effects properly, so I set myself a project: a roughly 40-second animation made from simple shapes only. Thinking in 2D shapes is honestly hard for me, 3D scenes in Blender are much easier for me to imagine. So instead of writing a whole story, I started with one sentence and built the scenes around it.":
+            "Ich wollte After Effects richtig lernen und habe mir deshalb selbst ein Projekt gesetzt: eine etwa 40-sekündige Animation nur aus einfachen Formen. In 2D-Formen zu denken fällt mir ehrlich gesagt schwer, 3D-Szenen in Blender kann ich mir viel besser vorstellen. Statt eine ganze Geschichte zu schreiben, habe ich deshalb mit einem Satz angefangen und die Szenen darum herum gebaut.",
+          "Cinematic 2D":
+            "Cinematisches 2D",
+          "Gradients, glow and grain on simple circles and ellipses, so flat shapes still look cinematic.":
+            "Gradients, Glow und Grain auf einfachen Kreisen und Ellipsen, damit flache Formen trotzdem cinematisch wirken.",
+          "Camera":
+            "Kamera",
+          "The camera moves down and introduces a new background. The transition is meant to feel seamless, so I worked with 3D layers and a camera in After Effects.":
+            "Die Kamera fährt nach unten und führt dabei einen neuen Hintergrund ein. Der Übergang soll nahtlos wirken, deshalb habe ich in After Effects mit 3D-Ebenen und einer Kamera gearbeitet.",
+          "Light":
+            "Licht",
+          "The moon’s glow flickers and fades. I controlled that with expressions instead of setting every keyframe by hand.":
+            "Der Glow des Mondes flackert und verblasst. Das habe ich über Expressions gesteuert, statt jeden Keyframe von Hand zu setzen.",
+          "Shape layers instead of clips.":
+            "Shape Layers statt Clips.",
+          "I already knew most of the easing. What the project really helped me with was working with shape layers, before that I mostly worked with clips and effects. For my next After Effects project I want to use even more camera movement and try my hand at faux 3D.":
+            "Easing konnte ich größtenteils schon. Geholfen hat mir das Projekt vor allem dabei, mit Shape Layers zu arbeiten, vorher habe ich hauptsächlich mit Clips und Effekten gearbeitet. Für mein nächstes Projekt in After Effects möchte ich noch mehr mit Kamerabewegungen arbeiten und mich an Faux 3D versuchen.",
+          // Projekt: RES0N4NCE
+          "Work in progress": "In Arbeit",
+          "Work in progress, 2026": "In Arbeit, 2026",
+          "The project isn’t finished yet. What you see here is the current state, and I’ll keep updating it.":
+            "Das Projekt ist noch nicht fertig. Was du hier siehst, ist der aktuelle Stand, und ich ergänze es laufend.",
+          "Audio Visualizer · Work in progress":
+            "Audio-Visualizer · In Arbeit",
+          "An audio visualizer — a song I produced and a 3D world that reacts to it.":
+            "Ein Audio-Visualizer – ein selbst produzierter Song und eine 3D-Welt, die darauf reagiert.",
+          "An audio visualizer: a song I produced in FL Studio, and an environment built in Blender that reacts to it in Unreal Engine 5.":
+            "Ein Audio-Visualizer: ein Song, den ich in FL Studio produziert habe, und eine in Blender gebaute Umgebung, die in Unreal Engine 5 darauf reagiert.",
+          "Audio-reactive 3D":
+            "Audioreaktives 3D",
+          "Visuals and music — my two interests in one project.":
+            "Visuals und Musik – meine zwei Interessen in einem Projekt.",
+          "RES0N4NCE was created in the module “Self Inspired Project”, where we were supposed to follow our own interests. Mine were clearly visuals and music. I’ve been into music production for a while (even though I’m still an absolute beginner) and into visuals made with tools like Blender or Unreal Engine. So I chose this project to expand my skills in both.":
+            "RES0N4NCE ist im Modul „Self Inspired Project“ entstanden, in dem wir unseren eigenen Interessen nachgehen sollten. Meine waren ganz klar Visuals und Musik. Ich interessiere mich schon länger für Musikproduktion (auch wenn ich da noch absoluter Beginner bin) und für Visuals, die zum Beispiel mit Blender oder Unreal Engine entstehen. Deshalb habe ich mich für dieses Projekt entschieden, um meine Skills in beiden Bereichen zu erweitern.",
+          "I produced a song in FL Studio that the whole environment reacts to.":
+            "In FL Studio habe ich einen Song produziert, auf den die ganze Umgebung reagiert.",
+          "I modeled the environment in Blender and then brought it into Unreal Engine 5.":
+            "Die Umgebung habe ich in Blender modelliert und anschließend in Unreal Engine 5 gebracht.",
+          "With Niagara systems and lots of Blueprints, I made objects and particles react to the song’s frequencies.":
+            "Mit Niagara-Systemen und zahlreichen Blueprints habe ich Objekte und Partikel auf die Frequenzen des Songs reagieren lassen.",
+          "A lot about Unreal Engine.":
+            "Eine Menge über Unreal Engine.",
+          "Before this, I’d only worked with Unity, and in a completely different area (game dev). But I really liked the node-based way of developing in Unreal.":
+            "Vorher hatte ich nur Erfahrung mit Unity, und das in einem ganz anderen Bereich (Game Dev). Die node-basierte Entwicklung in Unreal hat mir aber gefallen.",
           // Projekt: memories
+          "A short film about nostalgia — and how easily you can get lost in it.":
+            "Ein Kurzfilm über Nostalgie – und wie leicht man sich darin verlieren kann.",
+          "memories is about how nice it is to dwell in memories — and how easily you can get lost in them. If you keep thinking about how good something used to be, you lose sight of the now and of what could still come. Only looking back can make you blind. Nostalgia is beautiful, but just as dangerous once it takes over.":
+            "In memories geht es darum, dass es schön ist, in Erinnerungen zu schwelgen – man sich darin aber auch verlieren kann. Wenn man ständig daran denkt, wie schön etwas mal gewesen ist, verliert man den Blick für das Jetzt und für das, was noch kommen könnte. Nur nach hinten zu sehen kann blind machen. Nostalgie ist schön, aber genauso gefährlich, wenn sie überhandnimmt.",
+          "The voice":
+            "Die Stimme",
+          "I mainly worked with moodboards and soaked up a lot of inspiration. Mostly from Pinterest and YouTube, but also on walks, where I watch closely and let things inspire me.":
+            "Ich habe hauptsächlich mit Moodboards gearbeitet und mir viel Inspiration reingezogen. Meistens über Pinterest und YouTube, aber auch auf Spaziergängen – da beobachte ich genau und lasse mich davon inspirieren.",
+          "I modeled and animated everything in Blender, lighting included. Then I exported the scenes as EXR, so I could color grade them in DaVinci Resolve as precisely as possible and get the cinematic look I wanted.":
+            "Ich habe alles in Blender modelliert und animiert, samt Licht. Die Szenen habe ich dann als EXR exportiert, um sie in DaVinci Resolve so genau wie möglich color graden zu können und den cinematischen Look zu bekommen, den ich wollte.",
+          "In After Effects I connected the scenes and built the story’s common thread. Where it was going wasn’t clear from the start, it came together during the process. I worked with nulls, lots of effects and some overlays, and did the sound design there too. For certain scenes I also used Photoshop.":
+            "In After Effects habe ich die Szenen miteinander verknüpft und den roten Faden der Story gebaut. Wohin es sich entwickelt, war nicht von vornherein klar, sondern hat sich im Prozess ergeben. Ich habe mit Nulls, vielen Effekten und teilweise Overlays gearbeitet und dort auch das Sounddesign gemacht. Für manche Szenen kam außerdem Photoshop zum Einsatz.",
+          "I recorded the voice myself, and the way I speak in it was very deliberate and exactly how I wanted it. Afterwards I turned it into a female voice with ElevenLabs, because in my opinion that makes it feel even more familiar. That familiarity was meant to bring out the feeling of nostalgia even more.":
+            "Die Stimme habe ich selbst eingesprochen, und wie ich dabei rede, war sehr bedacht und genau so gewollt. Anschließend habe ich sie mit ElevenLabs zu einer Frauenstimme gemacht, weil das Gefühl der Vertrautheit so meiner Meinung nach noch stärker wird. Diese Vertrautheit sollte das Gefühl der Nostalgie noch weiter hervorheben.",
+          "Concept & story":
+            "Konzept & Story",
+          "Moodboards & inspiration":
+            "Moodboards & Inspiration",
+          "3D modeling, animation & lighting in Blender":
+            "3D-Modelling, Animation & Licht in Blender",
+          "Color grading in DaVinci Resolve":
+            "Color Grading in DaVinci Resolve",
+          "Compositing & effects in After Effects":
+            "Compositing & Effekte in After Effects",
+          "Voiceover & voice design with ElevenLabs":
+            "Voiceover & Stimme mit ElevenLabs",
+          "Sound design in After Effects":
+            "Sounddesign in After Effects",
+          "Editing selected scenes in Photoshop":
+            "Bearbeitung einzelner Szenen in Photoshop",
+          "My first big Blender project.":
+            "Mein erstes großes Blender-Projekt.",
+          "memories was basically my first big project in Blender, so I improved a lot along the way — especially in lighting and modeling.":
+            "memories war im Prinzip mein erstes großes Projekt in Blender, dabei habe ich mich vor allem in Lighting und Modelling stark verbessert.",
+          "I learned to start renders with just a few samples. That saves a lot of time and still lets you test the look and feel.":
+            "Ich habe gelernt, Renderings zu Beginn mit nur wenigen Samples zu starten. Das spart viel Zeit und man kann trotzdem Look and Feel testen.",
+          "And I got to know EXR and what it can do, especially how much room it leaves for color grading.":
+            "Und ich habe EXR und seine Möglichkeiten kennengelernt, vor allem wie viel Spielraum es beim Color Grading lässt.",
           "3D short film, 2026": "3D-Kurzfilm, 2026",
           "Watch on YouTube": "Auf YouTube ansehen",
-          "A short film about nostalgia — the kind that makes you idealize the past a little too much.":
-            "Ein Kurzfilm über Nostalgie – die Art, die einen die Vergangenheit ein bisschen zu sehr verklären lässt.",
           "3D Animation": "3D-Animation",
           Approach: "Ansatz",
           "Dwelling in memories is beautiful — until you get lost in them.":
             "In Erinnerungen zu schwelgen ist schön, bis man sich darin verliert.",
-          "Compositing — 80+ layers in After Effects":
-            "Compositing – über 80 Ebenen in After Effects",
+          "A glimpse into the After Effects timeline":
+            "Ein kleiner Einblick in die After-Effects-Timeline",
           // Projekt: HotDawgs
           "In-game footage": "Spielszenen",
           "A hot dog stand simulator — quick to learn, hectic to play.":
@@ -4180,54 +4433,18 @@
           "Coming soon": "Bald hier",
           "Approach": "Ansatz",
           "Idea": "Idee",
-          "memories is a short 3D film about nostalgia — not the cozy, harmless kind, but the type that makes you idealize the past a little too much. I wanted to explore why looking back can feel so good even when it kind of messes with your head. Everything from concept to color grade was done by me, solo.":
-            "memories ist ein kurzer 3D-Film über Nostalgie – nicht die gemütliche, harmlose Sorte, sondern die, die einen die Vergangenheit ein bisschen zu sehr verklären lässt. Ich wollte herausfinden, warum sich Zurückblicken so gut anfühlen kann, obwohl es einem irgendwie den Kopf verdreht. Von der Idee bis zum Color Grading habe ich alles allein gemacht.",
           "Challenge":
             "Herausforderung",
-          "Making “dangerous nostalgia” actually look like something.":
-            "„Gefährliche Nostalgie“ wirklich sichtbar machen.",
-          "The tricky part was showing a feeling without just putting text on screen. I went with environments that look warm and familiar at first — but the longer you look, the more something feels slightly off. Scale, light and depth are subtly shifted on purpose, so it gets uncomfortable under the surface.":
-            "Das Schwierige war, ein Gefühl zu zeigen, ohne einfach Text einzublenden. Deshalb wirken die Räume erst warm und vertraut – aber je länger man hinschaut, desto mehr fühlt sich etwas leicht daneben an. Maßstab, Licht und Tiefe sind absichtlich minimal verschoben, damit es unter der Oberfläche unangenehm wird.",
+          "Warm at first — until you burn yourself.":
+            "Erst warm – bis man sich daran verbrennt.",
+          "As soon as you enter a memory, it’s supposed to feel warm. But that warmth, so pleasant at first, ends up burning you, like a moth that got too close to the fire. The biggest challenge was learning to use light so the scenes look cinematic instead of cheap.":
+            "Sobald man eine Erinnerung betritt, soll sie warm wirken. Doch an dieser zuvor noch angenehmen Wärme verbrennt man sich, wie eine Motte, die dem Feuer zu nahe kommt. Die größte Challenge war, zu lernen, Szenen mit Licht cinematisch statt billig aussehen zu lassen.",
           "Process":
             "Prozess",
-          "Render passes":
-            "Render-Pässe",
-          "I exported separate render passes (diffuse, shadow, depth, emission) as EXR files, so I could composite non-destructively in After Effects. That way I could tweak atmosphere, glow and depth of field without touching the 3D scenes again.":
-            "Ich habe einzelne Render-Pässe (Diffuse, Schatten, Tiefe, Emission) als EXR-Dateien exportiert, um in After Effects non-destruktiv zu compositen. So konnte ich Atmosphäre, Glow und Tiefenschärfe anpassen, ohne die 3D-Szenen nochmal anzufassen.",
-          "The voice":
-            "Die Stimme",
-          "I recorded the narration myself, then used AI to turn it into a female voice. That wasn’t a shortcut — it was a decision. Nostalgia is always someone else’s reconstruction of a memory, so having a different voice tell the story felt right.":
-            "Die Erzählung habe ich selbst eingesprochen und dann per KI in eine weibliche Stimme umgewandelt. Das war keine Abkürzung, sondern eine Entscheidung: Nostalgie ist immer die Rekonstruktion einer Erinnerung durch jemand anderen. Eine andere Stimme erzählen zu lassen, hat sich deshalb richtig angefühlt.",
-          "Grade & sound":
-            "Grading & Sound",
-          "The color grade happened in DaVinci Resolve, sound design and audio mix came last. That final step decides a lot about how warm or how uneasy a scene feels.":
-            "Das Color Grading habe ich in DaVinci Resolve gemacht, Sounddesign und Audio-Mix kamen zum Schluss. Dieser letzte Schritt entscheidet viel darüber, wie warm oder wie unangenehm sich eine Szene anfühlt.",
           "What I did":
             "Was ich gemacht habe",
-          "Concept & narrative structure":
-            "Konzept & Erzählstruktur",
-          "Storyboard & animatic":
-            "Storyboard & Animatic",
-          "3D modeling, shading & lighting in Blender":
-            "3D-Modeling, Shading & Licht in Blender",
-          "Character & environment animation":
-            "Figuren- & Umgebungsanimation",
-          "Voiceover recording & AI voice processing":
-            "Sprachaufnahme & KI-Stimmbearbeitung",
-          "Multi-pass compositing in After Effects":
-            "Multi-Pass-Compositing in After Effects",
-          "Color grading in DaVinci Resolve":
-            "Color Grading in DaVinci Resolve",
-          "Sound design & audio mix":
-            "Sounddesign & Audio-Mix",
           "What I learned":
             "Was ich gelernt habe",
-          "Less is more — genuinely.":
-            "Weniger ist mehr – wirklich.",
-          "Early cuts of this film explained everything. Once I stopped over-explaining and trusted the visuals to carry the meaning, it actually became what I wanted it to be.":
-            "Frühe Schnittfassungen haben alles erklärt. Erst als ich damit aufgehört und den Bildern vertraut habe, wurde der Film zu dem, was ich wollte.",
-          "Also: a solid render pipeline matters more than you think when you’re working solo and don’t want to re-render 8-hour scenes.":
-            "Und: Eine saubere Render-Pipeline ist wichtiger, als man denkt, wenn man allein arbeitet und keine 8-Stunden-Szenen neu rendern will.",
           "Research":
             "Recherche",
           "What annoys people about dating apps?":
