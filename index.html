@@ -922,36 +922,58 @@
         }
       }
 
-      /* ============ Work: Eintrag „Archive“ ============
-         Bewusst anders als die Projekt-Zeilen: gerahmt statt nur von Linien
-         getrennt, keine Nummer, sondern ein kleiner Stapel — eine Sammlung,
-         kein einzelnes Projekt. Beim Überfahren fächert der Stapel auf.      */
-      .archive-link {
-        display: grid;
-        grid-template-columns: 3.5em 1fr auto;
-        column-gap: 16px;
-        row-gap: 4px;
+      /* ============ Work: Weg ins Archiv ============
+         Oben rechts, gegenüber der Überschrift. Bewusst anders als die
+         Projekt-Zeilen: gerahmt statt nur von Linien getrennt, keine Nummer,
+         sondern ein kleiner Stapel — eine Sammlung, kein einzelnes Projekt.
+         Beim Überfahren fächert der Stapel auf.                             */
+      .work-head {
+        display: flex;
+        justify-content: space-between;
         align-items: center;
-        margin-top: clamp(28px, 4vw, 48px);
-        padding: clamp(16px, 1.8vw, 22px) clamp(14px, 1.6vw, 20px);
+        gap: 24px;
+        margin-bottom: clamp(32px, 5vw, 64px);
+      }
+      .work-head h2 {
+        margin-bottom: 0;
+      }
+      .archive-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: clamp(10px, 1vw, 14px) clamp(16px, 1.6vw, 22px)
+          clamp(10px, 1vw, 14px) clamp(20px, 2vw, 26px);
         border: 1px solid rgba(255, 255, 255, 0.22);
+        color: var(--ink-dim);
         text-decoration: none;
+        /* Einblenden wie die übrigen .rv-Elemente, Hover ohne Verzögerung */
         transition:
+          opacity 0.8s var(--ease),
+          transform 1s var(--ease),
+          filter 0.8s var(--ease),
+          color 0.4s var(--ease),
           background 0.5s var(--ease),
           border-color 0.5s var(--ease);
+        transition-delay:
+          calc(var(--enter) + 0.25s + var(--d) * 70ms),
+          calc(var(--enter) + 0.25s + var(--d) * 70ms),
+          calc(var(--enter) + 0.25s + var(--d) * 70ms),
+          0s,
+          0s,
+          0s;
       }
-      .archive-link:hover,
-      .archive-link:focus-visible {
+      .archive-top:hover,
+      .archive-top:focus-visible {
+        color: var(--ink);
         background: rgba(255, 255, 255, 0.04);
         border-color: rgba(255, 255, 255, 0.4);
       }
-      .archive-link .stack {
+      .archive-top .stack {
         position: relative;
-        width: 22px;
-        height: 26px;
-        grid-row: span 2;
+        width: 18px;
+        height: 22px;
       }
-      .archive-link .stack i {
+      .archive-top .stack i {
         position: absolute;
         inset: 0;
         border: 1px solid currentColor;
@@ -960,48 +982,28 @@
           transform 0.6s var(--ease),
           opacity 0.6s var(--ease);
       }
-      .archive-link .stack i:nth-child(1) {
+      .archive-top .stack i:nth-child(1) {
         transform: translate(-4px, 3px);
         opacity: 0.25;
       }
-      .archive-link .stack i:nth-child(2) {
+      .archive-top .stack i:nth-child(2) {
         transform: translate(-2px, 1.5px);
         opacity: 0.4;
       }
-      .archive-link .stack i:nth-child(3) {
+      .archive-top .stack i:nth-child(3) {
         opacity: 0.9;
       }
-      .archive-link:hover .stack i:nth-child(1) {
+      .archive-top:hover .stack i:nth-child(1) {
         transform: translate(-9px, 4px) rotate(-8deg);
       }
-      .archive-link:hover .stack i:nth-child(2) {
+      .archive-top:hover .stack i:nth-child(2) {
         transform: translate(-4px, 2px) rotate(-3deg);
       }
-      .archive-link .t {
+      .archive-top .t {
         font-family: var(--serif);
         font-optical-sizing: auto;
-        font-size: clamp(22px, 2.2vw, 30px);
+        font-size: clamp(18px, 1.8vw, 26px);
         line-height: 1;
-        transition: transform 0.5s var(--ease);
-      }
-      .archive-link:hover .t {
-        transform: translateX(10px);
-      }
-      .archive-link .meta,
-      .archive-link .sub {
-        color: var(--ink-dim);
-      }
-      .archive-link .sub {
-        grid-column: 2 / -1;
-        font-size: clamp(14px, 1vw, 16px);
-      }
-      @media (max-width: 600px) {
-        .archive-link {
-          grid-template-columns: 2.5em 1fr;
-        }
-        .archive-link .meta {
-          grid-column: 2;
-        }
       }
 
       /* ============ Archiv: Karussell ============
@@ -1195,6 +1197,22 @@
       /* Großansicht: Icons und Abstand wachsen mit */
       .ar-zoom > .ar-vctl {
         gap: 30px;
+      }
+      /* Archiv-Filme ohne Schleifen-Charakter (data-seek): nur eine Zeitleiste
+         als eigene Zeile über Play/Mute; bei den übrigen ausgeblendet. */
+      .ar-vctl {
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .ar-vctl,
+      .ar-zoom > .ar-vctl {
+        row-gap: 0; /* Zeitleiste direkt über den Icons */
+      }
+      .ar-vctl .seek {
+        flex-basis: 100%;
+      }
+      .ar-vctl:not(.seekable) .seek {
+        display: none;
       }
       .ar-zoom > .ar-vctl svg {
         width: 18px;
@@ -1506,32 +1524,91 @@
       .film.playing .film-hit:hover .mono {
         opacity: 1;
       }
-      .film-bar {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 14px;
+      /* Zeitsteuerung unter Filmen (Projektseiten + Archiv): Zeitleiste zum
+         Klicken/Ziehen, darunter Zurück · Zeit · Vor. --p = Fortschritt 0…1. */
+      .seek {
+        --p: 0;
+        position: relative;
+        height: 16px;
         cursor: pointer;
+        touch-action: none;
+        outline: none;
       }
-      .film-bar i {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1px;
-        background: #fff;
-        transform-origin: left;
-        transform: scaleX(0);
-      }
-      .film-bar::before {
+      .seek::before,
+      .seek i {
         content: "";
         position: absolute;
         left: 0;
         right: 0;
-        bottom: 0;
+        top: 50%;
         height: 1px;
-        background: rgba(255, 255, 255, 0.2);
+        margin-top: -0.5px;
+        transition:
+          height 0.3s var(--ease),
+          margin 0.3s var(--ease);
+      }
+      .seek::before {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .seek i {
+        background: var(--ink);
+        transform-origin: left;
+        transform: scaleX(var(--p));
+      }
+      .seek b {
+        position: absolute;
+        top: 50%;
+        left: calc(var(--p) * 100%);
+        width: 9px;
+        height: 9px;
+        margin: -4.5px 0 0 -4.5px;
+        border-radius: 50%;
+        background: var(--ink);
+        opacity: 0;
+        transform: scale(0.5);
+        transition:
+          opacity 0.3s,
+          transform 0.3s var(--ease);
+      }
+      .seek:hover::before,
+      .seek:hover i,
+      .seek.drag::before,
+      .seek.drag i,
+      .seek:focus-visible::before,
+      .seek:focus-visible i {
+        height: 2px;
+        margin-top: -1px;
+      }
+      .seek:hover b,
+      .seek.drag b,
+      .seek:focus-visible b {
+        opacity: 1;
+        transform: none;
+      }
+      .film-ctl {
+        margin-top: 6px;
+      }
+      .film-btns {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+      }
+      .film-btns .ctl {
+        padding: 6px 0;
+      }
+      .film-btns svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.38));
+      }
+      .film-time {
+        color: var(--ink-dim);
+        text-shadow: var(--ink-shadow);
+        font-variant-numeric: tabular-nums;
+        min-width: 7.5em;
+        text-align: center;
       }
       .pj-film figcaption {
         display: flex;
@@ -2012,7 +2089,15 @@
       <section class="page" id="work" aria-labelledby="work-h" inert>
         <div class="inner">
           <button class="ctl mono close" data-close>← Close</button>
-          <h2 id="work-h" tabindex="-1">Work</h2>
+          <div class="work-head">
+            <h2 id="work-h" tabindex="-1">Work</h2>
+            <a class="archive-top" href="#work/archive">
+              <span class="stack" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+              <span class="t">Archive</span>
+            </a>
+          </div>
           <ol class="projects">
             <li>
               <a href="#work/memories">
@@ -2070,12 +2155,6 @@
               </a>
             </li>
           </ol>
-          <a class="archive-link" href="#work/archive">
-            <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="t">Archive</span>
-            <span class="meta mono">Posters · Motion · 05</span>
-            <span class="sub">Posters, small animations &amp; experiments</span>
-          </a>
         </div>
       </section>
 
@@ -2174,7 +2253,6 @@
               ><button class="film-hit" aria-label="Play film">
                 <span class="mono">Play</span>
               </button>
-              <div class="film-bar"><i></i></div>
             </div>
             <figcaption class="mono">Prototype walkthrough</figcaption>
           </figure>
@@ -2328,7 +2406,6 @@
               ><button class="film-hit" aria-label="Play film">
                 <span class="mono">Play</span>
               </button>
-              <div class="film-bar"><i></i></div>
             </div>
             <figcaption class="mono">
               <span>3D short film, 2026</span
@@ -2706,7 +2783,6 @@
               ><button class="film-hit" aria-label="Play film">
                 <span class="mono">Play</span>
               </button>
-              <div class="film-bar"><i></i></div>
             </div>
             <figcaption class="mono">In-game footage</figcaption>
           </figure>
@@ -2905,6 +2981,35 @@
                   />
                 </video>
                 <div class="ar-vctl">
+                  <button type="button" class="ctl mono" data-v="play">
+                    Pause</button
+                  ><button type="button" class="ctl mono" data-v="mute">
+                    Mute
+                  </button>
+                </div>
+              </li>
+              <li
+                class="ar-item"
+                data-title="Skatemate"
+                data-kind="Image Film · After Effects"
+                data-kind-de="Imagefilm · After Effects"
+                data-year="2026"
+                data-ar="16 / 9"
+                data-seek
+              >
+                <video
+                  class="ar-media"
+                  data-poster="media/archive/skatemate-poster.jpg"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                  aria-label="Image film for Skatemate: skaters, city streets and speed"
+                >
+                  <source src="media/archive/skatemate.mp4" type="video/mp4" />
+                </video>
+                <div class="ar-vctl seekable">
+                  <div class="seek"><i></i><b></b></div>
                   <button type="button" class="ctl mono" data-v="play">
                     Pause</button
                   ><button type="button" class="ctl mono" data-v="mute">
@@ -3152,6 +3257,7 @@
       hidden
     >
       <div class="ar-vctl" hidden>
+        <div class="seek"><i></i><b></b></div>
         <button type="button" class="ctl mono" data-v="play">Pause</button
         ><button type="button" class="ctl mono" data-v="mute">Mute</button>
       </div>
@@ -4053,7 +4159,7 @@
             );
           page
             .querySelectorAll(
-              ".close, .pj-film.rv, .pj-phones, .lead, .about-top p:not(.lead), .projects li, .archive-link, .ar, .ar-meta, .cols > div, .mail, .rule > .label, .rule > p, .pj-facts",
+              ".close, .pj-film.rv, .pj-phones, .lead, .about-top p:not(.lead), .projects li, .archive-top, .ar, .ar-meta, .cols > div, .mail, .rule > .label, .rule > p, .pj-facts",
             )
             .forEach((el, i) => {
               el.classList.add("rv");
@@ -4260,14 +4366,128 @@
             .querySelectorAll(".io")
             .forEach((el) => el.classList.add("seen"));
 
-        /* Filme: eigener Player. Klick spielt/pausiert, die Linie zeigt den
-     Fortschritt und lässt sich anklicken. Läuft ein Film, tritt der Wind zurück. */
+        const ICO = {
+          back: '<path d="M7 3.5v7L2 7zM12.5 3.5v7L7.5 7z" fill="currentColor"/>',
+          fwd: '<path d="M7 3.5v7L12 7zM1.5 3.5v7L6.5 7z" fill="currentColor"/>',
+          play: '<path d="M4.4 3v8l6.6-4z" fill="currentColor"/>',
+          pause:
+            '<rect x="4" y="3" width="1.5" height="8" rx=".4" fill="currentColor"/><rect x="8.5" y="3" width="1.5" height="8" rx=".4" fill="currentColor"/>',
+          on: '<path d="M1.5 5.2h2.6L7.6 2.4v9.2L4.1 8.8H1.5z" fill="currentColor"/><path d="M9.6 5.1a2.6 2.6 0 0 1 0 3.8M11.2 3.3a5 5 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+          off: '<path d="M1.5 5.2h2.6L7.6 2.4v9.2L4.1 8.8H1.5z" fill="currentColor"/><path d="M9.8 5.3l3 3.4M12.8 5.3l-3 3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+        };
+        const svg = (k) =>
+          `<svg viewBox="0 0 14 14" aria-hidden="true">${ICO[k]}</svg>`;
+        const SKIP = 5; // Sekunden für Zurück/Vor
+        const fmt = (t) => {
+          t = Math.max(0, Math.floor(t || 0));
+          return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+        };
+        function skip(v, d) {
+          if (!v || !v.duration) return;
+          v.currentTime = Math.min(
+            v.duration - 0.05,
+            Math.max(0, v.currentTime + d),
+          );
+        }
+        // Zeitleiste: klicken, ziehen (Maus/Finger), Pfeiltasten wenn fokussiert.
+        // Ereignisse bleiben hier, sonst zieht z. B. das Archiv-Karussell mit.
+        function scrub(el, getVid) {
+          el.setAttribute("role", "slider");
+          el.tabIndex = 0;
+          let drag = false;
+          const to = (e) => {
+            const v = getVid();
+            if (!v || !v.duration) return;
+            const r = el.getBoundingClientRect();
+            v.currentTime =
+              Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) *
+              v.duration;
+          };
+          el.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            if (e.button > 0) return;
+            drag = true;
+            el.setPointerCapture(e.pointerId);
+            el.classList.add("drag");
+            to(e);
+          });
+          el.addEventListener("pointermove", (e) => drag && to(e));
+          const end = () => {
+            drag = false;
+            el.classList.remove("drag");
+          };
+          el.addEventListener("pointerup", end);
+          el.addEventListener("pointercancel", end);
+          el.addEventListener("click", (e) => e.stopPropagation());
+          el.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            e.stopPropagation();
+            skip(getVid(), e.key === "ArrowLeft" ? -SKIP : SKIP);
+          });
+        }
+        // Stand von Zeitleiste, Zeitanzeige und Labels (sprachabhängig)
+        function seekPaint(el, timeEl, v) {
+          const d = (v && v.duration) || 0,
+            c = v ? v.currentTime : 0,
+            de = document.documentElement.lang === "de";
+          el.style.setProperty("--p", d ? c / d : 0);
+          el.setAttribute("aria-label", de ? "Spulen" : "Seek");
+          el.setAttribute("aria-valuemin", "0");
+          el.setAttribute("aria-valuemax", String(Math.round(d)));
+          el.setAttribute("aria-valuenow", String(Math.round(c)));
+          el.setAttribute(
+            "aria-valuetext",
+            `${fmt(c)} ${de ? "von" : "of"} ${fmt(d)}`,
+          );
+          if (timeEl) timeEl.textContent = `${fmt(c)} / ${fmt(d)}`;
+          const box = el.parentElement;
+          box.querySelectorAll('[data-v="back"]').forEach((b) =>
+            b.setAttribute(
+              "aria-label",
+              de ? `${SKIP} Sekunden zurück` : `Back ${SKIP} seconds`,
+            ),
+          );
+          box.querySelectorAll('[data-v="fwd"]').forEach((b) =>
+            b.setAttribute(
+              "aria-label",
+              de ? `${SKIP} Sekunden vor` : `Forward ${SKIP} seconds`,
+            ),
+          );
+        }
+
+        /* Filme: eigener Player. Klick spielt/pausiert; darunter Zeitleiste und
+     Zurück · Zeit · Vor (je 5 s). Läuft ein Film, tritt der Wind zurück. */
         document.querySelectorAll("[data-film]").forEach((f) => {
           const vid = f.querySelector("video"),
             hit = f.querySelector(".film-hit"),
-            label = hit.querySelector(".mono"),
-            bar = f.querySelector(".film-bar"),
-            line = bar.querySelector("i");
+            label = hit.querySelector(".mono");
+          const ctl = document.createElement("div");
+          ctl.className = "film-ctl";
+          ctl.innerHTML = `<div class="seek"><i></i><b></b></div><div class="film-btns"><button type="button" class="ctl" data-v="back">${svg("back")}</button><span class="mono film-time">0:00 / 0:00</span><button type="button" class="ctl" data-v="fwd">${svg("fwd")}</button></div>`;
+          f.after(ctl);
+          const seekEl = ctl.querySelector(".seek"),
+            timeEl = ctl.querySelector(".film-time"),
+            paint = () => seekPaint(seekEl, timeEl, vid);
+          scrub(seekEl, () => vid);
+          ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach(
+            (t) => vid.addEventListener(t, paint),
+          );
+          ctl
+            .querySelector('[data-v="back"]')
+            .addEventListener("click", () => skip(vid, -SKIP));
+          ctl
+            .querySelector('[data-v="fwd"]')
+            .addEventListener("click", () => skip(vid, SKIP));
+          hit.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            skip(vid, e.key === "ArrowLeft" ? -SKIP : SKIP);
+          });
+          document
+            .querySelectorAll(".lang button")
+            .forEach((b) => b.addEventListener("click", () => setTimeout(paint)));
+          paint();
           const sync = () => {
             const on = !vid.paused;
             f.classList.toggle("playing", on);
@@ -4290,14 +4510,6 @@
           vid.addEventListener("ended", () => {
             vid.currentTime = 0;
             sync();
-          });
-          vid.addEventListener("timeupdate", () => {
-            line.style.transform = `scaleX(${vid.currentTime / (vid.duration || 1)})`;
-          });
-          bar.addEventListener("click", (e) => {
-            const r = bar.getBoundingClientRect();
-            if (vid.duration)
-              vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
           });
         });
 
@@ -4330,7 +4542,7 @@
           (e) => {
             const el = e.target.closest("a, button");
             if (!el || el.closest("#snd")) return;
-            if (el.classList.contains("film-hit")) {
+            if (el.classList.contains("film-hit") || el.closest(".film-ctl")) {
               SFX.tick(0.05);
               return;
             }
@@ -4455,7 +4667,7 @@
             place();
             const it = items[active];
             metaTitle.textContent = it.dataset.title;
-            metaKind.textContent = `${it.dataset.kind} · ${it.dataset.year}`;
+            kindUi();
             metaCount.textContent = `${two(active + 1)} / ${two(items.length)}`;
             line.style.width = 100 / items.length + "%";
             line.style.transform = `translateX(${active * 100}%)`;
@@ -4473,21 +4685,25 @@
           ];
           const muteBtns = ctlBtns("mute"),
             playBtns = ctlBtns("play");
+          // Zeitleiste nur bei Stücken mit data-seek (ohne Zurück/Vor und Zeitanzeige)
+          const seekEls = [...document.querySelectorAll(".ar-vctl .seek")];
+          function seekUi() {
+            const v = liveVideo() || null;
+            seekEls.forEach((el) => seekPaint(el, null, v));
+          }
+          seekEls.forEach((el) => scrub(el, () => liveVideo()));
           const liveVideo = () =>
             (zoomed && zoomed.m.tagName === "VIDEO" && zoomed.m) ||
             (!zoomed && items[active].querySelector("video"));
           // Schalter nur bei Filmen; Beschriftung folgt dem echten Zustand
           // Icons (14 px, currentColor): Play/Pause zeigt die Aktion, der Lautsprecher den Zustand
-          const ICO = {
-            play: '<path d="M4.4 3v8l6.6-4z" fill="currentColor"/>',
-            pause:
-              '<rect x="4" y="3" width="1.5" height="8" rx=".4" fill="currentColor"/><rect x="8.5" y="3" width="1.5" height="8" rx=".4" fill="currentColor"/>',
-            on: '<path d="M1.5 5.2h2.6L7.6 2.4v9.2L4.1 8.8H1.5z" fill="currentColor"/><path d="M9.6 5.1a2.6 2.6 0 0 1 0 3.8M11.2 3.3a5 5 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
-            off: '<path d="M1.5 5.2h2.6L7.6 2.4v9.2L4.1 8.8H1.5z" fill="currentColor"/><path d="M9.8 5.3l3 3.4M12.8 5.3l-3 3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
-          };
-          const svg = (k) =>
-            `<svg viewBox="0 0 14 14" aria-hidden="true">${ICO[k]}</svg>`;
           // Schalter nur bei Filmen; Icon und Label folgen dem echten Zustand
+          // Art des Stücks; data-kind-de ersetzt sie auf Deutsch, falls vorhanden
+          function kindUi() {
+            const it = items[active],
+              de = document.documentElement.lang === "de";
+            metaKind.textContent = `${(de && it.dataset.kindDe) || it.dataset.kind} · ${it.dataset.year}`;
+          }
           function muteUi() {
             const v = liveVideo(),
               de = document.documentElement.lang === "de";
@@ -4542,7 +4758,9 @@
           document
             .querySelectorAll(".lang button")
             .forEach((b) =>
-              b.addEventListener("click", () => setTimeout(muteUi)),
+              b.addEventListener("click", () =>
+                setTimeout(() => (muteUi(), kindUi(), seekUi())),
+              ),
             );
 
           function loud(v) {
@@ -4562,10 +4780,14 @@
             ].some((v) => !v.paused && !v.muted);
             ramp(any ? 0.15 : 1);
           };
-          const watch = (v) =>
+          const watch = (v) => {
             ["play", "pause", "volumechange"].forEach((t) =>
               v.addEventListener(t, duck),
             );
+            ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach(
+              (t) => v.addEventListener(t, seekUi),
+            );
+          };
           stage.querySelectorAll("video").forEach(watch);
 
           function videos() {
@@ -4584,6 +4806,7 @@
               } else v.pause();
             });
             muteUi();
+            seekUi();
           }
 
           function go(i, d) {
@@ -4721,6 +4944,9 @@
             "keydown",
             (e) => {
               if (!here()) return;
+              // Fokus auf einer Zeitleiste: Pfeiltasten spulen statt zu blättern
+              if (document.activeElement && document.activeElement.closest(".seek"))
+                return;
               if (zoomed) {
                 if (e.key === "Escape") {
                   // vor dem Esc der Seiten: erst die Großansicht schließen
@@ -4756,7 +4982,11 @@
               mw = innerWidth * (mob ? 0.94 : 0.86),
               mh =
                 innerHeight * (mob ? 0.7 : 0.78) -
-                (it.querySelector("video") ? 40 : 0);
+                (it.querySelector("video")
+                  ? it.hasAttribute("data-seek")
+                    ? 56
+                    : 40
+                  : 0);
             let w = mw,
               h = w / (a / b);
             if (h > mh) ((h = mh), (w = h * (a / b)));
@@ -4795,6 +5025,7 @@
                 width: t.w + "px",
                 top: t.t + t.h + 4 + "px",
               });
+              zoomCtl.classList.toggle("seekable", it.hasAttribute("data-seek"));
               zoomCtl.hidden = false;
             }
             zoomEl.prepend(m);
@@ -5035,8 +5266,6 @@
           Off: "Aus",
           "Effects only": "Nur Effekte",
           Full: "Alles",
-          "Posters, small animations & experiments":
-            "Poster, kleine Animationen & Experimente",
           "Coming soon": "Bald hier",
           Approach: "Ansatz",
           Idea: "Idee",
