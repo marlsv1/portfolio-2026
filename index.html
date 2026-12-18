@@ -1198,8 +1198,8 @@
       .ar-zoom > .ar-vctl {
         gap: 30px;
       }
-      /* Archiv-Filme ohne Schleifen-Charakter (data-seek): nur eine Zeitleiste
-         als eigene Zeile über Play/Mute; bei den übrigen ausgeblendet. */
+      /* Archiv-Filme mit data-seek: nur eine Zeitleiste als eigene Zeile über
+         Play/Mute; bei den übrigen ausgeblendet. */
       .ar-vctl {
         flex-wrap: wrap;
         align-items: center;
@@ -2965,6 +2965,7 @@
                 data-kind="TouchDesigner"
                 data-year="2026"
                 data-ar="16 / 9"
+                data-seek
               >
                 <video
                   class="ar-media"
@@ -2980,7 +2981,8 @@
                     type="video/mp4"
                   />
                 </video>
-                <div class="ar-vctl">
+                <div class="ar-vctl seekable">
+                  <div class="seek"><i></i><b></b></div>
                   <button type="button" class="ctl mono" data-v="play">
                     Pause</button
                   ><button type="button" class="ctl mono" data-v="mute">
