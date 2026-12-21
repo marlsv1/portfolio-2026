@@ -3422,12 +3422,15 @@
          Gläserne Glockentöne, leises Luft-Ticken, Windstöße für die Übergänge.
          Der AudioContext entsteht erst bei der ersten Berührung (Browserregel).
      ==================================================================== */
-        /* Sound-Modus: "off" (Start), "sfx" (nur Effekte) oder "all" (Wind + Effekte).
-           Die Wahl bleibt gespeichert; ältere Werte ("on") zählen als aus.    */
-        let sndMode = "off";
+        /* Sound-Modus: "off", "sfx" (nur Effekte) oder "all" (Wind + Effekte).
+           Jeder Besuch startet stumm: Browser spielen Ton ohnehin erst nach
+           einer Nutzeraktion, sonst stünde „Sound an“ da, ohne dass etwas
+           klingt. Gespeichert wird nur die letzte Wahl als Ziel für die Welle. */
+        let sndMode = "off",
+          savedSnd = "all";
         try {
           const s = localStorage.getItem("sound");
-          if (s === "sfx" || s === "all") sndMode = s;
+          if (s === "sfx" || s === "all") savedSnd = s;
         } catch (e) {}
         const SFX = (() => {
           let ctx, master, verb, noise;
@@ -3680,7 +3683,7 @@
         snd.addEventListener("pointerleave", retire);
         snd.addEventListener("focusout", retire);
         let soundOn = sndMode === "all",
-          lastOn = sndMode === "off" ? "all" : sndMode; // Ziel für Klick auf die Welle
+          lastOn = savedSnd; // Ziel für Klick auf die Welle
         let windStarted = false;
         const startWind = () => {
           if (windStarted || !soundOn) return;
