@@ -922,6 +922,67 @@
         }
       }
 
+      /* Work: Projektbild als Vorschau beim Überfahren einer Zeile (nur Maus/Tastatur).
+         Liegt über der Seite, fängt keine Klicks; Position kommt per JS (Abschnitt 6a). */
+      .peek {
+        display: none;
+      }
+      @media (hover: hover) and (pointer: fine) and (min-width: 1001px) {
+        :root {
+          --peek: clamp(230px, 21vw, 320px);
+        }
+        /* Text lässt eine Spalte für das Bild frei, die Kategorie rechts bleibt lesbar */
+        .projects p {
+          max-width: calc(100% - var(--peek) - 260px);
+        }
+        /* Aktive Zeile im Licht, die anderen treten zurück */
+        .projects a {
+          transition: opacity 0.6s var(--ease);
+        }
+        .projects.peeking a:not(.at) {
+          opacity: 0.38;
+        }
+        .projects .meta {
+          transition: color 0.6s var(--ease);
+        }
+        .projects.peeking a.at .meta {
+          color: var(--ink);
+        }
+        .peek {
+          display: block;
+          position: fixed;
+          left: 0;
+          top: 0;
+          z-index: 1;
+          width: var(--peek);
+          aspect-ratio: 16 / 9;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.35s var(--ease);
+        }
+        .peek.on {
+          opacity: 1;
+        }
+        .peek-in {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        .peek-in div {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          visibility: hidden;
+        }
+        .peek img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: brightness(0.92) saturate(0.88);
+        }
+      }
+
       /* ============ Work: Weg ins Archiv ============
          Oben rechts, gegenüber der Überschrift. Bewusst anders als die
          Projekt-Zeilen: gerahmt statt nur von Linien getrennt, keine Nummer,
@@ -2100,7 +2161,7 @@
           </div>
           <ol class="projects">
             <li>
-              <a href="#work/memories">
+              <a href="#work/memories" data-thumb="media/work/thumb-memories.webp">
                 <span class="num mono">01</span>
                 <h3>memories</h3>
                 <span class="meta mono">3D Animation · 2026</span>
@@ -2128,7 +2189,7 @@
             </li>
             -->
             <li>
-              <a href="#work/moon">
+              <a href="#work/moon" data-thumb="media/work/thumb-moon.webp">
                 <span class="num mono">02</span>
                 <h3>The Moon</h3>
                 <span class="meta mono">2D Motion Graphics · 2026</span>
@@ -2139,7 +2200,7 @@
               </a>
             </li>
             <li>
-              <a href="#work/hotdawgs">
+              <a href="#work/hotdawgs" data-thumb="media/work/thumb-hotdawgs.webp">
                 <span class="num mono">03</span>
                 <h3>HotDawgs</h3>
                 <span class="meta mono">3D Game / Unity · 2026</span>
@@ -2149,7 +2210,7 @@
               </a>
             </li>
             <li>
-              <a href="#work/zap">
+              <a href="#work/zap" data-thumb="media/work/thumb-zap.webp">
                 <span class="num mono">04</span>
                 <h3>Zap</h3>
                 <span class="meta mono">UX / UI · 2026</span>
@@ -3296,6 +3357,7 @@
     </div>
     <canvas id="seeds" aria-hidden="true"></canvas>
 
+    <div class="peek" id="peek" aria-hidden="true"><div class="peek-in"></div></div>
     <div class="cursor" id="cursor"></div>
 
     <div
@@ -5534,6 +5596,128 @@
           document.addEventListener("pointerover", (e) => {
             c.classList.toggle("big", !!e.target.closest("a, button"));
           });
+        }
+
+        /* ====================================================================
+     6a. Projektbild in der Work-Liste — steht in einer eigenen Spalte an der
+         Zeile und gibt der Maus nur leicht nach. Beim Zeilenwechsel schiebt
+         sich das neue Bild in Laufrichtung über das alte.
+     ==================================================================== */
+        if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          const peek = $("#peek"),
+            box = peek.firstElementChild,
+            list = $(".projects"),
+            rows = [...list.querySelectorAll("a[data-thumb]")],
+            shots = new Map();
+          let row = null,
+            z = 0,
+            y = 0,
+            tx = 0,
+            ty = 0,
+            raf = null;
+          // Bilder erst laden, wenn Work zum ersten Mal offen ist
+          const load = () => {
+            if (shots.size || location.hash !== "#work" || innerWidth <= 1000)
+              return;
+            rows.forEach((a) => {
+              const shot = document.createElement("div"),
+                img = new Image();
+              img.alt = "";
+              img.src = a.dataset.thumb;
+              shot.append(img);
+              box.append(shot);
+              shots.set(a, shot);
+            });
+          };
+          const write = () =>
+            (peek.style.transform = `translate3d(${tx}px, ${y}px, 0)`);
+          const tick = () => {
+            y += (ty - y) * 0.1;
+            write();
+            raf = Math.abs(ty - y) > 0.2 ? requestAnimationFrame(tick) : null;
+          };
+          // Mitte der Zeile, plus ein Viertel des Mausabstands; links neben der breitesten Kategorie
+          const place = (a, clientY) => {
+            const r = a.getBoundingClientRect(),
+              mid = r.top + r.height / 2,
+              h = peek.offsetHeight,
+              pull = clientY === undefined ? 0 : (clientY - mid) * 0.25,
+              meta = Math.min(
+                ...rows.map(
+                  (o) => o.querySelector(".meta").getBoundingClientRect().left,
+                ),
+              );
+            tx = meta - peek.offsetWidth - 40;
+            ty = Math.max(88, Math.min(innerHeight - h - 24, mid + pull - h / 2));
+          };
+          const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+          const reveal = (shot, dir) => {
+            shot.style.zIndex = ++z;
+            shot.style.visibility = "visible";
+            if (reduced) {
+              shot.animate([{ opacity: 0 }, { opacity: 1 }], 350);
+              return;
+            }
+            const from = dir > 0 ? "inset(100% 0 0 0)" : "inset(0 0 100% 0)";
+            shot.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], {
+              duration: 900,
+              easing: EASE,
+            });
+            shot.firstElementChild.animate(
+              [
+                { transform: `translateY(${dir * 14}%) scale(1.18)` },
+                { transform: "none" },
+              ],
+              { duration: 1200, easing: EASE },
+            );
+          };
+          const show = (a, clientY) => {
+            load();
+            const shot = shots.get(a);
+            if (!shot) return hide();
+            const fresh = !row,
+              dir = fresh || rows.indexOf(a) > rows.indexOf(row) ? 1 : -1;
+            row = a;
+            rows.forEach((o) => o.classList.toggle("at", o === a));
+            list.classList.add("peeking");
+            place(a, clientY);
+            if (fresh) shots.forEach((o) => (o.style.visibility = "hidden"));
+            reveal(shot, dir);
+            if (fresh || reduced) {
+              y = ty;
+              write();
+            } else if (!raf) raf = requestAnimationFrame(tick);
+            peek.classList.add("on");
+          };
+          const hide = () => {
+            row = null;
+            list.classList.remove("peeking");
+            peek.classList.remove("on");
+          };
+          list.addEventListener(
+            "pointermove",
+            (e) => {
+              const a = e.target.closest("a");
+              if (e.pointerType !== "mouse" || !a) return;
+              if (a !== row) show(a, reduced ? undefined : e.clientY);
+              else if (!reduced) {
+                place(a, e.clientY);
+                if (!raf) raf = requestAnimationFrame(tick);
+              }
+            },
+            { passive: true },
+          );
+          list.addEventListener("pointerleave", hide);
+          list.addEventListener("focusin", (e) => {
+            const a = e.target.closest("a");
+            if (a && a.matches(":focus-visible")) show(a);
+          });
+          list.addEventListener("focusout", hide);
+          addEventListener("hashchange", () => {
+            hide();
+            load();
+          });
+          load();
         }
 
         /* ====================================================================
