@@ -2110,6 +2110,9 @@
                 </p>
               </a>
             </li>
+            <!-- RES0N4NCE vorerst ausgeblendet, bis es ein Video gibt. Zum Einblenden:
+                 diesen Eintrag, die Section #work-resonance und den Hash in PAGES
+                 wieder aktivieren, Nummern und „Next project“ bei memories anpassen.
             <li>
               <a href="#work/resonance">
                 <span class="num mono">02</span>
@@ -2123,9 +2126,10 @@
                 </p>
               </a>
             </li>
+            -->
             <li>
               <a href="#work/moon">
-                <span class="num mono">03</span>
+                <span class="num mono">02</span>
                 <h3>The Moon</h3>
                 <span class="meta mono">2D Motion Graphics · 2026</span>
                 <p>
@@ -2136,7 +2140,7 @@
             </li>
             <li>
               <a href="#work/hotdawgs">
-                <span class="num mono">04</span>
+                <span class="num mono">03</span>
                 <h3>HotDawgs</h3>
                 <span class="meta mono">3D Game / Unity · 2026</span>
                 <p>
@@ -2146,7 +2150,7 @@
             </li>
             <li>
               <a href="#work/zap">
-                <span class="num mono">05</span>
+                <span class="num mono">04</span>
                 <h3>Zap</h3>
                 <span class="meta mono">UX / UI · 2026</span>
                 <p>
@@ -2558,14 +2562,14 @@
               </p>
             </div>
           </section>
-          <a class="pj-next io" href="#work/resonance"
+          <a class="pj-next io" href="#work/moon"
             ><span class="mono">Next project</span
-            ><span class="t">RES0N4NCE</span></a
+            ><span class="t">The Moon</span></a
           >
         </div>
       </section>
 
-      <!-- Platzhalter: Inhalte folgen (Film/Bilder unter dem Titel, wenig Text) -->
+      <!-- RES0N4NCE vorerst ausgeblendet (siehe Hinweis in der Work-Liste)
       <section
         class="page project"
         id="work-resonance"
@@ -2666,8 +2670,8 @@
           >
         </div>
       </section>
+      -->
 
-      <!-- Platzhalter: Inhalte folgen (Film/Bilder unter dem Titel, wenig Text) -->
       <section
         class="page project"
         id="work-moon"
@@ -2678,7 +2682,18 @@
           <a class="ctl mono close" href="#work">← Work</a>
           <h2 id="work-moon-h" tabindex="-1">The Moon</h2>
           <figure class="pj-film rv">
-            <div class="pj-ph"><span class="mono">Coming soon</span></div>
+            <div class="film" data-film>
+              <video
+                playsinline
+                preload="none"
+                data-poster="media/work/moon-poster.jpg"
+              >
+                <source src="media/work/moon.mp4" type="video/mp4" /></video
+              ><button class="film-hit" aria-label="Play film">
+                <span class="mono">Play</span>
+              </button>
+            </div>
+            <figcaption class="mono">2D animation, 2026</figcaption>
           </figure>
           <p class="lead">
             “once was the moon”
@@ -2706,12 +2721,12 @@
             <p class="pj-big">One sentence as the whole script.</p>
             <div class="pj-body">
               <p>
-                I wanted to learn After Effects properly, so I set myself a
-                project: a roughly 40-second animation made from simple shapes
-                only. Thinking in 2D shapes is honestly hard for me, 3D scenes
-                in Blender are much easier for me to imagine. So instead of
-                writing a whole story, I started with one sentence and built the
-                scenes around it.
+                The Moon is an exercise in After Effects: a roughly 40-second
+                animation where I worked more with shapes than with clips for
+                the first time. Thinking in 2D shapes is honestly hard for me,
+                3D scenes in Blender are much easier for me to imagine. So
+                instead of writing a whole story, I started with one sentence
+                and built the scenes around it.
               </p>
             </div>
           </section>
@@ -4133,7 +4148,7 @@
           "privacy",
           "work/zap",
           "work/memories",
-          "work/resonance",
+          // "work/resonance", // vorerst ausgeblendet
           "work/moon",
           "work/hotdawgs",
           "work/archive",
@@ -5158,8 +5173,8 @@
             "Eine 40-sekündige 2D-Animation in After Effects, gebaut um einen einzigen Satz.",
           "“once was the moon”": "„once was the moon“", // Satz aus dem Film, bleibt englisch
           "One sentence as the whole script.": "Ein Satz als ganzes Drehbuch.",
-          "I wanted to learn After Effects properly, so I set myself a project: a roughly 40-second animation made from simple shapes only. Thinking in 2D shapes is honestly hard for me, 3D scenes in Blender are much easier for me to imagine. So instead of writing a whole story, I started with one sentence and built the scenes around it.":
-            "Ich wollte After Effects richtig lernen und habe mir deshalb selbst ein Projekt gesetzt: eine etwa 40-sekündige Animation nur aus einfachen Formen. In 2D-Formen zu denken fällt mir ehrlich gesagt schwer, 3D-Szenen in Blender kann ich mir viel besser vorstellen. Statt eine ganze Geschichte zu schreiben, habe ich deshalb mit einem Satz angefangen und die Szenen darum herum gebaut.",
+          "The Moon is an exercise in After Effects: a roughly 40-second animation where I worked more with shapes than with clips for the first time. Thinking in 2D shapes is honestly hard for me, 3D scenes in Blender are much easier for me to imagine. So instead of writing a whole story, I started with one sentence and built the scenes around it.":
+            "The Moon ist eine Übung in After Effects: eine etwa 40-sekündige Animation, bei der ich zum ersten Mal mehr mit Formen gearbeitet habe statt mit Clips. In 2D-Formen zu denken fällt mir ehrlich gesagt schwer, 3D-Szenen in Blender kann ich mir viel besser vorstellen. Statt eine ganze Geschichte zu schreiben, habe ich deshalb mit einem Satz angefangen und die Szenen darum herum gebaut.",
           "Cinematic 2D": "Cinematisches 2D",
           "Gradients, glow and grain on simple circles and ellipses, so flat shapes still look cinematic.":
             "Gradients, Glow und Grain auf einfachen Kreisen und Ellipsen, damit flache Formen trotzdem cinematisch wirken.",
@@ -5232,6 +5247,7 @@
           "And I got to know EXR and what it can do, especially how much room it leaves for color grading.":
             "Und ich habe EXR und seine Möglichkeiten kennengelernt, vor allem wie viel Spielraum es beim Color Grading lässt.",
           "3D short film, 2026": "3D-Kurzfilm, 2026",
+          "2D animation, 2026": "2D-Animation, 2026",
           "Watch on YouTube": "Auf YouTube ansehen",
           "3D Animation": "3D-Animation",
           Approach: "Ansatz",
