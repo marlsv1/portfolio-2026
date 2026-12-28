@@ -1461,7 +1461,8 @@
         flex-direction: column;
         align-items: center;
       }
-      .pj-film.solo .film {
+      .pj-film.solo .film,
+      .pj-film.solo > .film-ctl {
         width: min(340px, 100%);
       }
 
@@ -1575,15 +1576,19 @@
           opacity 0.4s,
           background 0.4s;
       }
-      .film-hit:hover .mono {
-        transform: scale(1.08);
-        background: rgba(0, 0, 0, 0.32);
-      }
       .film.playing .film-hit .mono {
         opacity: 0;
       }
-      .film.playing .film-hit:hover .mono {
-        opacity: 1;
+      /* Nur mit echtem Mauszeiger: auf Touch bleibt :hover nach dem Antippen
+         hängen und der Knopf läge weiter über dem laufenden Film */
+      @media (hover: hover) and (pointer: fine) {
+        .film-hit:hover .mono {
+          transform: scale(1.08);
+          background: rgba(0, 0, 0, 0.32);
+        }
+        .film.playing:not(.idle) .film-hit:hover .mono {
+          opacity: 1;
+        }
       }
       /* Zeitsteuerung unter Filmen (Projektseiten + Archiv): Zeitleiste zum
          Klicken/Ziehen, darunter Zurück · Zeit · Vor. --p = Fortschritt 0…1. */
@@ -1658,6 +1663,18 @@
       .film-btns .ctl {
         padding: 6px 0;
       }
+      /* Vollbild rechts außen, die Mitte bleibt mittig */
+      .film-btns {
+        position: relative;
+      }
+      .film-btns [data-v="full"] {
+        position: absolute;
+        right: 0;
+        padding: 10px 0 10px 16px;
+      }
+      .film-btns [data-v="full"][hidden] {
+        display: none;
+      }
       .film-btns svg {
         display: block;
         width: 14px;
@@ -1670,6 +1687,37 @@
         font-variant-numeric: tabular-nums;
         min-width: 7.5em;
         text-align: center;
+      }
+      /* Vollbild: der ganze Player statt nur des Videos. Zeitleiste und Zeiger
+         ziehen per JS mit hinein; .idle = 2 s keine Bewegung bei laufendem Film */
+      .film:fullscreen {
+        background: #000;
+      }
+      .film:fullscreen video {
+        height: 100%;
+        object-fit: contain;
+      }
+      .film:fullscreen .film-ctl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        margin: 0;
+        padding: 72px var(--pad) max(20px, env(safe-area-inset-bottom));
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+        pointer-events: none; /* Verlauf lässt Klicks zum Film durch */
+        transition: opacity 0.4s;
+      }
+      .film:fullscreen .seek {
+        pointer-events: auto;
+      }
+      .film:fullscreen.idle .film-ctl,
+      .film:fullscreen.idle .cursor {
+        opacity: 0;
+      }
+      .film:fullscreen.idle .film-ctl * {
+        pointer-events: none;
       }
       .pj-film figcaption {
         display: flex;
@@ -4456,6 +4504,9 @@
             .forEach((el) => el.classList.add("seen"));
 
         const ICO = {
+          full: '<path d="M2 5V2h3M9 2h3v3M12 9v3H9M5 12H2V9" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+          unfull:
+            '<path d="M5 2v3H2M12 5H9V2M9 12V9h3M2 9h3v3" fill="none" stroke="currentColor" stroke-width="1.2"/>',
           back: '<path d="M7 3.5v7L2 7zM12.5 3.5v7L7.5 7z" fill="currentColor"/>',
           fwd: '<path d="M7 3.5v7L12 7zM1.5 3.5v7L6.5 7z" fill="currentColor"/>',
           play: '<path d="M4.4 3v8l6.6-4z" fill="currentColor"/>',
@@ -4543,6 +4594,16 @@
               de ? `${SKIP} Sekunden vor` : `Forward ${SKIP} seconds`,
             ),
           );
+          const fullBtn = box.querySelector('[data-v="full"]');
+          if (fullBtn) {
+            const on = !!document.fullscreenElement;
+            fullBtn.setAttribute(
+              "aria-label",
+              de
+                ? on ? "Vollbild beenden" : "Vollbild"
+                : on ? "Exit full screen" : "Full screen",
+            );
+          }
         }
 
         /* Filme: eigener Player. Klick spielt/pausiert; darunter Zeitleiste und
@@ -4553,7 +4614,7 @@
             label = hit.querySelector(".mono");
           const ctl = document.createElement("div");
           ctl.className = "film-ctl";
-          ctl.innerHTML = `<div class="seek"><i></i><b></b></div><div class="film-btns"><button type="button" class="ctl" data-v="back">${svg("back")}</button><span class="mono film-time">0:00 / 0:00</span><button type="button" class="ctl" data-v="fwd">${svg("fwd")}</button></div>`;
+          ctl.innerHTML = `<div class="seek"><i></i><b></b></div><div class="film-btns"><button type="button" class="ctl" data-v="back">${svg("back")}</button><span class="mono film-time">0:00 / 0:00</span><button type="button" class="ctl" data-v="fwd">${svg("fwd")}</button><button type="button" class="ctl" data-v="full">${svg("full")}</button></div>`;
           f.after(ctl);
           const seekEl = ctl.querySelector(".seek"),
             timeEl = ctl.querySelector(".film-time"),
@@ -4583,16 +4644,78 @@
             label.textContent = on ? "Pause" : "Play";
             hit.setAttribute("aria-label", on ? "Pause film" : "Play film");
             if (soundOn) ramp(on ? 0.15 : 1);
+            wake();
           };
+          // Ruhe: 2 s ohne Bewegung blendet Knopf (und im Vollbild Leiste und
+          // Zeiger) aus. Pausiert bleibt alles sichtbar.
+          const full = () => document.fullscreenElement === f;
+          let idleT = 0,
+            lastX = -1,
+            lastY = -1,
+            wokeByTap = false;
+          const wake = () => {
+            clearTimeout(idleT);
+            f.classList.remove("idle");
+            if (!vid.paused)
+              idleT = setTimeout(() => {
+                if (seekEl.classList.contains("drag")) wake();
+                else f.classList.add("idle");
+              }, 2000);
+          };
+          f.addEventListener("pointermove", (e) => {
+            // Browser melden auch bei stehender Maus Bewegungen (z. B. Layoutwechsel)
+            if (e.clientX === lastX && e.clientY === lastY) return;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            wake();
+          });
+          f.addEventListener("pointerdown", (e) => {
+            // Touch im Vollbild: erstes Tippen holt nur die Leiste zurück
+            wokeByTap =
+              full() && e.pointerType !== "mouse" && f.classList.contains("idle");
+            wake();
+          });
+          f.addEventListener("keydown", () => {
+            wokeByTap = false;
+            wake();
+          });
           hit.addEventListener("click", () => {
+            if (wokeByTap) {
+              wokeByTap = false;
+              return;
+            }
             vid.paused ? vid.play().catch(() => {}) : vid.pause();
           });
-          hit.addEventListener("dblclick", () => {
-            (
-              vid.requestFullscreen ||
-              vid.webkitEnterFullscreen ||
-              (() => {})
-            ).call(vid);
+          const fullBtn = ctl.querySelector('[data-v="full"]');
+          const toggleFull = () => {
+            if (full()) document.exitFullscreen();
+            else if (f.requestFullscreen) f.requestFullscreen().catch(() => {});
+            // iPhone kann nur das Video selbst, mit eigener Bedienung, und erst
+            // wenn es geladen ist
+            else if (vid.webkitEnterFullscreen) {
+              if (vid.readyState) return vid.webkitEnterFullscreen();
+              vid.addEventListener(
+                "loadedmetadata",
+                () => vid.webkitEnterFullscreen(),
+                { once: true },
+              );
+              vid.play().catch(() => {});
+            }
+          };
+          fullBtn.hidden = !f.requestFullscreen && !vid.webkitEnterFullscreen;
+          fullBtn.addEventListener("click", toggleFull);
+          hit.addEventListener("dblclick", toggleFull);
+          // Im Vollbild ist nur sichtbar, was im Player liegt
+          const cursorEl = $("#cursor");
+          document.addEventListener("fullscreenchange", () => {
+            if (full()) f.append(ctl, cursorEl);
+            else if (f.contains(ctl)) {
+              f.after(ctl);
+              document.body.append(cursorEl);
+            } else return;
+            fullBtn.innerHTML = svg(full() ? "unfull" : "full");
+            paint();
+            wake();
           });
           vid.addEventListener("play", sync);
           vid.addEventListener("pause", sync);
@@ -4607,6 +4730,7 @@
         // Esc: von einem Projekt zurück zur Liste, sonst zur Startansicht
         addEventListener("keydown", (e) => {
           if (e.key !== "Escape" || !current || e.defaultPrevented) return;
+          if (document.fullscreenElement) return; // Esc beendet nur das Vollbild
           SFX.chime(NOTE.close, 0.08);
           if (current.includes("/")) location.hash = "#" + top(current);
           else closePage();
